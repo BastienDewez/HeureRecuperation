@@ -1,7 +1,7 @@
 /* =====================================================================
    Solde d'heures — application statique (GitHub Pages)
-   - Lit data/HeureAdmin.xlsx, data/HeureAudio.xlsx et data/HeureLoisir.xlsx
-     directement dans le navigateur (SheetJS) et fusionne les trois
+   - Lit data/heures.json (soldes publiés), mis à jour depuis la page
+     d'administration (admin.html)
    - Vérifie le nom + code personnel via data/agents.json (codes hachés)
    - Affiche le solde du mois en cours et l'historique des mois précédents
    ===================================================================== */
@@ -9,10 +9,10 @@
 const MONTHS_FR = ['Janvier','Février','Mars','Avril','Mai','Juin',
                     'Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
 
-/* Liste des fichiers sources : un par secteur. Chaque agent n'apparaît
-   que dans UN de ces fichiers ; on les fusionne donc tous ensemble et
-   l'application retrouve automatiquement le bon secteur à la connexion. */
-const WORKBOOK_FILES = ['data/HeureAdmin.xlsx', 'data/HeureAudio.xlsx', 'data/HeureLoisir.xlsx'];
+/* Fichier des soldes publiés. Les durées y sont stockées en secondes ;
+   le reste de l'application travaille en fraction de jour (comme Excel). */
+const HEURES_FILE = 'data/heures.json';
+const REPORT_LABEL = '31/08';   // « Solde à prendre avant le 31/08 »
 
 const state = {
   agentsCreds: null,   // { "identifiant": { nom: "Nom Prénom", hash: "sha256hash" } }
@@ -65,68 +65,25 @@ async function loadAgentCreds() {
   return res.json();
 }
 
-async function loadWorkbookFile(path) {
-  const res = await fetch(path, { cache: 'no-store' });
-  if (!res.ok) throw new Error("Impossible de charger " + path + " (code " + res.status + ").");
-  const buf = await res.arrayBuffer();
-  const wb = XLSX.read(buf, { type: 'array', raw: true });
-
-  const data = {};
-  const years = [];
-
-  wb.SheetNames.forEach((sheetName) => {
-    const sheet = wb.Sheets[sheetName];
-    const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, raw: true, defval: null });
-    if (!rows.length) return;
-
-    const header = rows[0];
-    // Le texte affiché est "Solde reporté au <label>" : on retire un éventuel
-    // préfixe "Solde" déjà présent dans la cellule d'en-tête du fichier Excel
-    // pour éviter "Solde reporté au Solde 31/08".
-    let reportLabel = header[1] != null ? String(header[1]).trim() : '';
-    reportLabel = reportLabel.replace(/^solde\s+/i, '').trim();
-    if (!reportLabel) reportLabel = 'initial';
-    const monthCols = header.slice(2); // noms de mois tels qu'écrits dans le fichier
-
-    const yearData = {};
-    for (let r = 1; r < rows.length; r++) {
-      const row = rows[r];
-      const agentName = row[0];
-      if (!agentName || typeof agentName !== 'string') continue;
-
-      const reportRaw = row[1];
-      const months = {};
-      monthCols.forEach((monthName, idx) => {
-        if (!monthName) return;
-        const raw = row[2 + idx];
-        months[monthName] = numericOrNull(raw);
-      });
-
-      yearData[agentName.trim()] = {
-        report: { label: reportLabel, value: numericOrNull(reportRaw) },
-        months,
-      };
-    }
-
-    data[sheetName] = yearData;
-    years.push(sheetName);
-  });
-
-  return { data, years };
-}
-
 async function loadWorkbook() {
-  const results = await Promise.all(
-    WORKBOOK_FILES.map((path) => loadWorkbookFile(path))
-  );
+  const res = await fetch(HEURES_FILE, { cache: 'no-store' });
+  if (!res.ok) throw new Error("Impossible de charger " + HEURES_FILE + " (code " + res.status + ").");
+  const json = await res.json();
 
   const data = {};
   const yearsSet = new Set();
 
-  results.forEach((result) => {
-    result.years.forEach((year) => {
+  Object.entries(json.agents || {}).forEach(([agentName, agent]) => {
+    Object.entries(agent.annees || {}).forEach(([year, y]) => {
+      const months = {};
+      MONTHS_FR.forEach((m) => {
+        months[m] = secondsToDays(y.mois ? y.mois[m] : null);
+      });
+      (data[year] ||= {})[agentName.trim()] = {
+        report: { label: REPORT_LABEL, value: secondsToDays(y.aPrendre) },
+        months,
+      };
       yearsSet.add(year);
-      data[year] = Object.assign(data[year] || {}, result.data[year]);
     });
   });
 
@@ -134,17 +91,14 @@ async function loadWorkbook() {
   return { data, years };
 }
 
-function numericOrNull(v) {
-  if (typeof v === 'number' && !Number.isNaN(v)) return v;
-  return null;
+function secondsToDays(sec) {
+  return (typeof sec === 'number' && !Number.isNaN(sec)) ? sec / 86400 : null;
 }
 
-// Retourne le dernier jour civil du mois donné (28-31), en tenant compte
-// des années bissextiles pour février.
+// Dernier jour civil du mois (28-31, février bissextile compris).
 function lastDayOfMonth(monthName, year) {
   const idx = MONTHS_FR.indexOf(monthName);
-  if (idx === -1) return '';
-  return new Date(Number(year), idx + 1, 0).getDate();
+  return idx === -1 ? '' : new Date(Number(year), idx + 1, 0).getDate();
 }
 
 /* ---------------------------------------------------------------------
@@ -255,7 +209,7 @@ function renderYear(agentName, year) {
   // --- Carte principale : dernier solde connu ---
   if (lastMonth) {
     const hours = months[lastMonth] * 24;
-    el('hero-label').textContent = `Solde au ${lastDayOfMonth(lastMonth, year)} ${lastMonth} ${year}`;
+    el('hero-label').textContent = `Solde au ${lastDayOfMonth(lastMonth, year)} ${lastMonth.toLowerCase()} ${year}`;
     el('hero-value').textContent = formatSignedDuration(hours);
     el('hero-value').className = 'hero-value' + (hours < 0 ? ' negative' : '');
     const idx = withData.length - 2 >= 0 ? withData[withData.length - 2] : null;
