@@ -1,0 +1,2108 @@
+{
+ "version": 1,
+ "misAJour": "2026-12-09T08:32:02Z",
+ "agents": {
+  "Becker Dylan": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 143280.0,
+      "Février": 152880.0,
+      "Mars": 219103.636,
+      "Avril": 198043.636,
+      "Mai": 144163.636,
+      "Juin": 129283.636,
+      "Juillet": 115903.636,
+      "Août": 118003.636,
+      "Septembre": 72163.636,
+      "Octobre": 47110.909,
+      "Novembre": 60730.909,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 207120.0,
+      "Février": 200640.0,
+      "Mars": 256920.0,
+      "Avril": 225540.0,
+      "Mai": 212580.0,
+      "Juin": 181740.0,
+      "Juillet": 192120.0,
+      "Août": 137280.0,
+      "Septembre": 136740.0,
+      "Octobre": 132420.0,
+      "Novembre": 158340.0,
+      "Décembre": 144420.0
+     }
+    }
+   }
+  },
+  "Beckers Michel": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 112969.922,
+      "Février": 90589.922,
+      "Mars": 89449.922,
+      "Avril": 87949.922,
+      "Mai": 83802.863,
+      "Juin": 85842.863,
+      "Juillet": 57702.863,
+      "Août": 48737.149,
+      "Septembre": 38477.149,
+      "Octobre": 39017.149,
+      "Novembre": 34217.149,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 155580.0,
+      "Février": 166380.0,
+      "Mars": 180300.0,
+      "Avril": 170211.429,
+      "Mai": 176391.429,
+      "Juin": 173580.0,
+      "Juillet": 142080.0,
+      "Août": 118080.0,
+      "Septembre": 116760.0,
+      "Octobre": 105020.87,
+      "Novembre": 109700.87,
+      "Décembre": 113089.922
+     }
+    }
+   }
+  },
+  "Blavier Laurent": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 69960.0,
+      "Février": 43680.0,
+      "Mars": 47760.0,
+      "Avril": 58623.429,
+      "Mai": 72783.429,
+      "Juin": 87183.429,
+      "Juillet": 63843.429,
+      "Août": 77103.429,
+      "Septembre": 82863.429,
+      "Octobre": 51325.247,
+      "Novembre": 51325.247,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 24660.0,
+      "Février": 30420.0,
+      "Mars": 19380.0,
+      "Avril": 15000.0,
+      "Mai": 39600.0,
+      "Juin": 53400.0,
+      "Juillet": 58320.0,
+      "Août": 72180.0,
+      "Septembre": 63480.0,
+      "Octobre": 76800.0,
+      "Novembre": 75180.0,
+      "Décembre": 53760.0
+     }
+    }
+   }
+  },
+  "Boussifet Gérard": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 182494.8,
+      "Février": 175414.8,
+      "Mars": 180094.8,
+      "Avril": 177230.229,
+      "Mai": 180230.229,
+      "Juin": 189590.229,
+      "Juillet": 183350.229,
+      "Août": 127841.657,
+      "Septembre": 122741.657,
+      "Octobre": 111761.657,
+      "Novembre": 111761.657,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 134640.0,
+      "Février": 147240.0,
+      "Mars": 146280.0,
+      "Avril": 96240.0,
+      "Mai": 117840.0,
+      "Juin": 148080.0,
+      "Juillet": 156660.0,
+      "Août": 149230.8,
+      "Septembre": 166510.8,
+      "Octobre": 158590.8,
+      "Novembre": 167770.8,
+      "Décembre": 167794.8
+     }
+    }
+   }
+  },
+  "Breucker Pascal": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 99283.2,
+      "Février": 104203.2,
+      "Mars": 92383.2,
+      "Avril": 101503.2,
+      "Mai": 118303.2,
+      "Juin": 172843.2,
+      "Juillet": 143083.2,
+      "Août": 132403.2,
+      "Septembre": 122503.2,
+      "Octobre": 117956.291,
+      "Novembre": 117956.291,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 49260.0,
+      "Février": 41100.0,
+      "Mars": 45060.0,
+      "Avril": 35160.0,
+      "Mai": 18600.0,
+      "Juin": 25440.0,
+      "Juillet": 31560.0,
+      "Août": 45240.0,
+      "Septembre": 35311.2,
+      "Octobre": 52591.2,
+      "Novembre": 69511.2,
+      "Décembre": 84283.2
+     }
+    }
+   }
+  },
+  "Brunin Valentin": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 91583.478,
+      "Février": 75443.478,
+      "Mars": 85479.842,
+      "Avril": 67239.842,
+      "Mai": 71679.842,
+      "Juin": 82174.387,
+      "Juillet": 85354.387,
+      "Août": 99154.387,
+      "Septembre": 100081.66,
+      "Octobre": 202861.66,
+      "Novembre": 169741.66,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 73200.0,
+      "Février": 85320.0,
+      "Mars": 93120.0,
+      "Avril": 84960.0,
+      "Mai": 62640.0,
+      "Juin": 101460.0,
+      "Juillet": 108180.0,
+      "Août": 111060.0,
+      "Septembre": 68820.0,
+      "Octobre": 143303.478,
+      "Novembre": 137543.478,
+      "Décembre": 76823.478
+     }
+    }
+   }
+  },
+  "Carpentier Daniel": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 18665.455,
+      "Février": 18425.455,
+      "Mars": 17367.273,
+      "Avril": 23727.273,
+      "Mai": 33584.92,
+      "Juin": 29324.92,
+      "Juillet": 24113.491,
+      "Août": 16433.491,
+      "Septembre": 12653.491,
+      "Octobre": 18091.673,
+      "Novembre": 25970.62,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 35160.0,
+      "Février": 31260.0,
+      "Mars": 31774.286,
+      "Avril": 7114.286,
+      "Mai": 3154.286,
+      "Juin": 28260.0,
+      "Juillet": 21752.727,
+      "Août": 39752.727,
+      "Septembre": 12605.455,
+      "Octobre": 13445.455,
+      "Novembre": 8885.455,
+      "Décembre": 17405.455
+     }
+    }
+   }
+  },
+  "Daix Martin": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": -47819.289,
+      "Février": -36419.289,
+      "Mars": -2366.561,
+      "Avril": -9180.847,
+      "Mai": 3299.153,
+      "Juin": 15539.153,
+      "Juillet": 21179.153,
+      "Août": 42119.153,
+      "Septembre": 57719.153,
+      "Octobre": 63719.153,
+      "Novembre": 53759.153,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 48960.0,
+      "Février": 58440.0,
+      "Mars": 68160.0,
+      "Avril": 71580.0,
+      "Mai": 45240.0,
+      "Juin": 50100.0,
+      "Juillet": 27540.0,
+      "Août": 27780.0,
+      "Septembre": 41896.364,
+      "Octobre": -15659.289,
+      "Novembre": -15659.289,
+      "Décembre": -15659.289
+     }
+    }
+   }
+  },
+  "De Lucia Riccardo": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 91029.6,
+      "Février": 99189.6,
+      "Mars": 126489.6,
+      "Avril": 101229.6,
+      "Mai": 78302.4,
+      "Juin": 67992.0,
+      "Juillet": 76032.0,
+      "Août": 74232.0,
+      "Septembre": 65728.364,
+      "Octobre": 137728.364,
+      "Novembre": 133828.364,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 34080.0,
+      "Février": 38880.0,
+      "Mars": 26040.0,
+      "Avril": 22920.0,
+      "Mai": 31320.0,
+      "Juin": 63480.0,
+      "Juillet": 51249.6,
+      "Août": 40929.6,
+      "Septembre": 52209.6,
+      "Octobre": 122229.6,
+      "Novembre": 113769.6,
+      "Décembre": 87789.6
+     }
+    }
+   }
+  },
+  "Deklerck Gaetan": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 31860.0,
+      "Février": 39120.0,
+      "Mars": 41100.0,
+      "Avril": 38340.0,
+      "Mai": 44700.0,
+      "Juin": 53961.818,
+      "Juillet": 60921.818,
+      "Août": 66861.818,
+      "Septembre": 58750.909,
+      "Octobre": 51730.909,
+      "Novembre": 50290.909,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": 0.0,
+     "mois": {
+      "Janvier": null,
+      "Février": null,
+      "Mars": null,
+      "Avril": null,
+      "Mai": null,
+      "Juin": null,
+      "Juillet": null,
+      "Août": null,
+      "Septembre": null,
+      "Octobre": null,
+      "Novembre": 21600.0,
+      "Décembre": 25200.0
+     }
+    }
+   }
+  },
+  "Delforge Jonathan": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 179040.0,
+      "Février": 141360.0,
+      "Mars": 131760.0,
+      "Avril": 96420.0,
+      "Mai": 96300.0,
+      "Juin": 94380.0,
+      "Juillet": 107580.0,
+      "Août": 135522.857,
+      "Septembre": 135222.857,
+      "Octobre": 107682.857,
+      "Novembre": 111346.015,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 13320.0,
+      "Février": 26160.0,
+      "Mars": 91380.0,
+      "Avril": 112980.0,
+      "Mai": 134880.0,
+      "Juin": 171000.0,
+      "Juillet": 196080.0,
+      "Août": 163440.0,
+      "Septembre": 152400.0,
+      "Octobre": 160440.0,
+      "Novembre": 165540.0,
+      "Décembre": 173580.0
+     }
+    }
+   }
+  },
+  "Denis Gilles": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 70267.636,
+      "Février": 67507.636,
+      "Mars": 58807.636,
+      "Avril": 49447.636,
+      "Mai": 50587.636,
+      "Juin": 57427.636,
+      "Juillet": 45007.636,
+      "Août": 47767.636,
+      "Septembre": 21785.455,
+      "Octobre": 48065.455,
+      "Novembre": 60381.244,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 35340.0,
+      "Février": 10320.0,
+      "Mars": 8280.0,
+      "Avril": 8160.0,
+      "Mai": 15600.0,
+      "Juin": 22680.0,
+      "Juillet": 21300.0,
+      "Août": 30720.0,
+      "Septembre": 32827.636,
+      "Octobre": 32827.636,
+      "Novembre": 34267.636,
+      "Décembre": 22567.636
+     }
+    }
+   }
+  },
+  "Deroy Vincent": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 135620.87,
+      "Février": 121400.87,
+      "Mars": 152060.87,
+      "Avril": 161986.584,
+      "Mai": 147519.525,
+      "Juin": 125559.525,
+      "Juillet": 41799.525,
+      "Août": 50559.525,
+      "Septembre": 26379.525,
+      "Octobre": 23859.525,
+      "Novembre": 27828.999,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 42938.182,
+      "Février": 12098.182,
+      "Mars": 23549.61,
+      "Avril": 32909.61,
+      "Mai": 39449.61,
+      "Juin": 55620.0,
+      "Juillet": 3900.0,
+      "Août": 50820.0,
+      "Septembre": 72300.0,
+      "Octobre": 103940.87,
+      "Novembre": 91640.87,
+      "Décembre": 104420.87
+     }
+    }
+   }
+  },
+  "Dewez Bastien": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 130680.0,
+      "Février": 120240.0,
+      "Mars": 116700.0,
+      "Avril": 97080.0,
+      "Mai": 101340.0,
+      "Juin": 82080.0,
+      "Juillet": 70740.0,
+      "Août": 82980.0,
+      "Septembre": 96120.0,
+      "Octobre": 122400.0,
+      "Novembre": 111780.0,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 262620.0,
+      "Février": 269820.0,
+      "Mars": 246300.0,
+      "Avril": 233580.0,
+      "Mai": 230820.0,
+      "Juin": 239460.0,
+      "Juillet": 192780.0,
+      "Août": 143760.0,
+      "Septembre": 99420.0,
+      "Octobre": 95100.0,
+      "Novembre": 101640.0,
+      "Décembre": 119760.0
+     }
+    }
+   }
+  },
+  "Dewez Xavier": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 43440.0,
+      "Février": 27600.0,
+      "Mars": 105120.0,
+      "Avril": 115032.0,
+      "Mai": 87132.0,
+      "Juin": 101952.0,
+      "Juillet": 98472.0,
+      "Août": 86197.714,
+      "Septembre": 87457.714,
+      "Octobre": 73984.987,
+      "Novembre": 86344.987,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": null,
+      "Février": null,
+      "Mars": null,
+      "Avril": null,
+      "Mai": 1500.0,
+      "Juin": 42660.0,
+      "Juillet": 64800.0,
+      "Août": 65700.0,
+      "Septembre": 75960.0,
+      "Octobre": 40440.0,
+      "Novembre": 61500.0,
+      "Décembre": 40320.0
+     }
+    }
+   }
+  },
+  "Dirick Michel": {
+   "annees": {
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 97680.0,
+      "Février": 66780.0,
+      "Mars": 65271.429,
+      "Avril": 68091.429,
+      "Mai": 83691.429,
+      "Juin": 98400.0,
+      "Juillet": 106500.0,
+      "Août": 114300.0,
+      "Septembre": 126660.0,
+      "Octobre": 119298.261,
+      "Novembre": 84198.261,
+      "Décembre": 76458.261
+     }
+    }
+   }
+  },
+  "Djeukoua Paul-Alain": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 56053.952,
+      "Février": 36973.952,
+      "Mars": 44921.225,
+      "Avril": 41561.225,
+      "Mai": 39281.225,
+      "Juin": 27188.498,
+      "Juillet": 21008.498,
+      "Août": 24891.355,
+      "Septembre": -239.918,
+      "Octobre": -1330.827,
+      "Novembre": -6910.827,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 46860.0,
+      "Février": 54960.0,
+      "Mars": 58140.0,
+      "Avril": 47400.0,
+      "Mai": 45000.0,
+      "Juin": 37140.0,
+      "Juillet": 17100.0,
+      "Août": 25260.0,
+      "Septembre": 17107.636,
+      "Octobre": 14047.636,
+      "Novembre": 24607.636,
+      "Décembre": 42373.952
+     }
+    }
+   }
+  },
+  "Duchene Michael": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 81420.0,
+      "Février": 101940.0,
+      "Mars": 98340.0,
+      "Avril": 81132.0,
+      "Mai": 93012.0,
+      "Juin": 80810.182,
+      "Juillet": 98870.182,
+      "Août": 111830.182,
+      "Septembre": 101090.182,
+      "Octobre": 109097.455,
+      "Novembre": 109943.77,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 48960.0,
+      "Février": 63360.0,
+      "Mars": 55971.429,
+      "Avril": 42591.429,
+      "Mai": 2271.429,
+      "Juin": 43020.0,
+      "Juillet": 60240.0,
+      "Août": 74700.0,
+      "Septembre": 60550.909,
+      "Octobre": 67440.0,
+      "Novembre": 78240.0,
+      "Décembre": 76440.0
+     }
+    }
+   }
+  },
+  "Duruisseau Antoine": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 21600.0,
+      "Février": 22020.0,
+      "Mars": 17760.0,
+      "Avril": 21360.0,
+      "Mai": 20220.0,
+      "Juin": 11530.909,
+      "Juillet": 18670.909,
+      "Août": 30670.909,
+      "Septembre": 20018.182,
+      "Octobre": 18834.545,
+      "Novembre": 22314.545,
+      "Décembre": null
+     }
+    }
+   }
+  },
+  "Heirbrant Adrien": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 23960.87,
+      "Février": 27620.87,
+      "Mars": 90680.87,
+      "Avril": 73640.87,
+      "Mai": 69080.87,
+      "Juin": 77300.87,
+      "Juillet": 111920.87,
+      "Août": 96800.87,
+      "Septembre": 73280.87,
+      "Octobre": 45882.688,
+      "Novembre": 47805.846,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 46896.0,
+      "Février": 32196.0,
+      "Mars": 66276.0,
+      "Avril": 95916.0,
+      "Mai": 98256.0,
+      "Juin": 102960.0,
+      "Juillet": 107280.0,
+      "Août": 71280.0,
+      "Septembre": 62760.0,
+      "Octobre": 41180.87,
+      "Novembre": 32060.87,
+      "Décembre": -3759.13
+     }
+    }
+   }
+  },
+  "Hendrickx Chloé": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 29880.0,
+      "Février": 31338.0,
+      "Mars": 31338.0,
+      "Avril": 31338.0,
+      "Mai": 31338.0,
+      "Juin": 4539.818,
+      "Juillet": -56600.182,
+      "Août": -35000.182,
+      "Septembre": -17720.182,
+      "Octobre": -4499.891,
+      "Novembre": 12480.109,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": 0.0,
+     "mois": {
+      "Janvier": null,
+      "Février": null,
+      "Mars": null,
+      "Avril": null,
+      "Mai": null,
+      "Juin": null,
+      "Juillet": null,
+      "Août": null,
+      "Septembre": null,
+      "Octobre": null,
+      "Novembre": 4560.0,
+      "Décembre": 14760.0
+     }
+    }
+   }
+  },
+  "Hidalgo Jéronimo": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 126180.0,
+      "Février": 130500.0,
+      "Mars": 113520.0,
+      "Avril": 115680.0,
+      "Mai": 124140.0,
+      "Juin": 108600.0,
+      "Juillet": 114540.0,
+      "Août": 127860.0,
+      "Septembre": 125520.0,
+      "Octobre": 114900.0,
+      "Novembre": 110520.0,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 145680.0,
+      "Février": 138840.0,
+      "Mars": 131280.0,
+      "Avril": 129420.0,
+      "Mai": 119340.0,
+      "Juin": 141420.0,
+      "Juillet": 128100.0,
+      "Août": 126300.0,
+      "Septembre": 116340.0,
+      "Octobre": 123660.0,
+      "Novembre": 127080.0,
+      "Décembre": 133380.0
+     }
+    }
+   }
+  },
+  "Hoebeke Delphine": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 72227.968,
+      "Février": 78955.528,
+      "Mars": 76075.528,
+      "Avril": 64677.242,
+      "Mai": 63199.124,
+      "Juin": 73105.124,
+      "Juillet": 37465.124,
+      "Août": 47305.124,
+      "Septembre": 65242.942,
+      "Octobre": 47962.942,
+      "Novembre": 62612.669,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 27840.0,
+      "Février": 48300.0,
+      "Mars": 61620.0,
+      "Avril": 63540.0,
+      "Mai": 85020.0,
+      "Juin": 116580.0,
+      "Juillet": 117420.0,
+      "Août": 105960.0,
+      "Septembre": 108572.727,
+      "Octobre": 37655.336,
+      "Novembre": 54995.336,
+      "Décembre": 46607.968
+     }
+    }
+   }
+  },
+  "Inzerilli Nicolo": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 252648.374,
+      "Février": 259128.374,
+      "Mars": 335333.829,
+      "Avril": 307257.258,
+      "Mai": 312889.493,
+      "Juin": 318534.947,
+      "Juillet": 316134.947,
+      "Août": 200934.947,
+      "Septembre": 198431.311,
+      "Octobre": 208358.584,
+      "Novembre": 221694.373,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 125160.0,
+      "Février": 82920.0,
+      "Mars": 123360.0,
+      "Avril": 145560.0,
+      "Mai": 179160.0,
+      "Juin": 201720.0,
+      "Juillet": 210420.0,
+      "Août": 232020.0,
+      "Septembre": 238145.455,
+      "Octobre": 233684.585,
+      "Novembre": 239024.585,
+      "Décembre": 249168.374
+     }
+    }
+   }
+  },
+  "Jamar Benoit": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 39658.312,
+      "Février": 43438.312,
+      "Mars": 72118.312,
+      "Avril": 34556.941,
+      "Mai": 43970.305,
+      "Juin": 27590.305,
+      "Juillet": 36022.877,
+      "Août": 30262.877,
+      "Septembre": 36357.786,
+      "Octobre": 28977.786,
+      "Novembre": 42177.786,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 36420.0,
+      "Février": 34680.0,
+      "Mars": 1020.0,
+      "Avril": 43260.0,
+      "Mai": 5040.0,
+      "Juin": 18600.0,
+      "Juillet": 32820.0,
+      "Août": 46860.0,
+      "Septembre": 33353.891,
+      "Octobre": 20189.891,
+      "Novembre": 33053.891,
+      "Décembre": 29218.312
+     }
+    }
+   }
+  },
+  "Jamart Daniel": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 14317.915,
+      "Février": 10957.915,
+      "Mars": 20637.115,
+      "Avril": -5108.028,
+      "Mai": -11607.793,
+      "Juin": -47614.338,
+      "Juillet": -38319.481,
+      "Août": -48819.481,
+      "Septembre": -48819.481,
+      "Octobre": -48819.481,
+      "Novembre": -48819.481,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 15180.0,
+      "Février": 2460.0,
+      "Mars": 10071.429,
+      "Avril": 11691.429,
+      "Mai": 16491.429,
+      "Juin": 23007.0,
+      "Juillet": 15401.182,
+      "Août": 21291.982,
+      "Septembre": 22313.073,
+      "Octobre": 25673.073,
+      "Novembre": 31289.073,
+      "Décembre": 9037.915
+     }
+    }
+   }
+  },
+  "Joiris Fabienne": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 158280.0,
+      "Février": 155280.0,
+      "Mars": 124680.0,
+      "Avril": 94080.0,
+      "Mai": 104880.0,
+      "Juin": 60480.0,
+      "Juillet": 57480.0,
+      "Août": 68280.0,
+      "Septembre": 65280.0,
+      "Octobre": 76080.0,
+      "Novembre": 82980.0,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 84360.0,
+      "Février": 84360.0,
+      "Mars": 103800.0,
+      "Avril": 114600.0,
+      "Mai": 125400.0,
+      "Juin": 151800.0,
+      "Juillet": 121200.0,
+      "Août": 104400.0,
+      "Septembre": 115200.0,
+      "Octobre": 126000.0,
+      "Novembre": 136800.0,
+      "Décembre": 147600.0
+     }
+    }
+   }
+  },
+  "Kaiser Samuel": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": null,
+      "Février": null,
+      "Mars": null,
+      "Avril": null,
+      "Mai": null,
+      "Juin": 21600.0,
+      "Juillet": 35280.0,
+      "Août": 53280.0,
+      "Septembre": 67680.0,
+      "Octobre": 74880.0,
+      "Novembre": 76080.0,
+      "Décembre": null
+     }
+    }
+   }
+  },
+  "Kinif Joseph": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 150640.364,
+      "Février": 157120.364,
+      "Mars": 156400.364,
+      "Avril": 169360.364,
+      "Mai": 167851.893,
+      "Juin": 183207.529,
+      "Juillet": 139347.529,
+      "Août": 106737.701,
+      "Septembre": 106017.701,
+      "Octobre": 108499.519,
+      "Novembre": 112842.256,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 115380.0,
+      "Février": 111480.0,
+      "Mars": 116880.0,
+      "Avril": 134400.0,
+      "Mai": 141540.0,
+      "Juin": 134640.0,
+      "Juillet": 129688.364,
+      "Août": 126431.564,
+      "Septembre": 131711.564,
+      "Octobre": 108311.564,
+      "Novembre": 118391.564,
+      "Décembre": 134440.364
+     }
+    }
+   }
+  },
+  "Labbé Lionel": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 38880.0,
+      "Février": 23160.0,
+      "Mars": 26760.0,
+      "Avril": 21000.0,
+      "Mai": 24600.0,
+      "Juin": 31800.0,
+      "Juillet": 29065.714,
+      "Août": 30891.429,
+      "Septembre": 16764.156,
+      "Octobre": 24084.156,
+      "Novembre": 27228.156,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": 0.0,
+     "mois": {
+      "Janvier": null,
+      "Février": null,
+      "Mars": null,
+      "Avril": null,
+      "Mai": null,
+      "Juin": null,
+      "Juillet": null,
+      "Août": null,
+      "Septembre": 46440.0,
+      "Octobre": 46560.0,
+      "Novembre": 49980.0,
+      "Décembre": 23340.0
+     }
+    }
+   }
+  },
+  "Lambert Emerick": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 47090.551,
+      "Février": 32630.551,
+      "Mars": 106430.551,
+      "Avril": 109644.837,
+      "Mai": 117684.837,
+      "Juin": 108564.837,
+      "Juillet": 124704.837,
+      "Août": 74424.837,
+      "Septembre": 52328.473,
+      "Octobre": 16410.292,
+      "Novembre": 36873.449,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 28020.0,
+      "Février": 8700.0,
+      "Mars": 62880.0,
+      "Avril": 18402.857,
+      "Mai": -3557.143,
+      "Juin": 5160.0,
+      "Juillet": 26760.0,
+      "Août": 46560.0,
+      "Septembre": 48016.364,
+      "Octobre": 52458.972,
+      "Novembre": 34938.972,
+      "Décembre": 29810.551
+     }
+    }
+   }
+  },
+  "Lambert Karine": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 241740.0,
+      "Février": 241800.0,
+      "Mars": 248132.727,
+      "Avril": 233312.727,
+      "Mai": 223172.727,
+      "Juin": 213812.727,
+      "Juillet": 216692.727,
+      "Août": 148052.727,
+      "Septembre": 165769.091,
+      "Octobre": 172696.364,
+      "Novembre": 177742.679,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 227940.0,
+      "Février": 235740.0,
+      "Mars": 236220.0,
+      "Avril": 196860.0,
+      "Mai": 234600.0,
+      "Juin": 246960.0,
+      "Juillet": 235200.0,
+      "Août": 214020.0,
+      "Septembre": 215760.0,
+      "Octobre": 201240.0,
+      "Novembre": 206700.0,
+      "Décembre": 226500.0
+     }
+    }
+   }
+  },
+  "Leboutte Aurore": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 265740.0,
+      "Février": 276660.0,
+      "Mars": 282480.0,
+      "Avril": 273420.0,
+      "Mai": 295020.0,
+      "Juin": 278820.0,
+      "Juillet": 128700.0,
+      "Août": 139860.0,
+      "Septembre": 127140.0,
+      "Octobre": 143520.0,
+      "Novembre": 137640.0,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 151560.0,
+      "Février": 155160.0,
+      "Mars": 170400.0,
+      "Avril": 163560.0,
+      "Mai": 199860.0,
+      "Juin": 207240.0,
+      "Juillet": 222360.0,
+      "Août": 235560.0,
+      "Septembre": 237720.0,
+      "Octobre": 236040.0,
+      "Novembre": 256440.0,
+      "Décembre": 256080.0
+     }
+    }
+   }
+  },
+  "Lemaitre Morgand": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 27283.636,
+      "Février": 24403.636,
+      "Mars": 58183.636,
+      "Avril": 37663.636,
+      "Mai": 37663.636,
+      "Juin": 35863.636,
+      "Juillet": 31003.636,
+      "Août": 36823.636,
+      "Septembre": 25903.636,
+      "Octobre": 17547.273,
+      "Novembre": 28347.273,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 7200.0,
+      "Février": 6600.0,
+      "Mars": 6600.0,
+      "Avril": 29700.0,
+      "Mai": 13380.0,
+      "Juin": 37560.0,
+      "Juillet": 51960.0,
+      "Août": 44580.0,
+      "Septembre": 28243.636,
+      "Octobre": 21883.636,
+      "Novembre": 24283.636,
+      "Décembre": 24283.636
+     }
+    }
+   }
+  },
+  "Liégeois Joell": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 1320.0,
+      "Février": 10680.0,
+      "Mars": 16821.818,
+      "Avril": 25641.818,
+      "Mai": 36441.818,
+      "Juin": 42981.818,
+      "Juillet": 45381.818,
+      "Août": 56001.818,
+      "Septembre": 64620.0,
+      "Octobre": 74160.0,
+      "Novembre": 74668.421,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 20340.0,
+      "Février": 20340.0,
+      "Mars": 20340.0,
+      "Avril": 19080.0,
+      "Mai": 40020.0,
+      "Juin": 35760.0,
+      "Juillet": 46140.0,
+      "Août": 56520.0,
+      "Septembre": 67320.0,
+      "Octobre": 78120.0,
+      "Novembre": 88320.0,
+      "Décembre": 2100.0
+     }
+    }
+   }
+  },
+  "Logist Gilles": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 59475.916,
+      "Février": 66675.916,
+      "Mars": 66675.916,
+      "Avril": 76467.916,
+      "Mai": 88947.916,
+      "Juin": 88947.916,
+      "Juillet": 78147.916,
+      "Août": 89007.916,
+      "Septembre": 102426.098,
+      "Octobre": 98826.098,
+      "Novembre": 97749.256,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 40500.0,
+      "Février": 51300.0,
+      "Mars": 64671.429,
+      "Avril": 55491.429,
+      "Mai": 59091.429,
+      "Juin": 81720.0,
+      "Juillet": 43149.6,
+      "Août": 57549.6,
+      "Septembre": 68409.6,
+      "Octobre": 72069.6,
+      "Novembre": 64629.6,
+      "Décembre": 59895.916
+     }
+    }
+   }
+  },
+  "Magnus Christine": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 38968.449,
+      "Février": 60568.449,
+      "Mars": 53875.721,
+      "Avril": 47097.436,
+      "Mai": 68697.436,
+      "Juin": 62937.436,
+      "Juillet": 84537.436,
+      "Août": 106137.436,
+      "Septembre": 99395.617,
+      "Octobre": 119675.617,
+      "Novembre": 133431.407,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 35400.0,
+      "Février": 56040.0,
+      "Mars": 47194.286,
+      "Avril": 58474.286,
+      "Mai": 74434.286,
+      "Juin": 66000.0,
+      "Juillet": 60240.0,
+      "Août": 81840.0,
+      "Septembre": 103440.0,
+      "Octobre": 93140.87,
+      "Novembre": 60020.87,
+      "Décembre": 62728.449
+     }
+    }
+   }
+  },
+  "Martinot Alain": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 161580.0,
+      "Février": 161580.0,
+      "Mars": 161580.0,
+      "Avril": 161580.0,
+      "Mai": 118308.0,
+      "Juin": 47028.0,
+      "Juillet": 30468.0,
+      "Août": 10368.0,
+      "Septembre": 21168.0,
+      "Octobre": 31968.0,
+      "Novembre": 42768.0,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": 43800.0,
+     "mois": {
+      "Janvier": 145020.0,
+      "Février": 114600.0,
+      "Mars": 101640.0,
+      "Avril": 121440.0,
+      "Mai": 139980.0,
+      "Juin": 161580.0,
+      "Juillet": 161580.0,
+      "Août": 161580.0,
+      "Septembre": 161580.0,
+      "Octobre": 161580.0,
+      "Novembre": 161580.0,
+      "Décembre": 161580.0
+     }
+    }
+   }
+  },
+  "Moscato Victor": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 56760.0,
+      "Février": 59400.0,
+      "Mars": 145740.0,
+      "Avril": 181140.0,
+      "Mai": 151620.0,
+      "Juin": 163260.0,
+      "Juillet": 176280.0,
+      "Août": 244320.0,
+      "Septembre": 214614.545,
+      "Octobre": 29961.818,
+      "Novembre": 50424.976,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 73560.0,
+      "Février": 60840.0,
+      "Mars": 51480.0,
+      "Avril": 51480.0,
+      "Mai": 34320.0,
+      "Juin": 70320.0,
+      "Juillet": 99480.0,
+      "Août": 139560.0,
+      "Septembre": 119460.0,
+      "Octobre": 65580.0,
+      "Novembre": 81660.0,
+      "Décembre": 62700.0
+     }
+    }
+   }
+  },
+  "Ndema Adrien": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": null,
+      "Février": null,
+      "Mars": null,
+      "Avril": null,
+      "Mai": 18600.0,
+      "Juin": 25483.636,
+      "Juillet": 33343.636,
+      "Août": 34826.494,
+      "Septembre": 14682.857,
+      "Octobre": 23655.584,
+      "Novembre": 45255.584,
+      "Décembre": null
+     }
+    }
+   }
+  },
+  "Nezer Patrick": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 177261.6,
+      "Février": 168921.6,
+      "Mars": 238041.6,
+      "Avril": 221241.6,
+      "Mai": 238521.6,
+      "Juin": 197301.6,
+      "Juillet": 165261.6,
+      "Août": 166420.457,
+      "Septembre": 156340.457,
+      "Octobre": 151137.912,
+      "Novembre": 140577.912,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 76980.0,
+      "Février": 67380.0,
+      "Mars": 134580.0,
+      "Avril": 206460.0,
+      "Mai": 196500.0,
+      "Juin": 213960.0,
+      "Juillet": 201789.6,
+      "Août": 225729.6,
+      "Septembre": 235989.6,
+      "Octobre": 193749.6,
+      "Novembre": 177501.6,
+      "Décembre": 164181.6
+     }
+    }
+   }
+  },
+  "Nolet Frédéric": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 120355.573,
+      "Février": 131455.573,
+      "Mars": 131335.573,
+      "Avril": 133619.002,
+      "Mai": 100799.002,
+      "Juin": 107036.82,
+      "Juillet": 109856.82,
+      "Août": 95936.82,
+      "Septembre": 115616.82,
+      "Octobre": 103376.82,
+      "Novembre": 115016.82,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 120960.0,
+      "Février": 122280.0,
+      "Mars": 134400.0,
+      "Avril": 116460.0,
+      "Mai": 125400.0,
+      "Juin": 133980.0,
+      "Juillet": 136629.6,
+      "Août": 142449.6,
+      "Septembre": 142392.873,
+      "Octobre": 132605.047,
+      "Novembre": 139205.047,
+      "Décembre": 130255.573
+     }
+    }
+   }
+  },
+  "Paquay Thierry": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 169505.455,
+      "Février": 180305.455,
+      "Mars": 135905.455,
+      "Avril": 142325.455,
+      "Mai": 108245.455,
+      "Juin": 76865.455,
+      "Juillet": 60065.455,
+      "Août": 64745.455,
+      "Septembre": 74525.455,
+      "Octobre": 85325.455,
+      "Novembre": 96065.455,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 281100.0,
+      "Février": 294960.0,
+      "Mars": 309720.0,
+      "Avril": 289380.0,
+      "Mai": 307740.0,
+      "Juin": 338520.0,
+      "Juillet": 224400.0,
+      "Août": 85200.0,
+      "Septembre": 91805.455,
+      "Octobre": 132725.455,
+      "Novembre": 143405.455,
+      "Décembre": 159605.455
+     }
+    }
+   }
+  },
+  "Pesesse Nicolas": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 45235.191,
+      "Février": 35035.191,
+      "Mars": 51117.373,
+      "Avril": 38090.516,
+      "Mai": 45235.457,
+      "Juin": 51531.093,
+      "Juillet": 55917.95,
+      "Août": 136977.95,
+      "Septembre": 135779.041,
+      "Octobre": 56546.314,
+      "Novembre": 34310.946,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 14820.0,
+      "Février": 25620.0,
+      "Mars": 21780.0,
+      "Avril": 26820.0,
+      "Mai": 19260.0,
+      "Juin": 69540.0,
+      "Juillet": 135069.6,
+      "Août": 115329.6,
+      "Septembre": 120500.509,
+      "Octobre": 109958.77,
+      "Novembre": 91778.77,
+      "Décembre": 45175.191
+     }
+    }
+   }
+  },
+  "Poiret Stéphanie": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 104700.0,
+      "Février": 83940.0,
+      "Mars": 91303.636,
+      "Avril": 82183.636,
+      "Mai": 57763.636,
+      "Juin": 52363.636,
+      "Juillet": 33043.636,
+      "Août": 22723.636,
+      "Septembre": 34663.636,
+      "Octobre": 121363.636,
+      "Novembre": 95923.636,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 203160.0,
+      "Février": 181920.0,
+      "Mars": 131340.0,
+      "Avril": 152100.0,
+      "Mai": 158100.0,
+      "Juin": 180360.0,
+      "Juillet": 185820.0,
+      "Août": 63540.0,
+      "Septembre": 71040.0,
+      "Octobre": 139680.0,
+      "Novembre": 167040.0,
+      "Décembre": 147720.0
+     }
+    }
+   }
+  },
+  "Pourlier Florent": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 31188.142,
+      "Février": 31188.142,
+      "Mars": 29328.142,
+      "Avril": 31899.571,
+      "Mai": 24039.571,
+      "Juin": 18235.934,
+      "Juillet": 23961.649,
+      "Août": 23301.649,
+      "Septembre": 55821.649,
+      "Octobre": 37701.649,
+      "Novembre": 1493.228,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 65760.0,
+      "Février": 64320.0,
+      "Mars": 59160.0,
+      "Avril": 64320.0,
+      "Mai": 74100.0,
+      "Juin": 100560.0,
+      "Juillet": 95105.455,
+      "Août": 100865.455,
+      "Septembre": 81807.273,
+      "Octobre": 80268.142,
+      "Novembre": 31188.142,
+      "Décembre": 31188.142
+     }
+    }
+   }
+  },
+  "Pretto Olivier": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 405300.0,
+      "Février": 468360.0,
+      "Mars": 559080.0,
+      "Avril": 645960.0,
+      "Mai": 688260.0,
+      "Juin": 780960.0,
+      "Juillet": 796680.0,
+      "Août": 662040.0,
+      "Septembre": 619560.0,
+      "Octobre": 597360.0,
+      "Novembre": 618960.0,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 260580.0,
+      "Février": 239280.0,
+      "Mars": 219960.0,
+      "Avril": 255660.0,
+      "Mai": 206280.0,
+      "Juin": 165480.0,
+      "Juillet": 133260.0,
+      "Août": 145260.0,
+      "Septembre": 285060.0,
+      "Octobre": 464340.0,
+      "Novembre": 421020.0,
+      "Décembre": 497340.0
+     }
+    }
+   }
+  },
+  "Renard Jean-François": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 4303.923,
+      "Février": 4303.923,
+      "Mars": 987.56,
+      "Avril": 5813.274,
+      "Mai": 15173.274,
+      "Juin": 21391.456,
+      "Juillet": 35791.456,
+      "Août": 43831.456,
+      "Septembre": 56251.456,
+      "Octobre": 55820.547,
+      "Novembre": 35960.547,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 18654.545,
+      "Février": 18414.545,
+      "Mars": 3054.545,
+      "Avril": -3116.883,
+      "Mai": 483.117,
+      "Juin": 24480.0,
+      "Juillet": 19854.545,
+      "Août": 35394.545,
+      "Septembre": 37521.818,
+      "Octobre": 10221.818,
+      "Novembre": 621.818,
+      "Décembre": 4303.923
+     }
+    }
+   }
+  },
+  "Seghiar Imrane": {
+   "annees": {
+    "2025": {
+     "aPrendre": 0.0,
+     "mois": {
+      "Janvier": null,
+      "Février": null,
+      "Mars": null,
+      "Avril": null,
+      "Mai": null,
+      "Juin": null,
+      "Juillet": null,
+      "Août": null,
+      "Septembre": null,
+      "Octobre": null,
+      "Novembre": 20580.0,
+      "Décembre": 17040.0
+     }
+    }
+   }
+  },
+  "Sevrin Jérôme": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 114125.635,
+      "Février": 128225.635,
+      "Mars": 83525.635,
+      "Avril": 86705.635,
+      "Mai": 76085.635,
+      "Juin": 82685.635,
+      "Juillet": 99965.635,
+      "Août": 91505.635,
+      "Septembre": 96672.835,
+      "Octobre": 105852.835,
+      "Novembre": 112572.835,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 92116.364,
+      "Février": 2356.364,
+      "Mars": 10936.364,
+      "Avril": 24136.364,
+      "Mai": 17296.364,
+      "Juin": 49087.2,
+      "Juillet": 63307.2,
+      "Août": 80587.2,
+      "Septembre": 94927.2,
+      "Octobre": 82925.635,
+      "Novembre": 88025.635,
+      "Décembre": 97625.635
+     }
+    }
+   }
+  },
+  "Stourme Pascal": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 202320.0,
+      "Février": 204000.0,
+      "Mars": 204600.0,
+      "Avril": 205752.0,
+      "Mai": 206412.0,
+      "Juin": 199212.0,
+      "Juillet": 178932.0,
+      "Août": 145632.0,
+      "Septembre": 144612.0,
+      "Octobre": 151932.0,
+      "Novembre": 148932.0,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": 960.0,
+     "mois": {
+      "Janvier": 205200.0,
+      "Février": 208680.0,
+      "Mars": 220680.0,
+      "Avril": 218220.0,
+      "Mai": 207600.0,
+      "Juin": 232320.0,
+      "Juillet": 234720.0,
+      "Août": 221760.0,
+      "Septembre": 218460.0,
+      "Octobre": 211140.0,
+      "Novembre": 214920.0,
+      "Décembre": 207900.0
+     }
+    }
+   }
+  },
+  "Susam Ismail": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 300180.0,
+      "Février": 158460.0,
+      "Mars": 149880.0,
+      "Avril": 174780.0,
+      "Mai": 185580.0,
+      "Juin": 203580.0,
+      "Juillet": 143100.0,
+      "Août": 155400.0,
+      "Septembre": 175260.0,
+      "Octobre": 194940.0,
+      "Novembre": 205228.421,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 291840.0,
+      "Février": 313440.0,
+      "Mars": 190011.429,
+      "Avril": 206991.429,
+      "Mai": 215811.429,
+      "Juin": 251160.0,
+      "Juillet": 181020.0,
+      "Août": 202620.0,
+      "Septembre": 221100.0,
+      "Octobre": 242700.0,
+      "Novembre": 261000.0,
+      "Décembre": 282600.0
+     }
+    }
+   }
+  },
+  "Tibeau Sébastien": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 34020.0,
+      "Février": 48900.0,
+      "Mars": 37538.182,
+      "Avril": 12218.182,
+      "Mai": -9081.818,
+      "Juin": -13821.818,
+      "Juillet": -14181.818,
+      "Août": -23053.247,
+      "Septembre": -38587.792,
+      "Octobre": -21580.519,
+      "Novembre": -29254.204,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": 0.0,
+     "mois": {
+      "Janvier": null,
+      "Février": null,
+      "Mars": null,
+      "Avril": null,
+      "Mai": null,
+      "Juin": null,
+      "Juillet": null,
+      "Août": null,
+      "Septembre": 21600.0,
+      "Octobre": 21900.0,
+      "Novembre": 30300.0,
+      "Décembre": 30660.0
+     }
+    }
+   }
+  },
+  "Valdes German": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 91000.8,
+      "Février": 55720.8,
+      "Mars": 75160.8,
+      "Avril": 90520.8,
+      "Mai": 95740.8,
+      "Juin": 101028.0,
+      "Juillet": 115488.0,
+      "Août": 128808.0,
+      "Septembre": 121968.0,
+      "Octobre": 137150.4,
+      "Novembre": 138264.0,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 14700.0,
+      "Février": 33360.0,
+      "Mars": 12180.0,
+      "Avril": 26100.0,
+      "Mai": 27720.0,
+      "Juin": 46200.0,
+      "Juillet": 60600.0,
+      "Août": 77640.0,
+      "Septembre": 69420.0,
+      "Octobre": 88860.0,
+      "Novembre": 87624.0,
+      "Décembre": 72100.8
+     }
+    }
+   }
+  },
+  "Vandenbosch Emmanuel": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 37107.036,
+      "Février": 33807.036,
+      "Mars": 42277.945,
+      "Avril": 53077.945,
+      "Mai": 61792.768,
+      "Juin": 52912.768,
+      "Juillet": 54832.768,
+      "Août": 38152.768,
+      "Septembre": 29610.95,
+      "Octobre": 27270.95,
+      "Novembre": 2370.95,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 14700.0,
+      "Février": 14700.0,
+      "Mars": 14700.0,
+      "Avril": 14700.0,
+      "Mai": 14700.0,
+      "Juin": 41880.0,
+      "Juillet": 57060.0,
+      "Août": 51240.0,
+      "Septembre": 48261.818,
+      "Octobre": 45147.036,
+      "Novembre": 48867.036,
+      "Décembre": 30987.036
+     }
+    }
+   }
+  },
+  "Vilches Jonathan": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 152527.636,
+      "Février": 160567.636,
+      "Mars": 196174.909,
+      "Avril": 193594.909,
+      "Mai": 180814.909,
+      "Juin": 172633.091,
+      "Juillet": 154513.091,
+      "Août": 155593.091,
+      "Septembre": 165073.091,
+      "Octobre": 140260.364,
+      "Novembre": 144406.679,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 98629.091,
+      "Février": 88129.091,
+      "Mars": 85729.091,
+      "Avril": 87169.091,
+      "Mai": 97429.091,
+      "Juin": 116280.0,
+      "Juillet": 95160.0,
+      "Août": 107460.0,
+      "Septembre": 104647.636,
+      "Octobre": 87727.636,
+      "Novembre": 109327.636,
+      "Décembre": 130927.636
+     }
+    }
+   }
+  },
+  "Vitarella Anthony": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": null,
+      "Février": 21600.0,
+      "Mars": 43200.0,
+      "Avril": 61200.0,
+      "Mai": 63840.0,
+      "Juin": 80880.0,
+      "Juillet": 84540.0,
+      "Août": 85380.0,
+      "Septembre": 105840.0,
+      "Octobre": 83280.0,
+      "Novembre": 90540.0,
+      "Décembre": null
+     }
+    }
+   }
+  },
+  "Wauthelet Jimmy": {
+   "annees": {
+    "2026": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 105516.522,
+      "Février": 81756.522,
+      "Mars": 75396.522,
+      "Avril": 89796.522,
+      "Mai": 81414.169,
+      "Juin": 79815.987,
+      "Juillet": 101415.987,
+      "Août": 99615.987,
+      "Septembre": 72255.987,
+      "Octobre": 70695.987,
+      "Novembre": 59599.145,
+      "Décembre": null
+     }
+    },
+    "2025": {
+     "aPrendre": null,
+     "mois": {
+      "Janvier": 135240.0,
+      "Février": 119880.0,
+      "Mars": 59400.0,
+      "Avril": 70200.0,
+      "Mai": 60600.0,
+      "Juin": 109800.0,
+      "Juillet": 131400.0,
+      "Août": 150900.0,
+      "Septembre": 170160.0,
+      "Octobre": 167136.522,
+      "Novembre": 143136.522,
+      "Décembre": 121296.522
+     }
+    }
+   }
+  }
+ }
+}
