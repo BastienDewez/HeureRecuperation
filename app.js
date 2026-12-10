@@ -206,7 +206,7 @@ function updateNegativeAlert(agentName, year, lastMonth, hours) {
   if (!box) return;
   const latestYear = state.years.find((y) => state.workbookData[y][agentName]);
   if (lastMonth && hours < 0 && year === latestYear) {
-    box.textContent = `⚠ Votre solde d'heures est négatif au ${lastDayOfMonth(lastMonth, year)} ${lastMonth.toLowerCase()} ${year} (${formatSignedDuration(hours)}). Veuillez vous rapprocher du service administratif.`;
+    box.textContent = `⚠ Votre solde d'heures est négatif au ${lastDayOfMonth(lastMonth, year)} ${lastMonth.toLowerCase()} ${year} (${formatSignedDuration(hours)}). Veuillez vous remettre en ordre.`;
     setHidden(box, false);
   } else {
     box.textContent = '';
