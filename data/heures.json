@@ -1,6 +1,6 @@
 {
  "version": 1,
- "misAJour": "2026-12-10T12:06:24.556Z",
+ "misAJour": "2026-12-10T12:12:26.947Z",
  "agents": {
   "Becker Dylan": {
    "annees": {
@@ -1425,9 +1425,9 @@
       "Juin": 163260,
       "Juillet": 176280,
       "Août": 244320,
-      "Septembre": 214614.545,
-      "Octobre": 3594.545,
-      "Novembre": 24057.703,
+      "Septembre": 214560,
+      "Octobre": 3540,
+      "Novembre": 24003.158,
       "Décembre": null
      }
     }
