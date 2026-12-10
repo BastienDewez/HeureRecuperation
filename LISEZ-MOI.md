@@ -2,7 +2,7 @@
 
 ## Ce qui change
 - Les soldes que voient les agents viennent maintenant de **`data/heures.json`** (plus des 3 fichiers Excel).
-- Une nouvelle page **`admin.html`** permet d'encoder, pour chaque agent et chaque mois : occupation, jours ouvrés, jours malade, MIOF, absence injustifiée, heures de récup, heures supp, Calcul 6H et solde fin. Les valeurs sont enregistrées telles que saisies : l'application ne calcule rien.
+- Une nouvelle page **`admin.html`** permet d'encoder, pour chaque agent et chaque mois : occupation, jours ouvrés, jours malade, MIOF, absence injustifiée, heures de récup, heures supp, Calcul 6H et solde fin. Le **solde fin** est calculé automatiquement (solde début − récup + supp + Calcul 6H) ; le **solde début** reprend le solde fin du mois précédent (janvier : solde d'ouverture + maladie 11/10) et peut être remplacé à la main (case dorée, comme les remises à niveau de votre Excel, ex. juin 2025). Le Calcul 6H reste à saisir. Un **total** des jours malade, MIOF et absences injustifiées s'affiche sous le tableau.
 - Les jours de maladie, MIOF et absences injustifiées sont **chiffrés** (`data/details.enc.json`) car le dépôt est public. Les agents ne voient que les soldes.
 
 ## Installation (une seule fois)

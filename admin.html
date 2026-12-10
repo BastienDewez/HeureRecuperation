@@ -65,13 +65,18 @@ details ol{margin:8px 0 0;padding-left:20px}
 .yearbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px}
 .yearbox .field{margin:0}
 .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);margin-top:16px}
-table.grid{border-collapse:collapse;width:100%;min-width:980px;font-size:13px}
+table.grid{border-collapse:collapse;width:100%;min-width:1120px;font-size:13px}
 .grid th{position:sticky;top:0;text-align:left;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);background:var(--paper);padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
 .grid td{padding:6px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
 .grid tr:last-child td{border-bottom:none}
 .grid td.m{font-weight:600;padding-left:12px;white-space:nowrap;position:sticky;left:0;background:var(--card)}
 .grid input{padding:8px 8px;font-size:13px;min-width:70px}
 .grid td.pub{text-align:center}
+.grid input.calc{background:var(--paper);color:var(--ink);font-weight:600;cursor:default}
+.grid input.auto{background:var(--paper);color:var(--ink-soft)}
+.grid input.manual{background:var(--brass-soft);border-color:var(--brass);font-weight:600}
+.grid tfoot td{padding:9px 6px;border-top:2px solid var(--ink);font-family:var(--font-mono);font-weight:600;background:var(--paper)}
+.grid tfoot td.m{font-family:var(--font-display);background:var(--paper)}
 .grid input[type=checkbox]{width:18px;height:18px;min-width:0;accent-color:var(--focus)}
 .grid tr.is-published td.m{box-shadow:inset 3px 0 0 var(--focus)}
 .hint{color:var(--ink-soft);font-size:12px;line-height:1.5;margin:12px 2px 0}
@@ -179,14 +184,22 @@ table.imp{border-collapse:collapse;width:100%;font-size:13px}
         <thead>
           <tr>
             <th>Mois</th><th title="Si coché, l'agent voit le solde de ce mois">Visible</th>
+            <th title="Reprend le solde fin du mois précédent. Tapez une valeur pour la remplacer ; videz la case pour revenir au calcul.">Solde début</th>
             <th>Occupation</th><th>Jours ouvrés</th><th>Jours malade</th><th>Jours MIOF</th><th>Abs. injustifiée</th>
             <th>Heure de récup</th><th>Heure supp</th><th>Calcul 6H</th><th>Solde fin</th>
           </tr>
         </thead>
         <tbody id="grid-body"></tbody>
+        <tfoot>
+          <tr>
+            <td class="m">Total</td><td></td><td></td><td></td><td></td>
+            <td id="tot-malade">0</td><td id="tot-miof">0</td><td id="tot-absInj">0</td>
+            <td colspan="4"></td>
+          </tr>
+        </tfoot>
       </table>
     </div>
-    <p class="hint">Durées au format <code>h:mm</code> (ex. <code>27:35</code>, négatif : <code>-3:17</code>). Les jours acceptent les décimales (<code>0,5</code>). Un mois n'apparaît chez l'agent que si « Visible » est coché ; son <em>solde fin</em> est alors obligatoire. Rien n'est calculé par l'application : les valeurs sont enregistrées telles que saisies.</p>
+    <p class="hint">Durées au format <code>h:mm</code> (ex. <code>27:35</code>, négatif : <code>-3:17</code>). Les jours acceptent les décimales (<code>0,5</code>). Un mois n'apparaît chez l'agent que si « Visible » est coché ; son <em>solde fin</em> est alors obligatoire. Le <strong>solde fin</strong> est calculé : solde début − heure de récup + heure supp + Calcul 6H. Le <strong>solde début</strong> reprend le solde fin du mois précédent (en janvier : solde d'ouverture + maladie 11/10) ; tapez une valeur pour le remplacer (case dorée), videz la case pour revenir au calcul. Le Calcul 6H reste à saisir.</p>
   </section>
 
   <!-- ===== IMPORT EXCEL ===== -->
@@ -429,7 +442,7 @@ function buildPublicAll(det) {
 }
 function emptyMonth() {
   return { occupation: null, joursOuvres: null, malade: null, miof: null, absInj: null,
-           recup: null, supp: null, calcul6h: null, soldeFin: null, publie: false };
+           recup: null, supp: null, calcul6h: null, soldeFin: null, soldeDebut: null, publie: false };
 }
 
 /* ---------- Connexion ---------- */
@@ -490,7 +503,7 @@ async function login() {
 
     S.salt = crypto.getRandomValues(new Uint8Array(16));
     S.key = await deriveKey(pass, S.salt, KDF_ITER);
-    S.det = seed;
+    S.det = normalizeDetails(seed);
     S.detSha = await putFile(DET_PATH, await encryptJson(S.det), null, 'Initialisation des données chiffrées');
     if (pubFile) {
       S.pub = JSON.parse(pubFile.text); S.pubSha = pubFile.sha;
@@ -507,7 +520,7 @@ async function login() {
       if (err.message === 'WRONG_PASSPHRASE') throw new Error('Phrase secrète incorrecte.');
       throw err;
     }
-    S.det = dec.obj; S.key = dec.key; S.salt = dec.salt; S.detSha = detFile.sha;
+    S.det = normalizeDetails(dec.obj); S.key = dec.key; S.salt = dec.salt; S.detSha = detFile.sha;
     if (pubFile) { S.pub = JSON.parse(pubFile.text); S.pubSha = pubFile.sha; }
     else {
       S.pub = buildPublicAll(S.det);
@@ -565,6 +578,7 @@ function selectAgent(nom, year) {
 function renderYear() {
   const a = S.det.agents[S.agent];
   const y = a.annees[S.year];
+  normalizeYear(y);
   const prev = String(Number(S.year) - 1);
   $('lbl-ouverture').textContent = `Solde d'ouverture (31/12/${prev})`;
   $('lbl-aprendre').textContent = `Solde à prendre avant le 31/08/${S.year}`;
@@ -578,6 +592,7 @@ function renderYear() {
     const d = y.mois[m] || emptyMonth();
     const tr = document.createElement('tr');
     tr.dataset.month = m;
+    tr.dataset.manual = d.soldeDebut != null ? '1' : '0';
     if (d.publie) tr.className = 'is-published';
 
     const tdM = document.createElement('td'); tdM.className = 'm'; tdM.textContent = m; tr.appendChild(tdM);
@@ -588,12 +603,22 @@ function renderYear() {
     cb.addEventListener('change', () => { tr.classList.toggle('is-published', cb.checked); markDirty(); });
     tdP.appendChild(cb); tr.appendChild(tdP);
 
+    // Solde début : automatique (solde fin du mois précédent) ou saisi à la main
+    const tdD = document.createElement('td');
+    const di = document.createElement('input'); di.type = 'text'; di.dataset.field = 'soldeDebut'; di.dataset.dur = '1';
+    di.placeholder = 'h:mm';
+    setDurInput(di, d.soldeDebut);
+    di.setAttribute('aria-label', `${m} — solde début`);
+    di.addEventListener('input', () => { tr.dataset.manual = '1'; markDirty(); recompute(); });
+    di.addEventListener('change', () => { if (!di.value.trim()) { tr.dataset.manual = '0'; recompute(); } });
+    tdD.appendChild(di); tr.appendChild(tdD);
+
     NUM_FIELDS.forEach((f) => {
       const td = document.createElement('td');
       const i = document.createElement('input'); i.type = 'text'; i.inputMode = 'decimal'; i.dataset.field = f;
       i.value = d[f] == null ? '' : String(d[f]).replace('.', ',');
       i.setAttribute('aria-label', `${m} — ${f}`);
-      i.addEventListener('input', markDirty);
+      i.addEventListener('input', () => { markDirty(); recompute(); });
       td.appendChild(i); tr.appendChild(td);
     });
     DUR_FIELDS.forEach((f) => {
@@ -602,15 +627,81 @@ function renderYear() {
       i.placeholder = 'h:mm';
       setDurInput(i, d[f]);
       i.setAttribute('aria-label', `${m} — ${f}`);
-      i.addEventListener('input', markDirty);
+      if (f === 'soldeFin') {
+        i.readOnly = true; i.tabIndex = -1; i.className = 'calc';
+        i.title = 'Calculé : solde début − heure de récup + heure supp + Calcul 6H';
+      } else {
+        i.addEventListener('input', () => { markDirty(); recompute(); });
+      }
       td.appendChild(i); tr.appendChild(td);
     });
     body.appendChild(tr);
   });
+  recompute();
   setDirty(false);
 }
 
-['f-ouverture', 'f-maladie', 'f-aprendre'].forEach((id) => $(id).addEventListener('input', markDirty));
+/* ---------- Calcul du solde fin et des totaux ---------- */
+function readDurSafe(el) { const v = readDurInput(el); return Number.isNaN(v) ? null : v; }
+function fmtNum(n) { return String(Math.round(n * 100) / 100).replace('.', ','); }
+
+function recompute() {
+  const ouv = readDurSafe($('f-ouverture'));
+  const mal = readDurSafe($('f-maladie'));
+  let prevFin = (ouv == null && mal == null) ? null : (ouv || 0) + (mal || 0);
+  document.querySelectorAll('#grid-body tr').forEach((tr) => {
+    const g = (f) => tr.querySelector(`[data-field="${f}"]`);
+    const debutEl = g('soldeDebut');
+    const manual = tr.dataset.manual === '1';
+    let debut;
+    if (manual) {
+      const v = readDurSafe(debutEl);
+      debut = v == null ? prevFin : v;      // saisie en cours / invalide : on garde le calcul
+    } else {
+      debut = prevFin;
+      setDurInput(debutEl, debut);
+    }
+    debutEl.classList.toggle('manual', manual);
+    debutEl.classList.toggle('auto', !manual);
+    const num = (f) => { const n = parseNum(g(f).value); return Number.isNaN(n) ? null : n; };
+    const recup = readDurSafe(g('recup')), supp = readDurSafe(g('supp')), c6 = readDurSafe(g('calcul6h'));
+    const active = NUM_FIELDS.map(num).concat([recup, supp, c6]).some((v) => v != null);
+    const fin = (active && debut != null) ? Math.round((debut - (recup || 0) + (supp || 0) + (c6 || 0)) * 1000) / 1000 : null;
+    setDurInput(g('soldeFin'), fin);
+    prevFin = fin;
+  });
+  ['malade', 'miof', 'absInj'].forEach((f) => {
+    let t = 0;
+    document.querySelectorAll(`#grid-body [data-field="${f}"]`).forEach((el) => {
+      const n = parseNum(el.value); if (n != null && !Number.isNaN(n)) t += n;
+    });
+    $('tot-' + f).textContent = fmtNum(t);
+  });
+}
+
+/* Données antérieures à la colonne « Solde début » : on retrouve les soldes de début saisis à la main
+   (ceux qui ne reprenaient pas le solde fin du mois précédent) à partir des valeurs enregistrées. */
+function monthActive(d) { return NUM_FIELDS.concat(['recup', 'supp', 'calcul6h']).some((f) => d[f] != null); }
+function normalizeYear(y) {
+  let prevFin = (y.ouverture == null && y.maladie1110 == null) ? null : (y.ouverture || 0) + (y.maladie1110 || 0);
+  MONTHS.forEach((m) => {
+    const d = y.mois[m]; if (!d) return;
+    if (d.soldeDebut === undefined) {
+      d.soldeDebut = null;
+      if (d.soldeFin != null && monthActive(d)) {
+        const implied = d.soldeFin + (d.recup || 0) - (d.supp || 0) - (d.calcul6h || 0);
+        if (prevFin == null || Math.abs(implied - prevFin) > 1) d.soldeDebut = Math.round(implied * 1000) / 1000;
+      }
+    }
+    prevFin = d.soldeFin;
+  });
+}
+function normalizeDetails(det) {
+  Object.values(det.agents).forEach((a) => Object.values(a.annees).forEach(normalizeYear));
+  return det;
+}
+
+['f-ouverture', 'f-maladie', 'f-aprendre'].forEach((id) => $(id).addEventListener('input', () => { markDirty(); recompute(); }));
 function markDirty() { setDirty(true); }
 function setDirty(v) {
   S.dirty = v;
@@ -650,6 +741,7 @@ function collectYear() {
     tr.querySelectorAll('input').forEach((el) => {
       const f = el.dataset.field;
       if (f === 'publie') d.publie = el.checked;
+      else if (f === 'soldeDebut') d.soldeDebut = tr.dataset.manual === '1' ? durVal(el) : null;
       else if (el.dataset.dur) d[f] = durVal(el);
       else { const n = parseNum(el.value); if (Number.isNaN(n)) flag(el); else d[f] = n; }
     });
@@ -661,7 +753,7 @@ function collectYear() {
   });
   if (bad) {
     return { error: missingSolde
-      ? `Le mois de ${missingSolde} est « visible » mais son solde fin est vide. Corrigez les champs en rouge.`
+      ? `Le mois de ${missingSolde} est « visible » mais son solde fin ne peut pas être calculé (aucune donnée saisie ou solde début manquant).`
       : 'Certaines valeurs sont invalides (champs en rouge). Durées : h:mm — nombres : 0,5.' };
   }
   return { value: y };
@@ -703,7 +795,7 @@ async function saveChange(mutate, message) {
   let det;
   try {
     const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToBytes(f.iv) }, S.key, b64ToBytes(f.data));
-    det = JSON.parse(new TextDecoder().decode(plain));
+    det = normalizeDetails(JSON.parse(new TextDecoder().decode(plain)));
   } catch (e) { throw new Error('Impossible de déchiffrer le fichier du dépôt avec la phrase secrète de cette session.'); }
 
   const pubFile = await getFile(PUB_PATH);
@@ -730,7 +822,7 @@ $('reload-btn').addEventListener('click', async () => {
     const f = await getFile(DET_PATH);
     const j = JSON.parse(f.text);
     const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToBytes(j.iv) }, S.key, b64ToBytes(j.data));
-    S.det = JSON.parse(new TextDecoder().decode(plain)); S.detSha = f.sha;
+    S.det = normalizeDetails(JSON.parse(new TextDecoder().decode(plain))); S.detSha = f.sha;
     populateAgents();
     selectAgent(S.det.agents[S.agent] ? S.agent : agentNames()[0], S.year);
     toast('ok', 'Données rechargées depuis GitHub.');
@@ -867,6 +959,7 @@ function applyItem(det, nom, item, secteur, visUntil) {
       if (visUntil != null && yr === maxYear) d.publie = i <= visUntil && d.soldeFin != null;
       o.mois[m] = d;
     });
+    normalizeYear(o);   // retrouve les soldes de début saisis à la main dans Excel
   });
 }
 
