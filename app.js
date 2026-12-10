@@ -143,6 +143,7 @@ function wireLogout() {
     el('hero-value').className = 'hero-value';
     el('hero-sub').textContent = '';
     setHidden('report-chip', true);
+    if (document.getElementById('neg-alert')) setHidden('neg-alert', true);
     el('punch-row').innerHTML = '';
     el('ledger-body').innerHTML = '';
 
@@ -167,6 +168,7 @@ function showDashboard(agentName) {
     el('dash-name').textContent = agentName;
     setHidden('hero-card', true);
     setHidden('report-chip', true);
+    if (document.getElementById('neg-alert')) setHidden('neg-alert', true);
     el('punch-row').innerHTML = '';
     el('ledger-body').innerHTML = '';
     setHidden('dash-empty', false);
@@ -198,6 +200,20 @@ function showDashboard(agentName) {
   setScreen('screen-dashboard');
 }
 
+// Message d'alerte quand le dernier solde de l'année la plus récente est négatif.
+function updateNegativeAlert(agentName, year, lastMonth, hours) {
+  const box = document.getElementById('neg-alert');   // absent d'une ancienne index.html : on ignore
+  if (!box) return;
+  const latestYear = state.years.find((y) => state.workbookData[y][agentName]);
+  if (lastMonth && hours < 0 && year === latestYear) {
+    box.textContent = `⚠ Votre solde d'heures est négatif au ${lastDayOfMonth(lastMonth, year)} ${lastMonth.toLowerCase()} ${year} (${formatSignedDuration(hours)}). Veuillez vous rapprocher du service administratif.`;
+    setHidden(box, false);
+  } else {
+    box.textContent = '';
+    setHidden(box, true);
+  }
+}
+
 function renderYear(agentName, year) {
   const record = state.workbookData[year][agentName];
   const months = record.months;
@@ -212,6 +228,7 @@ function renderYear(agentName, year) {
     el('hero-label').textContent = `Solde au ${lastDayOfMonth(lastMonth, year)} ${lastMonth.toLowerCase()} ${year}`;
     el('hero-value').textContent = formatSignedDuration(hours);
     el('hero-value').className = 'hero-value' + (hours < 0 ? ' negative' : '');
+    updateNegativeAlert(agentName, year, lastMonth, hours);
     const idx = withData.length - 2 >= 0 ? withData[withData.length - 2] : null;
     if (idx) {
       const diff = hours - months[idx] * 24;
@@ -224,6 +241,7 @@ function renderYear(agentName, year) {
     el('hero-value').textContent = '—';
     el('hero-value').className = 'hero-value';
     el('hero-sub').textContent = 'Aucune donnée mensuelle pour cette année.';
+    updateNegativeAlert(agentName, year, null, 0);
   }
 
   // --- Solde reporté ---

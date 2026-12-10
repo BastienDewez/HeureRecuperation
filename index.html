@@ -8,6 +8,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+  .neg-alert{margin:0 0 24px;padding:14px 16px;border-radius:10px;background:var(--rust-soft,#f0dad4);color:var(--rust,#a3402f);border:1px solid #e0b6ac;font-size:14px;line-height:1.5;font-weight:500}
+</style>
 </head>
 <body>
 
@@ -69,6 +72,8 @@
       <span class="chip-dot" aria-hidden="true"></span>
       <span>Solde reporté au <strong id="report-date">—</strong> : <strong id="report-value">—</strong></span>
     </div>
+
+    <div class="neg-alert" id="neg-alert" role="alert" hidden></div>
 
     <h2 class="section-title">Historique mensuel</h2>
     <div class="punch-row" id="punch-row"></div>
