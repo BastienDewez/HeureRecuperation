@@ -1,0 +1,26 @@
+# Mise à jour : accès administrateur
+
+## Ce qui change
+- Les soldes que voient les agents viennent maintenant de **`data/heures.json`** (plus des 3 fichiers Excel).
+- Une nouvelle page **`admin.html`** permet d'encoder, pour chaque agent et chaque mois : occupation, jours ouvrés, jours malade, MIOF, absence injustifiée, heures de récup, heures supp, Calcul 6H et solde fin. Les valeurs sont enregistrées telles que saisies : l'application ne calcule rien.
+- Les jours de maladie, MIOF et absences injustifiées sont **chiffrés** (`data/details.enc.json`) car le dépôt est public. Les agents ne voient que les soldes.
+
+## Installation (une seule fois)
+1. Dans le dépôt GitHub, ajoutez/remplacez : `admin.html`, `app.js`, `data/heures.json`.
+2. Créez un jeton GitHub : Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → *Only select repositories* (ce dépôt) → permission **Contents : Read and write**. Mettez-lui une date d'expiration.
+3. Ouvrez `https://<utilisateur>.github.io/<dépôt>/admin.html`.
+4. Première connexion : collez le jeton, choisissez une **phrase secrète longue** (plusieurs mots), confirmez-la et importez `details-initial.json` (dossier « CONFIDENTIEL », à ne jamais déposer sur GitHub). Supprimez ensuite ce fichier de votre ordinateur.
+5. Supprimez du dépôt les anciens `data/HeureAdmin.xlsx`, `HeureAudio.xlsx`, `HeureLoisir.xlsx` : ils ne servent plus et contiennent les soldes de tous les agents.
+
+## Utilisation
+- Choisir l'agent et l'année, saisir, cocher **Visible** pour les mois que l'agent peut consulter (le solde fin est alors obligatoire), puis **Enregistrer**.
+- Les agents voient la mise à jour après 1 à 10 minutes.
+- **Importer depuis Excel…** : choisissez vos fichiers `CalculHeure*.xlsx` (un ou plusieurs). Un aperçu liste chaque agent reconnu et le nombre de valeurs modifiées ; les agents inconnus sont décochés. L'option « Rendre visibles les mois jusqu'à » évite de cocher « Visible » mois par mois. Rien n'est supprimé : seules les valeurs lues dans Excel remplacent celles de l'application.
+- **Ajouter un agent…** : crée l'agent (nom, secteur, solde d'ouverture facultatif) **et** son accès à l'application (identifiant + code personnel, enregistré sous forme d'empreinte dans `data/agents.json`). Le bouton « Générer » propose un code ; notez-le pour l'agent, il ne pourra pas être relu. Si l'agent existe déjà (par exemple après un import), seuls l'identifiant et le code sont créés.
+- **Ouvrir l'année suivante** crée l'année pour tous les agents (solde d'ouverture repris du solde fin de décembre).
+- Le jeton et la phrase secrète restent en mémoire : fermer l'onglet ou se déconnecter les efface.
+
+## À savoir
+- **Phrase secrète perdue = détails illisibles** (les soldes publics restent). Notez-la en lieu sûr.
+- Il n'y a pas encore de bouton pour retirer un agent ni pour changer un code : pour l'instant, modifiez `data/agents.json` à la main (ou créez un nouvel identifiant).
+- Importés depuis les fichiers `CalculHeure*.xlsx`. Mois visibles = ceux qui figuraient dans vos récapitulatifs (jusqu'à novembre 2026).

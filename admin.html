@@ -81,6 +81,22 @@ table.grid{border-collapse:collapse;width:100%;min-width:980px;font-size:13px}
 .savebar .btn:hover{background:#8f6326}
 .savebar .btn-ghost{color:var(--paper);border-color:#5a615e}
 @media (max-width:720px){.toolbar{grid-template-columns:1fr}.card-body{padding:24px 18px 28px}}
+
+/* boîtes de dialogue */
+dialog{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);color:var(--ink);padding:24px 26px;width:min(880px,94vw);box-shadow:var(--shadow);font-family:var(--font-display)}
+dialog::backdrop{background:rgba(28,35,33,.55)}
+.dlg-title{font-size:20px;margin:0 0 6px}
+.dlg-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.dlg-msg{margin:12px 0 0}
+.imp-wrap{max-height:42vh;overflow:auto;border:1px solid var(--line);border-radius:8px;margin-top:14px;background:var(--paper-raised)}
+table.imp{border-collapse:collapse;width:100%;font-size:13px}
+.imp th{text-align:left;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);background:var(--paper);padding:8px;border-bottom:1px solid var(--line);position:sticky;top:0}
+.imp td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.imp tr:last-child td{border-bottom:none}
+.imp input[type=checkbox]{width:18px;height:18px;accent-color:var(--focus)}
+.imp .new{color:var(--brass);font-weight:600}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:720px){.row2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -138,6 +154,8 @@ table.grid{border-collapse:collapse;width:100%;min-width:980px;font-size:13px}
         <h1>Encodage des heures</h1>
       </div>
       <div class="topbar-actions">
+        <button class="btn-ghost" id="import-btn" type="button">Importer depuis Excel…</button>
+        <button class="btn-ghost" id="addagent-btn" type="button">Ajouter un agent…</button>
         <button class="btn-ghost" id="rollover-btn" type="button">Ouvrir l'année suivante…</button>
         <a class="btn-ghost" href="index.html" style="text-decoration:none;display:inline-block">Voir l'application</a>
         <button class="btn-ghost" id="logout-btn" type="button">Se déconnecter</button>
@@ -171,6 +189,44 @@ table.grid{border-collapse:collapse;width:100%;min-width:980px;font-size:13px}
     <p class="hint">Durées au format <code>h:mm</code> (ex. <code>27:35</code>, négatif : <code>-3:17</code>). Les jours acceptent les décimales (<code>0,5</code>). Un mois n'apparaît chez l'agent que si « Visible » est coché ; son <em>solde fin</em> est alors obligatoire. Rien n'est calculé par l'application : les valeurs sont enregistrées telles que saisies.</p>
   </section>
 
+  <!-- ===== IMPORT EXCEL ===== -->
+  <dialog id="dlg-import">
+    <h2 class="dlg-title">Importer depuis Excel</h2>
+    <p class="hint" style="margin-top:0">Choisissez un ou plusieurs fichiers <code>CalculHeureAdmin.xlsx</code>, <code>CalculHeureAudio.xlsx</code>, <code>CalculHeureLoisir.xlsx</code>. Le secteur est déduit du nom du fichier. Les valeurs lues (heures, jours, soldes) remplacent celles de l'application pour les agents cochés ; la visibilité des mois n'est pas modifiée, sauf si vous l'indiquez ci-dessous.</p>
+    <input id="imp-files" type="file" accept=".xlsx" multiple>
+    <div class="imp-wrap" id="imp-wrap" hidden><div id="imp-list"></div></div>
+    <label class="field" id="imp-vis-wrap" hidden style="margin-top:14px"><span>Rendre visibles les mois jusqu'à</span>
+      <select id="imp-vis"></select>
+      <small>S'applique à l'année la plus récente du fichier : les mois choisis (avec un solde fin) deviennent visibles pour les agents importés, les suivants sont masqués.</small></label>
+    <div class="dlg-msg" id="imp-msg"></div>
+    <div class="dlg-actions">
+      <button class="btn-ghost" id="imp-cancel" type="button">Annuler</button>
+      <button class="btn" id="imp-apply" type="button" disabled>Importer la sélection</button>
+    </div>
+  </dialog>
+
+  <!-- ===== AJOUT D'UN AGENT ===== -->
+  <dialog id="dlg-agent">
+    <h2 class="dlg-title">Ajouter un agent</h2>
+    <p class="hint" style="margin-top:0">Crée l'agent dans l'application et son accès (identifiant + code personnel). Si le nom existe déjà, seuls l'identifiant et le code sont créés.</p>
+    <div class="row2">
+      <label class="field"><span>Nom et prénom</span><input id="aa-nom" type="text" placeholder="Dupont Marie" autocomplete="off"></label>
+      <label class="field"><span>Secteur</span><input id="aa-secteur" type="text" list="aa-secteurs" placeholder="Admin, Audio, Loisir…" autocomplete="off"><datalist id="aa-secteurs"></datalist></label>
+    </div>
+    <label class="field"><span id="aa-ouv-lbl">Solde d'ouverture (h:mm, facultatif)</span><input id="aa-ouverture" type="text" placeholder="h:mm" autocomplete="off"></label>
+    <div class="row2">
+      <label class="field"><span>Identifiant de connexion</span><input id="aa-id" type="text" autocomplete="off"></label>
+      <label class="field"><span>Code personnel (6 caractères minimum)</span>
+        <div style="display:flex;gap:8px"><input id="aa-pin" type="text" autocomplete="off"><button class="btn-ghost" id="aa-gen" type="button">Générer</button></div></label>
+    </div>
+    <small class="hint">Le code n'est enregistré que sous forme d'empreinte : notez-le pour le communiquer à l'agent, il ne pourra pas être relu.</small>
+    <div class="dlg-msg" id="aa-msg"></div>
+    <div class="dlg-actions">
+      <button class="btn-ghost" id="aa-cancel" type="button">Annuler</button>
+      <button class="btn" id="aa-save" type="button">Créer l'agent</button>
+    </div>
+  </dialog>
+
   <div class="savebar" id="savebar" hidden>
     <span class="state" id="save-state">Aucune modification</span>
     <button class="btn-ghost" id="cancel-btn" type="button">Annuler les modifications</button>
@@ -178,6 +234,7 @@ table.grid{border-collapse:collapse;width:100%;min-width:980px;font-size:13px}
   </div>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 'use strict';
 /* =====================================================================
@@ -703,6 +760,273 @@ $('rollover-btn').addEventListener('click', async () => {
     selectAgent(S.agent, String(next));
     toast('ok', `Année ${next} ouverte pour ${concerned.length} agents.`);
   } catch (err) { handleSaveError(err); }
+});
+
+
+/* ---------- Utilitaires ---------- */
+const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+async function sha256hex(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+function dlgMsg(id, kind, text) {
+  const box = $(id); box.innerHTML = '';
+  if (!text) return;
+  const d = document.createElement('div'); d.className = 'toast ' + kind; d.textContent = text; box.appendChild(d);
+}
+function allYearsInData() {
+  return [].concat(...Object.values(S.det.agents).map((a) => Object.keys(a.annees).map(Number)));
+}
+function sectorsInData() { return [...new Set(Object.values(S.det.agents).map((a) => a.secteur).filter(Boolean))].sort(); }
+
+/* ---------- Import depuis Excel (CalculHeure*.xlsx) ---------- */
+const IMP = { rows: [] };
+
+function sectorFromFilename(name) {
+  const m = /Calcul\s*Heure[\s_-]*([A-Za-zÀ-ÿ]+)/i.exec(name);
+  if (!m) return '';
+  const known = sectorsInData().find((s) => norm(s) === norm(m[1]));
+  return known || (m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase());
+}
+
+// Un onglet par agent : tableau de l'année en cours (lignes 1-16) puis de l'année précédente (lignes 18-33).
+function parseCalc(buf, filename) {
+  const wb = XLSX.read(buf, { type: 'array' });
+  const out = [];
+  wb.SheetNames.forEach((sn) => {
+    const ws = wb.Sheets[sn];
+    const cell = (r, c) => ws[XLSX.utils.encode_cell({ r: r - 1, c: c - 1 })];
+    const txt = (r, c) => { const x = cell(r, c); return x && x.v != null ? String(x.v).trim() : ''; };
+    const dur = (r, c) => { const x = cell(r, c); return x && typeof x.v === 'number' ? Math.round(x.v * 86400 * 1000) / 1000 : null; };
+    const num = (r, c) => { const x = cell(r, c); return x && typeof x.v === 'number' ? x.v : null; };
+    const nom = (txt(2, 1) + ' ' + txt(2, 2)).replace(/\s+/g, ' ').trim();
+    if (!nom) return;
+    const years = {};
+    [[1, 2, 5, true], [18, 19, 22, false]].forEach(([hdr, vrow, m0, first]) => {
+      const mm = /31\/12\/(\d{4})/.exec(txt(hdr, 3));
+      if (!mm || txt(m0, 1) !== 'Janvier') return;
+      const y = {
+        ouverture: dur(vrow, 3),
+        maladie1110: first ? dur(vrow, 4) : undefined,
+        aPrendre: first ? dur(vrow, 6) : dur(vrow, 5),
+        mois: {},
+      };
+      MONTHS.forEach((m, i) => {
+        const r = m0 + i;
+        y.mois[m] = { occupation: num(r, 3), joursOuvres: num(r, 4), malade: num(r, 5), miof: num(r, 6), absInj: num(r, 7),
+                      recup: dur(r, 8), supp: dur(r, 9), calcul6h: dur(r, 10), soldeFin: dur(r, 11) };
+      });
+      years[String(Number(mm[1]) + 1)] = y;
+    });
+    if (Object.keys(years).length) out.push({ sheet: sn, nom, years, file: filename });
+  });
+  return out;
+}
+
+function findAgent(item, sector) {
+  const names = Object.keys(S.det.agents);
+  const sameSector = (n) => !sector || norm(S.det.agents[n].secteur) === norm(sector);
+  const n = norm(item.nom);
+  let c = names.filter((x) => norm(x) === n && sameSector(x));
+  if (!c.length) c = names.filter((x) => norm(x) === n);
+  if (c.length === 1) return c[0];
+  // repli : le nom de l'onglet (ex. « NDEMA ») est le début du nom de l'agent
+  const t = norm(item.sheet);
+  c = names.filter((x) => sameSector(x) && (norm(x) + ' ').startsWith(t + ' '));
+  return c.length === 1 ? c[0] : null;
+}
+
+function countChanges(oldAgent, item) {
+  let n = 0;
+  const cmp = (a, b) => { if (a == null && b == null) return; if (a == null || b == null || Math.abs(a - b) > 0.01) n++; };
+  Object.entries(item.years).forEach(([yr, y]) => {
+    const o = oldAgent && oldAgent.annees[yr];
+    cmp(o && o.ouverture, y.ouverture);
+    if (y.maladie1110 !== undefined) cmp(o && o.maladie1110, y.maladie1110);
+    cmp(o && o.aPrendre, y.aPrendre);
+    MONTHS.forEach((m) => {
+      const om = o && o.mois[m];
+      NUM_FIELDS.concat(DUR_FIELDS).forEach((f) => cmp(om && om[f], y.mois[m][f]));
+    });
+  });
+  return n;
+}
+
+function applyItem(det, nom, item, secteur, visUntil) {
+  if (!det.agents[nom]) det.agents[nom] = { secteur, annees: {} };
+  const a = det.agents[nom];
+  const maxYear = Object.keys(item.years).sort().pop();
+  Object.entries(item.years).forEach(([yr, y]) => {
+    const o = a.annees[yr] || (a.annees[yr] = { ouverture: null, maladie1110: null, aPrendre: null, mois: {} });
+    o.ouverture = y.ouverture;
+    if (y.maladie1110 !== undefined) o.maladie1110 = y.maladie1110;
+    o.aPrendre = y.aPrendre;
+    MONTHS.forEach((m, i) => {
+      const prev = o.mois[m];
+      const d = { ...y.mois[m], publie: prev ? !!prev.publie : false };
+      if (visUntil != null && yr === maxYear) d.publie = i <= visUntil && d.soldeFin != null;
+      o.mois[m] = d;
+    });
+  });
+}
+
+function openImport() {
+  if (S.dirty && !confirm('Les modifications non enregistrées de l\'écran seront perdues si vous importez. Continuer ?')) return;
+  IMP.rows = [];
+  $('imp-files').value = '';
+  dlgMsg('imp-msg');
+  renderImport();
+  const vis = $('imp-vis'); vis.innerHTML = '';
+  const o0 = document.createElement('option'); o0.value = ''; o0.textContent = 'Ne pas modifier la visibilité'; vis.appendChild(o0);
+  MONTHS.forEach((m, i) => { const o = document.createElement('option'); o.value = String(i); o.textContent = m; vis.appendChild(o); });
+  $('dlg-import').showModal();
+}
+
+$('imp-files').addEventListener('change', async (e) => {
+  IMP.rows = [];
+  dlgMsg('imp-msg');
+  try {
+    for (const f of e.target.files) {
+      const sector = sectorFromFilename(f.name);
+      parseCalc(await f.arrayBuffer(), f.name).forEach((item) => {
+        const target = findAgent(item, sector);
+        IMP.rows.push({ item, sector, target, include: !!target, changes: countChanges(target ? S.det.agents[target] : null, item) });
+      });
+    }
+    if (!IMP.rows.length) dlgMsg('imp-msg', 'error', 'Aucun onglet reconnu dans ce fichier (structure attendue : un onglet par agent, comme CalculHeure*.xlsx).');
+  } catch (err) {
+    console.error(err);
+    dlgMsg('imp-msg', 'error', 'Lecture du fichier Excel impossible : ' + (err.message || err));
+  }
+  renderImport();
+});
+
+function renderImport() {
+  const has = IMP.rows.length > 0;
+  $('imp-wrap').hidden = !has; $('imp-vis-wrap').hidden = !has;
+  const box = $('imp-list'); box.innerHTML = '';
+  if (!has) { $('imp-apply').disabled = true; return; }
+  const table = document.createElement('table'); table.className = 'imp';
+  const thead = document.createElement('thead');
+  thead.innerHTML = '<tr><th></th><th>Onglet</th><th>Dans l\'application</th><th>Années</th><th>Valeurs modifiées</th></tr>';
+  table.appendChild(thead);
+  const tb = document.createElement('tbody');
+  IMP.rows.forEach((r, i) => {
+    const tr = document.createElement('tr');
+    const td0 = document.createElement('td');
+    const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = r.include;
+    cb.setAttribute('aria-label', 'Importer ' + r.item.nom);
+    cb.addEventListener('change', () => { r.include = cb.checked; updateImportBtn(); });
+    td0.appendChild(cb); tr.appendChild(td0);
+    const td1 = document.createElement('td'); td1.textContent = `${r.item.sheet} — ${r.item.nom}`; tr.appendChild(td1);
+    const td2 = document.createElement('td');
+    if (r.target) td2.textContent = r.target;
+    else { td2.className = 'new'; td2.textContent = `Nouvel agent (${r.sector || 'Autres'}) — décoché par défaut`; }
+    tr.appendChild(td2);
+    const td3 = document.createElement('td'); td3.textContent = Object.keys(r.item.years).sort().join(', '); tr.appendChild(td3);
+    const td4 = document.createElement('td'); td4.textContent = String(r.changes); tr.appendChild(td4);
+    tb.appendChild(tr);
+  });
+  table.appendChild(tb); box.appendChild(table);
+  updateImportBtn();
+}
+function updateImportBtn() {
+  const n = IMP.rows.filter((r) => r.include).length;
+  $('imp-apply').disabled = n === 0;
+  $('imp-apply').textContent = n ? `Importer ${n} agent${n > 1 ? 's' : ''}` : 'Importer la sélection';
+}
+
+$('imp-apply').addEventListener('click', async () => {
+  const sel = IMP.rows.filter((r) => r.include);
+  if (!sel.length) return;
+  const vis = $('imp-vis').value;
+  const visUntil = vis === '' ? null : Number(vis);
+  const btn = $('imp-apply'); btn.disabled = true; btn.textContent = 'Enregistrement…';
+  dlgMsg('imp-msg');
+  try {
+    await saveChange((det) => {
+      sel.forEach((r) => applyItem(det, r.target || r.item.nom, r.item, r.sector || 'Autres', visUntil));
+    }, `Import Excel (${sel.length} agents)`);
+    $('dlg-import').close();
+    populateAgents();
+    selectAgent(S.det.agents[S.agent] ? S.agent : agentNames()[0], S.year);
+    const created = sel.filter((r) => !r.target).length;
+    toast('ok', `${sel.length} agent${sel.length > 1 ? 's importés' : ' importé'}.` + (created ? ` ${created} nouvel${created > 1 ? 's' : ''} agent${created > 1 ? 's' : ''} : créez leur accès avec « Ajouter un agent ».` : '') + ' Vérifiez les mois « Visible ».');
+  } catch (err) {
+    console.error(err);
+    dlgMsg('imp-msg', 'error', err.conflict
+      ? 'Les données ont été modifiées sur GitHub pendant l\'import. Fermez, rechargez depuis GitHub puis recommencez.'
+      : (err.message || String(err)));
+    updateImportBtn();
+  }
+});
+$('imp-cancel').addEventListener('click', () => $('dlg-import').close());
+$('import-btn').addEventListener('click', openImport);
+
+/* ---------- Ajout d'un agent (données + identifiant) ---------- */
+function openAddAgent() {
+  if (S.dirty && !confirm('Les modifications non enregistrées de l\'écran seront perdues. Continuer ?')) return;
+  ['aa-nom', 'aa-secteur', 'aa-ouverture', 'aa-id', 'aa-pin'].forEach((id) => { $(id).value = ''; });
+  dlgMsg('aa-msg');
+  const years = allYearsInData();
+  $('aa-ouv-lbl').textContent = `Solde d'ouverture ${years.length ? 'au 31/12/' + (Math.max(...years) - 1) : ''} (h:mm, facultatif)`;
+  const dl = $('aa-secteurs'); dl.innerHTML = '';
+  sectorsInData().forEach((s) => { const o = document.createElement('option'); o.value = s; dl.appendChild(o); });
+  $('dlg-agent').showModal();
+}
+$('addagent-btn').addEventListener('click', openAddAgent);
+$('aa-cancel').addEventListener('click', () => $('dlg-agent').close());
+$('aa-gen').addEventListener('click', () => {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
+  const r = crypto.getRandomValues(new Uint8Array(8));
+  $('aa-pin').value = Array.from(r).map((b) => chars[b % chars.length]).join('');
+});
+
+$('aa-save').addEventListener('click', async () => {
+  dlgMsg('aa-msg');
+  const nom = $('aa-nom').value.trim().replace(/\s+/g, ' ');
+  const secteur = $('aa-secteur').value.trim();
+  const id = $('aa-id').value.trim();
+  const pin = $('aa-pin').value.trim();
+  const ouv = parseDur($('aa-ouverture').value);
+  if (!nom) return dlgMsg('aa-msg', 'error', 'Indiquez le nom et le prénom (même écriture que dans les récapitulatifs).');
+  if (Number.isNaN(ouv)) return dlgMsg('aa-msg', 'error', 'Solde d\'ouverture invalide (format h:mm).');
+  if (!id) return dlgMsg('aa-msg', 'error', 'Indiquez un identifiant de connexion.');
+  if (pin.length < 6) return dlgMsg('aa-msg', 'error', 'Le code personnel doit contenir au moins 6 caractères.');
+  const existing = Object.keys(S.det.agents).find((n) => norm(n) === norm(nom));
+  if (!existing && !secteur) return dlgMsg('aa-msg', 'error', 'Indiquez le secteur du nouvel agent.');
+
+  const btn = $('aa-save'); btn.disabled = true; btn.textContent = 'Création…';
+  try {
+    // 1. identifiants : on vérifie d'abord que l'identifiant est libre
+    const cf = await getFile('data/agents.json');
+    const creds = cf ? JSON.parse(cf.text) : {};
+    if (Object.prototype.hasOwnProperty.call(creds, id)) throw new Error('Cet identifiant existe déjà. Choisissez-en un autre.');
+
+    // 2. données de l'agent (seulement s'il n'existe pas encore)
+    const finalNom = existing || nom;
+    const year = String(Math.max(...allYearsInData(), new Date().getFullYear()));
+    if (!existing) {
+      await saveChange((det) => {
+        const mois = {}; MONTHS.forEach((m) => { mois[m] = emptyMonth(); });
+        det.agents[nom] = { secteur, annees: { [year]: { ouverture: ouv, maladie1110: null, aPrendre: null, mois } } };
+      }, `Ajout de l'agent ${nom}`);
+    }
+
+    // 3. accès (identifiant + empreinte du code)
+    creds[id] = { nom: finalNom, hash: await sha256hex(pin) };
+    await putFile('data/agents.json', JSON.stringify(creds, null, 2), cf ? cf.sha : null, 'Ajout d\'un identifiant agent');
+
+    $('dlg-agent').close();
+    populateAgents();
+    selectAgent(finalNom, existing ? null : year);
+    toast('ok', `Agent créé. Communiquez-lui : identifiant « ${id} », code « ${pin} » (le code ne pourra plus être relu).`, true);
+  } catch (err) {
+    console.error(err);
+    dlgMsg('aa-msg', 'error', err.conflict ? 'Un fichier a été modifié sur GitHub entre-temps. Réessayez.' : (err.message || String(err)));
+  } finally {
+    btn.disabled = false; btn.textContent = 'Créer l\'agent';
+  }
 });
 
 /* ---------- Démarrage ---------- */
