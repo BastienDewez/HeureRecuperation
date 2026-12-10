@@ -1,6 +1,6 @@
 {
  "version": 1,
- "misAJour": "2026-12-09T12:18:48.239Z",
+ "misAJour": "2026-12-10T07:13:11.746Z",
  "agents": {
   "Becker Dylan": {
    "annees": {
@@ -26,15 +26,15 @@
      "mois": {
       "Janvier": 143280,
       "Février": 152880,
-      "Mars": 219103.636,
-      "Avril": 198043.636,
-      "Mai": 144163.636,
-      "Juin": 129283.636,
-      "Juillet": 115903.636,
-      "Août": 118003.636,
-      "Septembre": 72163.636,
-      "Octobre": 47110.909,
-      "Novembre": 60730.909,
+      "Mars": 219060,
+      "Avril": 198000,
+      "Mai": 144120,
+      "Juin": 129240,
+      "Juillet": 115860,
+      "Août": 117960,
+      "Septembre": 72120,
+      "Octobre": 47100,
+      "Novembre": 60720,
       "Décembre": null
      }
     }
@@ -66,13 +66,13 @@
       "Février": 90589.922,
       "Mars": 89449.922,
       "Avril": 87949.922,
-      "Mai": 83802.863,
-      "Juin": 85842.863,
-      "Juillet": 57702.863,
-      "Août": 48737.149,
-      "Septembre": 38477.149,
-      "Octobre": 39017.149,
-      "Novembre": 47640,
+      "Mai": 83809.922,
+      "Juin": 85849.922,
+      "Juillet": 57709.922,
+      "Août": 48769.922,
+      "Septembre": 38509.922,
+      "Octobre": 39049.922,
+      "Novembre": 47809.922,
       "Décembre": null
      }
     }
@@ -103,14 +103,14 @@
       "Janvier": 69960,
       "Février": 43680,
       "Mars": 47760,
-      "Avril": 58623.429,
-      "Mai": 72783.429,
-      "Juin": 87183.429,
-      "Juillet": 63843.429,
-      "Août": 77103.429,
-      "Septembre": 82863.429,
-      "Octobre": 51325.247,
-      "Novembre": 51325.247,
+      "Avril": 58620,
+      "Mai": 72780,
+      "Juin": 87180,
+      "Juillet": 63840,
+      "Août": 77100,
+      "Septembre": 82860,
+      "Octobre": 51300,
+      "Novembre": 51300,
       "Décembre": null
      }
     }
@@ -141,14 +141,14 @@
       "Janvier": 182494.8,
       "Février": 175414.8,
       "Mars": 180094.8,
-      "Avril": 177230.229,
-      "Mai": 180230.229,
-      "Juin": 189590.229,
-      "Juillet": 183350.229,
-      "Août": 127841.657,
-      "Septembre": 122741.657,
-      "Octobre": 111761.657,
-      "Novembre": 111761.657,
+      "Avril": 177214.8,
+      "Mai": 180214.8,
+      "Juin": 189574.8,
+      "Juillet": 183334.8,
+      "Août": 127834.8,
+      "Septembre": 122734.8,
+      "Octobre": 111754.8,
+      "Novembre": 111754.8,
       "Décembre": null
      }
     }
@@ -185,8 +185,8 @@
       "Juillet": 143083.2,
       "Août": 132403.2,
       "Septembre": 122503.2,
-      "Octobre": 117956.291,
-      "Novembre": 117956.291,
+      "Octobre": 117943.2,
+      "Novembre": 117943.2,
       "Décembre": null
      }
     }
@@ -219,12 +219,12 @@
       "Mars": 85479.842,
       "Avril": 67239.842,
       "Mai": 71679.842,
-      "Juin": 82174.387,
-      "Juillet": 85354.387,
-      "Août": 99154.387,
-      "Septembre": 100081.66,
-      "Octobre": 202861.66,
-      "Novembre": 150600,
+      "Juin": 82179.842,
+      "Juillet": 85359.842,
+      "Août": 99159.842,
+      "Septembre": 100087.115,
+      "Octobre": 202867.115,
+      "Novembre": 150607.115,
       "Décembre": null
      }
     }
@@ -254,13 +254,13 @@
      "mois": {
       "Janvier": 18665.455,
       "Février": 18425.455,
-      "Mars": 17367.273,
-      "Avril": 23727.273,
-      "Mai": 33584.92,
-      "Juin": 29324.92,
-      "Juillet": 24113.491,
-      "Août": 16433.491,
-      "Septembre": 12653.491,
+      "Mars": 17345.455,
+      "Avril": 23705.455,
+      "Mai": 33563.102,
+      "Juin": 29303.102,
+      "Juillet": 24091.673,
+      "Août": 16411.673,
+      "Septembre": 12631.673,
       "Octobre": 18091.673,
       "Novembre": 25970.62,
       "Décembre": null
@@ -300,7 +300,7 @@
       "Août": 42119.153,
       "Septembre": 57719.153,
       "Octobre": 63719.153,
-      "Novembre": 53759.153,
+      "Novembre": 81119.153,
       "Décembre": null
      }
     }
@@ -332,13 +332,13 @@
       "Février": 99189.6,
       "Mars": 126489.6,
       "Avril": 101229.6,
-      "Mai": 78302.4,
-      "Juin": 67992,
-      "Juillet": 76032,
-      "Août": 74232,
-      "Septembre": 65728.364,
-      "Octobre": 137728.364,
-      "Novembre": 133828.364,
+      "Mai": 78309.6,
+      "Juin": 67999.2,
+      "Juillet": 76039.2,
+      "Août": 74239.2,
+      "Septembre": 65735.564,
+      "Octobre": 137735.564,
+      "Novembre": 133835.564,
       "Décembre": null
      }
     }
@@ -371,12 +371,12 @@
       "Mars": 41100,
       "Avril": 38340,
       "Mai": 44700,
-      "Juin": 53961.818,
-      "Juillet": 60921.818,
-      "Août": 66861.818,
-      "Septembre": 58750.909,
-      "Octobre": 51730.909,
-      "Novembre": 50290.909,
+      "Juin": 53940,
+      "Juillet": 60900,
+      "Août": 66840,
+      "Septembre": 58740,
+      "Octobre": 51720,
+      "Novembre": 50280,
       "Décembre": null
      }
     }
@@ -411,10 +411,10 @@
       "Mai": 96300,
       "Juin": 94380,
       "Juillet": 107580,
-      "Août": 135522.857,
-      "Septembre": 135222.857,
-      "Octobre": 107682.857,
-      "Novembre": 111346.015,
+      "Août": 135480,
+      "Septembre": 135180,
+      "Octobre": 107640,
+      "Novembre": 112440,
       "Décembre": null
      }
     }
@@ -450,9 +450,9 @@
       "Juin": 57427.636,
       "Juillet": 45007.636,
       "Août": 47767.636,
-      "Septembre": 21785.455,
-      "Octobre": 48065.455,
-      "Novembre": 60381.244,
+      "Septembre": 21787.636,
+      "Octobre": 48067.636,
+      "Novembre": 60383.426,
       "Décembre": null
      }
     }
@@ -483,14 +483,14 @@
       "Janvier": 135620.87,
       "Février": 121400.87,
       "Mars": 152060.87,
-      "Avril": 161986.584,
-      "Mai": 147519.525,
-      "Juin": 125559.525,
-      "Juillet": 41799.525,
-      "Août": 50559.525,
-      "Septembre": 26379.525,
-      "Octobre": 23859.525,
-      "Novembre": 27828.999,
+      "Avril": 161960.87,
+      "Mai": 147500.87,
+      "Juin": 125540.87,
+      "Juillet": 41780.87,
+      "Août": 50540.87,
+      "Septembre": 26360.87,
+      "Octobre": 23840.87,
+      "Novembre": 27810.343,
       "Décembre": null
      }
     }
@@ -559,14 +559,14 @@
       "Janvier": 43440,
       "Février": 27600,
       "Mars": 105120,
-      "Avril": 115032,
-      "Mai": 87132,
-      "Juin": 101952,
-      "Juillet": 98472,
-      "Août": 86197.714,
-      "Septembre": 87457.714,
-      "Octobre": 73984.987,
-      "Novembre": 86344.987,
+      "Avril": 115020,
+      "Mai": 87120,
+      "Juin": 101940,
+      "Juillet": 98460,
+      "Août": 86185.714,
+      "Septembre": 87445.714,
+      "Octobre": 74005.714,
+      "Novembre": 86365.714,
       "Décembre": null
      }
     }
@@ -617,15 +617,15 @@
      "mois": {
       "Janvier": 56053.952,
       "Février": 36973.952,
-      "Mars": 44921.225,
-      "Avril": 41561.225,
-      "Mai": 39281.225,
-      "Juin": 27188.498,
-      "Juillet": 21008.498,
-      "Août": 24891.355,
-      "Septembre": -239.918,
-      "Octobre": -1330.827,
-      "Novembre": -6910.827,
+      "Mars": 44893.952,
+      "Avril": 41533.952,
+      "Mai": 39253.952,
+      "Juin": 27193.952,
+      "Juillet": 21013.952,
+      "Août": 24853.952,
+      "Septembre": -286.048,
+      "Octobre": -1366.048,
+      "Novembre": -6946.048,
       "Décembre": null
      }
     }
@@ -656,14 +656,14 @@
       "Janvier": 81420,
       "Février": 101940,
       "Mars": 98340,
-      "Avril": 81132,
-      "Mai": 93012,
-      "Juin": 80810.182,
-      "Juillet": 98870.182,
-      "Août": 111830.182,
-      "Septembre": 101090.182,
-      "Octobre": 109097.455,
-      "Novembre": 109943.77,
+      "Avril": 81120,
+      "Mai": 93000,
+      "Juin": 80760,
+      "Juillet": 98820,
+      "Août": 111780,
+      "Septembre": 101040,
+      "Octobre": 109080,
+      "Novembre": 112200,
       "Décembre": null
      }
     }
@@ -680,11 +680,11 @@
       "Avril": 21360,
       "Mai": 20220,
       "Juin": 11530.909,
-      "Juillet": 18670.909,
-      "Août": 30670.909,
-      "Septembre": 20018.182,
-      "Octobre": 18834.545,
-      "Novembre": 22314.545,
+      "Juillet": 18610.909,
+      "Août": 30610.909,
+      "Septembre": 19930.909,
+      "Octobre": 18807.273,
+      "Novembre": 22287.273,
       "Décembre": null
      }
     }
@@ -721,8 +721,8 @@
       "Juillet": 111920.87,
       "Août": 96800.87,
       "Septembre": 73280.87,
-      "Octobre": 45882.688,
-      "Novembre": 47805.846,
+      "Octobre": 45860.87,
+      "Novembre": 47784.027,
       "Décembre": null
      }
     }
@@ -751,14 +751,14 @@
      "aPrendre": null,
      "mois": {
       "Janvier": 29880,
-      "Février": 31338,
-      "Mars": 31338,
-      "Avril": 31338,
-      "Mai": 31338,
-      "Juin": 4539.818,
+      "Février": 31320,
+      "Mars": 31320,
+      "Avril": 31320,
+      "Mai": 31320,
+      "Juin": 4500,
       "Juillet": -58680,
       "Août": -38040,
-      "Septembre": -17720.182,
+      "Septembre": -20760,
       "Octobre": -7560,
       "Novembre": 9420,
       "Décembre": null
@@ -827,16 +827,16 @@
      "aPrendre": null,
      "mois": {
       "Janvier": 72227.968,
-      "Février": 78955.528,
-      "Mars": 76075.528,
-      "Avril": 64677.242,
-      "Mai": 63199.124,
-      "Juin": 73105.124,
-      "Juillet": 37465.124,
-      "Août": 47305.124,
-      "Septembre": 65242.942,
-      "Octobre": 47962.942,
-      "Novembre": 64800,
+      "Février": 78947.968,
+      "Mars": 76067.968,
+      "Avril": 64667.968,
+      "Mai": 63227.968,
+      "Juin": 73127.968,
+      "Juillet": 37487.968,
+      "Août": 47327.968,
+      "Septembre": 65267.968,
+      "Octobre": 47987.968,
+      "Novembre": 64847.968,
       "Décembre": null
      }
     }
@@ -866,15 +866,15 @@
      "mois": {
       "Janvier": 252648.374,
       "Février": 259128.374,
-      "Mars": 335333.829,
-      "Avril": 307257.258,
-      "Mai": 312889.493,
-      "Juin": 318534.947,
-      "Juillet": 316134.947,
-      "Août": 200934.947,
-      "Septembre": 198431.311,
-      "Octobre": 208358.584,
-      "Novembre": 221694.373,
+      "Mars": 335328.374,
+      "Avril": 307248.374,
+      "Mai": 312888.374,
+      "Juin": 318528.374,
+      "Juillet": 316128.374,
+      "Août": 200928.374,
+      "Septembre": 198473.829,
+      "Octobre": 208373.829,
+      "Novembre": 221709.618,
       "Décembre": null
      }
     }
@@ -905,14 +905,14 @@
       "Janvier": 39658.312,
       "Février": 43438.312,
       "Mars": 72118.312,
-      "Avril": 34556.941,
-      "Mai": 43970.305,
-      "Juin": 27590.305,
-      "Juillet": 36022.877,
-      "Août": 30262.877,
-      "Septembre": 36357.786,
-      "Octobre": 28977.786,
-      "Novembre": 42177.786,
+      "Avril": 34558.312,
+      "Mai": 43978.312,
+      "Juin": 27598.312,
+      "Juillet": 36058.312,
+      "Août": 30298.312,
+      "Septembre": 36358.312,
+      "Octobre": 28978.312,
+      "Novembre": 14818.312,
       "Décembre": null
      }
     }
@@ -1047,7 +1047,7 @@
       "Août": 106737.701,
       "Septembre": 106017.701,
       "Octobre": 108499.519,
-      "Novembre": 112842.256,
+      "Novembre": 85482.256,
       "Décembre": null
      }
     }
@@ -1153,15 +1153,15 @@
      "mois": {
       "Janvier": 241740,
       "Février": 241800,
-      "Mars": 248132.727,
-      "Avril": 233312.727,
-      "Mai": 223172.727,
-      "Juin": 213812.727,
-      "Juillet": 216692.727,
-      "Août": 148052.727,
-      "Septembre": 165769.091,
-      "Octobre": 172696.364,
-      "Novembre": 184920,
+      "Mars": 248100,
+      "Avril": 233280,
+      "Mai": 223140,
+      "Juin": 213780,
+      "Juillet": 216660,
+      "Août": 148020,
+      "Septembre": 165736.364,
+      "Octobre": 172712.727,
+      "Novembre": 184959.043,
       "Décembre": null
      }
     }
@@ -1306,14 +1306,14 @@
       "Janvier": 59475.916,
       "Février": 66675.916,
       "Mars": 66675.916,
-      "Avril": 76467.916,
-      "Mai": 88947.916,
-      "Juin": 88947.916,
-      "Juillet": 78147.916,
-      "Août": 89007.916,
-      "Septembre": 102426.098,
-      "Octobre": 98826.098,
-      "Novembre": 97749.256,
+      "Avril": 76455.916,
+      "Mai": 88935.916,
+      "Juin": 88935.916,
+      "Juillet": 78135.916,
+      "Août": 88995.916,
+      "Septembre": 102435.916,
+      "Octobre": 98835.916,
+      "Novembre": 98895.916,
       "Décembre": null
      }
     }
@@ -1343,15 +1343,15 @@
      "mois": {
       "Janvier": 38968.449,
       "Février": 60568.449,
-      "Mars": 53875.721,
-      "Avril": 47097.436,
-      "Mai": 68697.436,
-      "Juin": 62937.436,
-      "Juillet": 84537.436,
-      "Août": 106137.436,
-      "Septembre": 99395.617,
-      "Octobre": 119675.617,
-      "Novembre": 133431.407,
+      "Mars": 53848.449,
+      "Avril": 47068.449,
+      "Mai": 68668.449,
+      "Juin": 62908.449,
+      "Juillet": 84508.449,
+      "Août": 106108.449,
+      "Septembre": 99388.449,
+      "Octobre": 119668.449,
+      "Novembre": 133424.238,
       "Décembre": null
      }
     }
@@ -1426,8 +1426,8 @@
       "Juillet": 176280,
       "Août": 244320,
       "Septembre": 214614.545,
-      "Octobre": 29961.818,
-      "Novembre": 50424.976,
+      "Octobre": 3594.545,
+      "Novembre": 24057.703,
       "Décembre": null
      }
     }
@@ -1443,12 +1443,12 @@
       "Mars": null,
       "Avril": null,
       "Mai": 18600,
-      "Juin": 25483.636,
-      "Juillet": 33343.636,
-      "Août": 34826.494,
-      "Septembre": 14682.857,
-      "Octobre": 23655.584,
-      "Novembre": 45255.584,
+      "Juin": 25440,
+      "Juillet": 33300,
+      "Août": 34800,
+      "Septembre": 14656.364,
+      "Octobre": 23656.364,
+      "Novembre": 45256.364,
       "Décembre": null
      }
     }
@@ -1517,14 +1517,14 @@
       "Janvier": 120355.573,
       "Février": 131455.573,
       "Mars": 131335.573,
-      "Avril": 133619.002,
-      "Mai": 100799.002,
-      "Juin": 107036.82,
-      "Juillet": 109856.82,
-      "Août": 95936.82,
-      "Septembre": 115616.82,
-      "Octobre": 103376.82,
-      "Novembre": 115016.82,
+      "Avril": 133615.573,
+      "Mai": 100795.573,
+      "Juin": 107035.573,
+      "Juillet": 109855.573,
+      "Août": 95935.573,
+      "Septembre": 115615.573,
+      "Octobre": 103375.573,
+      "Novembre": 115015.573,
       "Décembre": null
      }
     }
@@ -1600,7 +1600,7 @@
       "Août": 136977.95,
       "Septembre": 135779.041,
       "Octobre": 56546.314,
-      "Novembre": 34310.946,
+      "Novembre": 48645.261,
       "Décembre": null
      }
     }
@@ -1630,15 +1630,15 @@
      "mois": {
       "Janvier": 104700,
       "Février": 83940,
-      "Mars": 91303.636,
-      "Avril": 82183.636,
-      "Mai": 57763.636,
-      "Juin": 52363.636,
-      "Juillet": 33043.636,
-      "Août": 22723.636,
-      "Septembre": 34663.636,
-      "Octobre": 121363.636,
-      "Novembre": 95923.636,
+      "Mars": 91260,
+      "Avril": 82140,
+      "Mai": 57720,
+      "Juin": 52320,
+      "Juillet": 33000,
+      "Août": 22680,
+      "Septembre": 34620,
+      "Octobre": 121320,
+      "Novembre": 95880,
       "Décembre": null
      }
     }
@@ -1671,12 +1671,12 @@
       "Mars": 29328.142,
       "Avril": 31899.571,
       "Mai": 24039.571,
-      "Juin": 18235.934,
-      "Juillet": 23961.649,
-      "Août": 23301.649,
-      "Septembre": 55821.649,
-      "Octobre": 37701.649,
-      "Novembre": 1493.228,
+      "Juin": 18235.935,
+      "Juillet": 23995.935,
+      "Août": 23335.935,
+      "Septembre": 55855.935,
+      "Octobre": 37735.935,
+      "Novembre": 1495.935,
       "Décembre": null
      }
     }
@@ -1714,7 +1714,7 @@
       "Août": 662040,
       "Septembre": 619560,
       "Octobre": 597360,
-      "Novembre": 618960,
+      "Novembre": 647640,
       "Décembre": null
      }
     }
@@ -1752,7 +1752,7 @@
       "Août": 43831.456,
       "Septembre": 56251.456,
       "Octobre": 55820.547,
-      "Novembre": 35960.547,
+      "Novembre": 48573.178,
       "Décembre": null
      }
     }
@@ -1842,14 +1842,14 @@
       "Janvier": 202320,
       "Février": 204000,
       "Mars": 204600,
-      "Avril": 205752,
-      "Mai": 206412,
-      "Juin": 199212,
-      "Juillet": 178932,
-      "Août": 145632,
-      "Septembre": 144612,
-      "Octobre": 151932,
-      "Novembre": 148932,
+      "Avril": 205740,
+      "Mai": 206400,
+      "Juin": 199200,
+      "Juillet": 178920,
+      "Août": 145620,
+      "Septembre": 144600,
+      "Octobre": 151920,
+      "Novembre": 148920,
       "Décembre": null
      }
     }
@@ -1925,7 +1925,7 @@
       "Août": -23053.247,
       "Septembre": -38587.792,
       "Octobre": -21580.519,
-      "Novembre": -29254.204,
+      "Novembre": -14320.519,
       "Décembre": null
      }
     }
@@ -1958,12 +1958,12 @@
       "Mars": 75160.8,
       "Avril": 90520.8,
       "Mai": 95740.8,
-      "Juin": 101028,
-      "Juillet": 115488,
-      "Août": 128808,
-      "Septembre": 121968,
-      "Octobre": 137150.4,
-      "Novembre": 138264,
+      "Juin": 101020.8,
+      "Juillet": 115480.8,
+      "Août": 128800.8,
+      "Septembre": 121960.8,
+      "Octobre": 137140.8,
+      "Novembre": 150700.8,
       "Décembre": null
      }
     }
@@ -1995,13 +1995,13 @@
       "Février": 33807.036,
       "Mars": 42277.945,
       "Avril": 53077.945,
-      "Mai": 61792.768,
-      "Juin": 52912.768,
-      "Juillet": 54832.768,
-      "Août": 38152.768,
-      "Septembre": 29610.95,
-      "Octobre": 27270.95,
-      "Novembre": 2370.95,
+      "Mai": 61777.945,
+      "Juin": 52897.945,
+      "Juillet": 54817.945,
+      "Août": 38137.945,
+      "Septembre": 29617.945,
+      "Octobre": 27277.945,
+      "Novembre": 15937.945,
       "Décembre": null
      }
     }
@@ -2031,15 +2031,15 @@
      "mois": {
       "Janvier": 152527.636,
       "Février": 160567.636,
-      "Mars": 196174.909,
-      "Avril": 193594.909,
-      "Mai": 180814.909,
-      "Juin": 172633.091,
-      "Juillet": 154513.091,
-      "Août": 155593.091,
-      "Septembre": 165073.091,
-      "Octobre": 140260.364,
-      "Novembre": 144406.679,
+      "Mars": 196147.636,
+      "Avril": 193567.636,
+      "Mai": 180787.636,
+      "Juin": 172627.636,
+      "Juillet": 154507.636,
+      "Août": 155587.636,
+      "Septembre": 165067.636,
+      "Octobre": 140227.636,
+      "Novembre": 130813.952,
       "Décembre": null
      }
     }
@@ -2093,12 +2093,12 @@
       "Mars": 75396.522,
       "Avril": 89796.522,
       "Mai": 81414.169,
-      "Juin": 79815.987,
-      "Juillet": 101415.987,
-      "Août": 99615.987,
-      "Septembre": 72255.987,
-      "Octobre": 70695.987,
-      "Novembre": 59599.145,
+      "Juin": 79805.078,
+      "Juillet": 101405.078,
+      "Août": 99605.078,
+      "Septembre": 72245.078,
+      "Octobre": 70685.078,
+      "Novembre": 59588.236,
       "Décembre": null
      }
     }
