@@ -152,8 +152,9 @@ function wireLogout() {
     state.currentAgent = null;
     state.currentYear = null;
     state.me = null;
-    state.team = { sector: '', negOnly: false };
+    state.team = { sector: '', negOnly: false, q: '' };
     if (document.getElementById('team-neg')) el('team-neg').checked = false;
+    if (document.getElementById('team-search')) el('team-search').value = '';
     if (document.getElementById('team-section')) { setHidden('team-section', true); el('team-body').innerHTML = ''; }
     if (document.getElementById('back-btn')) setHidden('back-btn', true);
     el('pin-input').value = '';
@@ -379,9 +380,10 @@ function renderTeam() {
     .map((n) => ({ name: n, bal: latestBalance(n) }))
     .sort((a, b) => a.name.localeCompare(b.name, 'fr'));
   const negCount = rows.filter((r) => r.bal && r.bal.hours < 0).length;
-  const shown = rows.filter((r) => !state.team.negOnly || (r.bal && r.bal.hours < 0));
+  const q = normText(state.team.q || '').trim();
+  const shown = rows.filter((r) => (!state.team.negOnly || (r.bal && r.bal.hours < 0)) && (!q || normText(r.name).includes(q)));
 
-  el('team-count').textContent = `${rows.length} agent${rows.length > 1 ? 's' : ''} — ${negCount} solde${negCount > 1 ? 's' : ''} négatif${negCount > 1 ? 's' : ''}`;
+  el('team-count').textContent = (q ? `${shown.length} résultat${shown.length > 1 ? 's' : ''} sur ` : '') + `${rows.length} agent${rows.length > 1 ? 's' : ''} — ${negCount} solde${negCount > 1 ? 's' : ''} négatif${negCount > 1 ? 's' : ''}`;
   const body = el('team-body');
   body.innerHTML = '';
   shown.forEach(({ name, bal }) => {
@@ -409,6 +411,16 @@ function wireTeam() {
   const sel = document.getElementById('team-sector');
   if (!sel) return;
   sel.addEventListener('change', () => { state.team.sector = sel.value; renderTeam(); });
+  const srch = document.getElementById('team-search');
+  if (srch) {
+    srch.addEventListener('input', () => { state.team.q = srch.value; renderTeam(); });
+    srch.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      const first = document.querySelector('#team-body .name-btn');
+      if (first) first.click();
+    });
+  }
   el('team-neg').addEventListener('change', (e) => { state.team.negOnly = e.target.checked; renderTeam(); });
   const back = document.getElementById('back-btn');
   if (back) back.addEventListener('click', () => { showDashboard(state.me); window.scrollTo({ top: 0, behavior: 'smooth' }); });

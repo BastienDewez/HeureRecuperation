@@ -12,7 +12,8 @@
   .neg-alert{margin:0 0 24px;padding:14px 16px;border-radius:10px;background:var(--rust-soft,#f0dad4);color:var(--rust,#a3402f);border:1px solid #e0b6ac;font-size:14px;line-height:1.5;font-weight:500}
   .team-tools{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:0 0 12px;font-size:14px}
   .team-tools label{display:flex;align-items:center;gap:8px}
-  .team-tools select{width:auto;padding:8px 10px}
+  .team-tools select,.team-tools input[type=search]{width:auto;padding:8px 10px;font:inherit}
+  .team-tools input[type=search]{min-width:220px}
   #team-count{margin:0 0 10px;color:var(--ink-soft,#4a4a46);font-size:13px}
   #team-body .name-btn{background:none;border:none;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
   #team-body .name-btn:hover{color:var(--focus,#2f6f6b)}
@@ -99,6 +100,7 @@
     <section id="team-section" hidden style="margin-top:40px">
       <h2 class="section-title">Soldes de l'équipe</h2>
       <div class="team-tools">
+        <label>Rechercher <input type="search" id="team-search" placeholder="Nom d'un agent…" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
         <label id="team-sector-wrap">Secteur <select id="team-sector"></select></label>
         <label><input type="checkbox" id="team-neg"> Soldes négatifs uniquement</label>
       </div>
