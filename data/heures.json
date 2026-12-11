@@ -1,8 +1,9 @@
 {
  "version": 1,
- "misAJour": "2026-12-10T14:57:07.932Z",
+ "misAJour": "2026-12-11T08:26:47.932Z",
  "agents": {
   "Becker Dylan": {
+   "secteur": "Loisir",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -41,6 +42,7 @@
    }
   },
   "Beckers Michel": {
+   "secteur": "Admin",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -79,6 +81,7 @@
    }
   },
   "Blavier Laurent": {
+   "secteur": "Admin",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -117,6 +120,7 @@
    }
   },
   "Boussifet Gérard": {
+   "secteur": "Loisir",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -155,6 +159,7 @@
    }
   },
   "Breucker Pascal": {
+   "secteur": "Admin",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -193,6 +198,7 @@
    }
   },
   "Brunin Valentin": {
+   "secteur": "Admin",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -231,6 +237,7 @@
    }
   },
   "Carpentier Daniel": {
+   "secteur": "Audio",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -269,6 +276,7 @@
    }
   },
   "Daix Martin": {
+   "secteur": "Audio",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -307,6 +315,7 @@
    }
   },
   "De Lucia Riccardo": {
+   "secteur": "Audio",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -345,6 +354,7 @@
    }
   },
   "Deklerck Gaetan": {
+   "secteur": "Loisir",
    "annees": {
     "2025": {
      "aPrendre": 0,
@@ -383,6 +393,7 @@
    }
   },
   "Delforge Jonathan": {
+   "secteur": "Loisir",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -421,6 +432,7 @@
    }
   },
   "Denis Gilles": {
+   "secteur": "Audio",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -459,6 +471,7 @@
    }
   },
   "Deroy Vincent": {
+   "secteur": "Audio",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -497,6 +510,7 @@
    }
   },
   "Dewez Bastien": {
+   "secteur": "Admin",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -535,6 +549,7 @@
    }
   },
   "Dewez Xavier": {
+   "secteur": "Loisir",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -573,6 +588,7 @@
    }
   },
   "Dirick Michel": {
+   "secteur": "Loisir",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -594,6 +610,7 @@
    }
   },
   "Djeukoua Paul-Alain": {
+   "secteur": "Audio",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -632,6 +649,7 @@
    }
   },
   "Duchene Michael": {
+   "secteur": "Loisir",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -670,6 +688,7 @@
    }
   },
   "Duruisseau Antoine": {
+   "secteur": "Loisir",
    "annees": {
     "2026": {
      "aPrendre": null,
@@ -691,6 +710,7 @@
    }
   },
   "Heirbrant Adrien": {
+   "secteur": "Loisir",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -729,6 +749,7 @@
    }
   },
   "Hendrickx Chloé": {
+   "secteur": "Admin",
    "annees": {
     "2025": {
      "aPrendre": 0,
@@ -767,6 +788,7 @@
    }
   },
   "Hidalgo Jéronimo": {
+   "secteur": "Audio",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -805,6 +827,7 @@
    }
   },
   "Hoebeke Delphine": {
+   "secteur": "Admin",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -843,6 +866,7 @@
    }
   },
   "Inzerilli Nicolo": {
+   "secteur": "Loisir",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -881,6 +905,7 @@
    }
   },
   "Jamar Benoit": {
+   "secteur": "Loisir",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -919,6 +944,7 @@
    }
   },
   "Jamart Daniel": {
+   "secteur": "Loisir",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -957,6 +983,7 @@
    }
   },
   "Joiris Fabienne": {
+   "secteur": "Admin",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -995,6 +1022,7 @@
    }
   },
   "Kaiser Samuel": {
+   "secteur": "Admin",
    "annees": {
     "2026": {
      "aPrendre": null,
@@ -1016,6 +1044,7 @@
    }
   },
   "Kinif Joseph": {
+   "secteur": "Loisir",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -1054,6 +1083,7 @@
    }
   },
   "Labbé Lionel": {
+   "secteur": "Loisir",
    "annees": {
     "2025": {
      "aPrendre": 0,
@@ -1092,6 +1122,7 @@
    }
   },
   "Lambert Emerick": {
+   "secteur": "Loisir",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -1130,6 +1161,7 @@
    }
   },
   "Lambert Karine": {
+   "secteur": "Admin",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -1168,6 +1200,7 @@
    }
   },
   "Leboutte Aurore": {
+   "secteur": "Admin",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -1206,6 +1239,7 @@
    }
   },
   "Lemaitre Morgand": {
+   "secteur": "Loisir",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -1244,6 +1278,7 @@
    }
   },
   "Liégeois Joell": {
+   "secteur": "Loisir",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -1282,6 +1317,7 @@
    }
   },
   "Logist Gilles": {
+   "secteur": "Audio",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -1320,6 +1356,7 @@
    }
   },
   "Magnus Christine": {
+   "secteur": "Admin",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -1358,6 +1395,7 @@
    }
   },
   "Martinot Alain": {
+   "secteur": "Audio",
    "annees": {
     "2025": {
      "aPrendre": 43800,
@@ -1396,6 +1434,7 @@
    }
   },
   "Moscato Victor": {
+   "secteur": "Loisir",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -1434,6 +1473,7 @@
    }
   },
   "Ndema Adrien": {
+   "secteur": "Admin",
    "annees": {
     "2026": {
      "aPrendre": null,
@@ -1455,6 +1495,7 @@
    }
   },
   "Nezer Patrick": {
+   "secteur": "Loisir",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -1493,6 +1534,7 @@
    }
   },
   "Nolet Frédéric": {
+   "secteur": "Admin",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -1531,6 +1573,7 @@
    }
   },
   "Paquay Thierry": {
+   "secteur": "Admin",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -1569,6 +1612,7 @@
    }
   },
   "Pesesse Nicolas": {
+   "secteur": "Loisir",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -1607,6 +1651,7 @@
    }
   },
   "Poiret Stéphanie": {
+   "secteur": "Admin",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -1645,6 +1690,7 @@
    }
   },
   "Pourlier Florent": {
+   "secteur": "Audio",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -1683,6 +1729,7 @@
    }
   },
   "Pretto Olivier": {
+   "secteur": "Admin",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -1721,6 +1768,7 @@
    }
   },
   "Renard Jean-François": {
+   "secteur": "Admin",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -1759,6 +1807,7 @@
    }
   },
   "Seghiar Imrane": {
+   "secteur": "Loisir",
    "annees": {
     "2025": {
      "aPrendre": 0,
@@ -1780,6 +1829,7 @@
    }
   },
   "Sevrin Jérôme": {
+   "secteur": "Audio",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -1818,6 +1868,7 @@
    }
   },
   "Stourme Pascal": {
+   "secteur": "Admin",
    "annees": {
     "2025": {
      "aPrendre": 960,
@@ -1856,6 +1907,7 @@
    }
   },
   "Susam Ismail": {
+   "secteur": "Loisir",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -1894,6 +1946,7 @@
    }
   },
   "Tibeau Sébastien": {
+   "secteur": "Loisir",
    "annees": {
     "2025": {
      "aPrendre": 0,
@@ -1932,6 +1985,7 @@
    }
   },
   "Valdes German": {
+   "secteur": "Admin",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -1970,6 +2024,7 @@
    }
   },
   "Vandenbosch Emmanuel": {
+   "secteur": "Audio",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -2008,6 +2063,7 @@
    }
   },
   "Vilches Jonathan": {
+   "secteur": "Audio",
    "annees": {
     "2025": {
      "aPrendre": null,
@@ -2046,6 +2102,7 @@
    }
   },
   "Vitarella Anthony": {
+   "secteur": "Audio",
    "annees": {
     "2026": {
      "aPrendre": null,
@@ -2067,6 +2124,7 @@
    }
   },
   "Wauthelet Jimmy": {
+   "secteur": "Audio",
    "annees": {
     "2025": {
      "aPrendre": null,
