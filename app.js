@@ -337,7 +337,8 @@ function viewableNames(me) {
   const all = Object.keys(state.sectors);
   if (r.tous) return all;
   const secs = (r.secteurs || []).map(normText);
-  return all.filter((n) => n === me || secs.includes(normText(state.sectors[n])));
+  const eq = (r.agents || []).map(normText);
+  return all.filter((n) => n === me || secs.includes(normText(state.sectors[n])) || eq.includes(normText(n)));
 }
 
 // Dernier solde connu de l'agent, sur l'année la plus récente où il en a un.

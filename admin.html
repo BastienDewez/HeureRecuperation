@@ -254,6 +254,11 @@ table.imp{border-collapse:collapse;width:100%;font-size:13px}
       <label class="field"><span>Agent</span><select id="ac-agent"></select></label>
       <div class="field"><span>Peut consulter</span><div id="ac-scope"></div></div>
     </div>
+    <div class="field" style="margin-top:10px"><span>Équipe personnalisée (agents précis, tous secteurs confondus)</span>
+      <input type="text" id="ac-filter" placeholder="Filtrer la liste…" autocomplete="off" style="margin-bottom:6px">
+      <div id="ac-team" style="max-height:170px;overflow:auto;border:1px solid var(--line,#ccc);padding:6px 10px;border-radius:6px"></div>
+      <div class="hint" id="ac-team-count" style="margin-top:4px"></div>
+    </div>
     <div class="dlg-msg" id="ac-msg"></div>
     <div class="dlg-actions">
       <button class="btn-ghost" id="ac-close" type="button">Fermer</button>
@@ -1192,7 +1197,10 @@ const AC = { data: {} };
 function describeAcces(r) {
   if (!r) return '';
   if (r.tous) return 'Tous les agents';
-  return 'Secteur' + ((r.secteurs || []).length > 1 ? 's' : '') + ' : ' + (r.secteurs || []).join(', ');
+  const parts = [];
+  if ((r.secteurs || []).length) parts.push('Secteur' + (r.secteurs.length > 1 ? 's' : '') + ' : ' + r.secteurs.join(', '));
+  if ((r.agents || []).length) parts.push('Équipe : ' + r.agents.length + ' agent' + (r.agents.length > 1 ? 's' : '') + ' (' + r.agents.join(', ') + ')');
+  return parts.join(' + ');
 }
 function renderAcces() {
   const box = $('ac-list'); box.innerHTML = '';
@@ -1241,10 +1249,26 @@ async function openAcces() {
     const c = document.createElement('input'); c.type = 'checkbox'; c.value = v; c.style.cssText = 'width:18px;height:18px;accent-color:var(--focus)';
     l.append(c, document.createTextNode(label)); scope.appendChild(l);
   });
+  const team = $('ac-team'); team.innerHTML = ''; $('ac-filter').value = '';
+  agentNames().forEach((n) => {
+    const l = document.createElement('label'); l.style.cssText = 'display:flex;gap:8px;align-items:center;margin:3px 0;font-size:14px'; l.dataset.n = n.toLowerCase();
+    const c = document.createElement('input'); c.type = 'checkbox'; c.value = n; c.style.cssText = 'width:18px;height:18px;accent-color:var(--focus)';
+    c.addEventListener('change', countTeam);
+    l.append(c, document.createTextNode(n)); team.appendChild(l);
+  });
+  countTeam();
   $('dlg-acces').showModal();
   try { AC.data = (await loadAcces()).data; renderAcces(); }
   catch (err) { dlgMsg('ac-msg', 'error', err.message || String(err)); }
 }
+function countTeam() {
+  const n = $('ac-team').querySelectorAll('input:checked').length;
+  $('ac-team-count').textContent = n ? n + ' agent' + (n > 1 ? 's' : '') + ' coché' + (n > 1 ? 's' : '') : '';
+}
+$('ac-filter').addEventListener('input', () => {
+  const q = $('ac-filter').value.trim().toLowerCase();
+  $('ac-team').querySelectorAll('label').forEach((l) => { l.style.display = !q || l.dataset.n.includes(q) ? 'flex' : 'none'; });
+});
 $('acces-btn').addEventListener('click', openAcces);
 $('ac-close').addEventListener('click', () => $('dlg-acces').close());
 $('ac-agent').addEventListener('change', () => {
@@ -1252,12 +1276,17 @@ $('ac-agent').addEventListener('change', () => {
   $('ac-scope').querySelectorAll('input').forEach((c) => {
     c.checked = !!r && (c.value === '__tous__' ? !!r.tous : (r.secteurs || []).includes(c.value));
   });
+  $('ac-team').querySelectorAll('input').forEach((c) => { c.checked = !!r && (r.agents || []).includes(c.value); });
+  countTeam();
 });
 $('ac-save').addEventListener('click', () => {
   const nom = $('ac-agent').value;
   const checked = [...$('ac-scope').querySelectorAll('input:checked')].map((c) => c.value);
-  if (!checked.length) return dlgMsg('ac-msg', 'error', 'Cochez « Tous les agents » ou au moins un secteur (ou utilisez « Retirer » dans la liste).');
-  const entry = checked.includes('__tous__') ? { tous: true } : { secteurs: checked };
+  const team = [...$('ac-team').querySelectorAll('input:checked')].map((c) => c.value).filter((n) => n !== nom);
+  if (!checked.length && !team.length) return dlgMsg('ac-msg', 'error', 'Cochez « Tous les agents », un secteur ou au moins un agent (ou utilisez « Retirer » dans la liste).');
+  let entry;
+  if (checked.includes('__tous__')) entry = { tous: true };
+  else { entry = {}; if (checked.length) entry.secteurs = checked; if (team.length) entry.agents = team; }
   writeAcces((d) => { d[nom] = entry; }, `Droits de consultation de ${nom}`);
 });
 

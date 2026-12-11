@@ -44,3 +44,6 @@ Dans `admin.html` : bouton « Droits de consultation… » → choisir l'agent, 
 
 ### Attention
 Le dépôt étant public, ces droits ne contrôlent que l'affichage : `data/heures.json` reste lisible par quiconque connaît l'adresse du fichier.
+
+### Équipe personnalisée (groupe d'agents précis)
+Dans « Droits de consultation… », sous la liste des secteurs, cochez les agents que la personne peut consulter (champ de filtre pour les retrouver), puis « Ajouter / mettre à jour ». Elle verra son solde + ceux des agents cochés. Peut se combiner avec un secteur. Dans `acces.json` : `"Stourme Pascal": { "agents": ["Leboutte Aurore", "Lambert Karine", "Kaiser Samuel"] }`.
