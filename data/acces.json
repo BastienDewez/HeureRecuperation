@@ -32,5 +32,16 @@
   },
   "Poiret Stéphanie": {
     "tous": true
+  },
+  "Stourme Pascal": {
+    "agents": [
+      "Beckers Michel",
+      "Joiris Fabienne",
+      "Kaiser Samuel",
+      "Lambert Karine",
+      "Leboutte Aurore",
+      "Renard Jean-François",
+      "Valdes German"
+    ]
   }
 }
