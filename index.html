@@ -10,6 +10,12 @@
 <link rel="stylesheet" href="style.css">
 <style>
   .neg-alert{margin:0 0 24px;padding:14px 16px;border-radius:10px;background:var(--rust-soft,#f0dad4);color:var(--rust,#a3402f);border:1px solid #e0b6ac;font-size:14px;line-height:1.5;font-weight:500}
+  .conges-card{margin-top:28px}
+  .conges-list{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 18px;margin:0;font-size:15px}
+  .conges-list dt{color:var(--muted,#667)}
+  .conges-list dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+  .conges-list dd.strong{font-weight:600}
+  .conges-list dd.negative{color:#b3261e}
   .team-tools{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:0 0 12px;font-size:14px}
   .team-tools label{display:flex;align-items:center;gap:8px}
   .team-tools select,.team-tools input[type=search]{width:auto;padding:8px 10px;font:inherit}
@@ -83,6 +89,8 @@
     </div>
 
     <div class="neg-alert" id="neg-alert" role="alert" hidden></div>
+
+    <section id="conges-card" class="conges-card" hidden></section>
 
     <h2 class="section-title">Historique mensuel</h2>
     <div class="punch-row" id="punch-row"></div>

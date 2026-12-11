@@ -180,7 +180,10 @@ table.imp{border-collapse:collapse;width:100%;font-size:13px}
       <label class="field"><span id="lbl-ouverture">Solde d'ouverture</span><input id="f-ouverture" data-dur placeholder="h:mm"></label>
       <label class="field"><span>Maladie 11/10 (h:mm)</span><input id="f-maladie" data-dur placeholder="h:mm"></label>
       <label class="field"><span id="lbl-aprendre">Solde à prendre avant le 31/08</span><input id="f-aprendre" data-dur placeholder="h:mm — vide si négatif"></label>
+      <label class="field"><span id="lbl-cgsolde">Solde de congés (31/12)</span><input id="f-cgsolde" placeholder="ex. 55 j 3 h 54 min"></label>
+      <label class="field"><span>Report de congés</span><input id="f-cgreport" placeholder="ex. 27 j 3 h 54 min"></label>
     </div>
+    <p class="hint" id="cg-summary" style="margin:-4px 0 10px"></p>
 
     <div class="alert-neg" id="neg-banner" role="alert" hidden></div>
 
@@ -192,6 +195,7 @@ table.imp{border-collapse:collapse;width:100%;font-size:13px}
             <th title="Reprend le solde fin du mois précédent. Tapez une valeur pour la remplacer ; videz la case pour revenir au calcul.">Solde début</th>
             <th>Occupation</th><th>Jours ouvrés</th><th>Jours malade</th><th>Jours MIOF</th><th>Abs. injustifiée</th>
             <th>Heure de récup</th><th>Heure supp</th><th>Calcul 6H</th><th>Solde fin</th>
+            <th title="Nombre de jours entiers de congé pris">Congé : jours</th><th title="Demi-journées de congé le matin (3 h 50)">½ j matin</th><th title="Demi-journées de congé l'après-midi (3 h 46)">½ j après-midi</th>
           </tr>
         </thead>
         <tbody id="grid-body"></tbody>
@@ -200,11 +204,12 @@ table.imp{border-collapse:collapse;width:100%;font-size:13px}
             <td class="m">Total</td><td></td><td></td><td></td><td></td>
             <td id="tot-malade">0</td><td id="tot-miof">0</td><td id="tot-absInj">0</td>
             <td colspan="4"></td>
+            <td id="tot-cgJours">0</td><td id="tot-cgMatin">0</td><td id="tot-cgAprem">0</td>
           </tr>
         </tfoot>
       </table>
     </div>
-    <p class="hint">Durées au format <code>h:mm</code> (ex. <code>27:35</code>, négatif : <code>-3:17</code>). Les jours acceptent les décimales (<code>0,5</code>). Un mois n'apparaît chez l'agent que si « Visible » est coché ; son <em>solde fin</em> est alors obligatoire. Le <strong>solde fin</strong> est calculé : solde début − heure de récup + heure supp + Calcul 6H. Le <strong>solde début</strong> reprend le solde fin du mois précédent (en janvier : solde d'ouverture + maladie 11/10) ; tapez une valeur pour le remplacer (case dorée), videz la case pour revenir au calcul. Le Calcul 6H reste à saisir.</p>
+    <p class="hint">Durées au format <code>h:mm</code> (ex. <code>27:35</code>, négatif : <code>-3:17</code>). Les jours acceptent les décimales (<code>0,5</code>). Un mois n'apparaît chez l'agent que si « Visible » est coché ; son <em>solde fin</em> est alors obligatoire. Le <strong>solde fin</strong> est calculé : solde début − heure de récup + heure supp + Calcul 6H. Le <strong>solde début</strong> reprend le solde fin du mois précédent (en janvier : solde d'ouverture + maladie 11/10) ; tapez une valeur pour le remplacer (case dorée), videz la case pour revenir au calcul. Le Calcul 6H reste à saisir.<br><strong>Congés</strong> : un jour entier = 7 h 36 ; ½ j matin = 3 h 50 ; ½ j après-midi = 3 h 46. Ces congés pris sont retirés à la fois du solde et du report (le report ne descend pas sous 0). L'agent voit les soldes restants jusqu'au dernier mois « visible ». Saisie du solde/report : <code>55 j 3 h 54 min</code> ou <code>55 3 54</code>.</p>
   </section>
 
   <!-- ===== IMPORT EXCEL ===== -->
@@ -292,6 +297,61 @@ const KDF_ITER = 600000;
 
 const NUM_FIELDS = ['occupation','joursOuvres','malade','miof','absInj'];
 const DUR_FIELDS = ['recup','supp','calcul6h','soldeFin'];
+const LEAVE_FIELDS = ['cgJours','cgMatin','cgAprem'];
+const DAY_S = 27360, HALF_AM_S = 13800, HALF_PM_S = 13560;   // 7 h 36 ; 3 h 50 ; 3 h 46
+
+/* Durées de congés « jours heures minutes » (1 jour = 7 h 36) */
+function fmtJHM(sec) {
+  if (sec == null || Number.isNaN(sec)) return '';
+  const sign = sec < 0 ? '-' : '';
+  const min = Math.round(Math.abs(sec) / 60);
+  const j = Math.floor(min / 456), r = min % 456, h = Math.floor(r / 60), m = r % 60;
+  return `${sign}${j} jour${j > 1 ? 's' : ''} ${h} h ${m} minute${m > 1 ? 's' : ''}`;
+}
+function parseJHM(text) {
+  const t = (text || '').trim().toLowerCase();
+  if (!t) return null;
+  const neg = t.startsWith('-');
+  let j = 0, h = 0, m = 0;
+  const mj = /(\d+)\s*j/.exec(t), mh = /(\d+)\s*h/.exec(t), mm = /(\d+)\s*m/.exec(t);
+  if (mj || mh || mm) {
+    j = mj ? Number(mj[1]) : 0; h = mh ? Number(mh[1]) : 0; m = mm ? Number(mm[1]) : 0;
+    const rest = t.replace(/(\d+)\s*(j|h|m)/g, '');
+    if (/\d/.test(rest)) return NaN;
+  } else {
+    const n = t.match(/\d+/g);
+    if (!n || n.length > 3 || !/^[-\d\s:.,]+$/.test(t)) return NaN;
+    j = Number(n[0]); h = Number(n[1] || 0); m = Number(n[2] || 0);
+  }
+  const s = j * DAY_S + h * 3600 + m * 60;
+  return neg ? -s : s;
+}
+function setJhmInput(input, sec) {
+  input.value = fmtJHM(sec);
+  input.dataset.orig = input.value; input.dataset.raw = sec == null ? '' : String(sec);
+}
+function readJhmInput(input) {
+  const txt = input.value.trim();
+  if (txt === (input.dataset.orig || '') && input.dataset.raw) return Number(input.dataset.raw);
+  return parseJHM(txt);
+}
+function leaveTaken(d) {
+  return (d.cgJours || 0) * DAY_S + (d.cgMatin || 0) * HALF_AM_S + (d.cgAprem || 0) * HALF_PM_S;
+}
+// Soldes de congés restants jusqu'au dernier mois visible (partie publique).
+function publicConges(y) {
+  const solde = y.congeSolde == null ? null : y.congeSolde, report = y.congeReport == null ? null : y.congeReport;
+  if (solde == null && report == null) return null;
+  let last = -1;
+  MONTHS.forEach((m, i) => { const d = y.mois[m]; if (d && d.publie && d.soldeFin != null) last = i; });
+  let cum = 0;
+  for (let i = 0; i <= last; i++) cum += leaveTaken(y.mois[MONTHS[i]] || {});
+  return {
+    solde, report,
+    soldeRestant: solde == null ? null : Math.round(solde - cum),
+    reportRestant: report == null ? null : Math.max(0, Math.round(report - cum)),
+  };
+}
 
 const S = {
   repo: null, token: null, branch: 'main',
@@ -448,13 +508,16 @@ function publicYear(y) {
     const d = y.mois[m];
     mois[m] = (d && d.publie && d.soldeFin != null) ? d.soldeFin : null;
   });
-  return { aPrendre: y.aPrendre != null ? y.aPrendre : null, mois };
+  const out = { aPrendre: y.aPrendre != null ? y.aPrendre : null, mois };
+  const cg = publicConges(y);
+  if (cg) out.conges = cg;
+  return out;
 }
 function publicAgent(a) {
   const annees = {};
   Object.entries(a.annees).forEach(([yr, y]) => {
     const p = publicYear(y);
-    if (p.aPrendre != null || Object.values(p.mois).some((v) => v != null)) annees[yr] = p;
+    if (p.aPrendre != null || p.conges || Object.values(p.mois).some((v) => v != null)) annees[yr] = p;
   });
   return annees;
 }
@@ -468,7 +531,8 @@ function buildPublicAll(det) {
 }
 function emptyMonth() {
   return { occupation: null, joursOuvres: null, malade: null, miof: null, absInj: null,
-           recup: null, supp: null, calcul6h: null, soldeFin: null, soldeDebut: null, publie: false };
+           recup: null, supp: null, calcul6h: null, soldeFin: null, soldeDebut: null, publie: false,
+           cgJours: null, cgMatin: null, cgAprem: null };
 }
 
 /* ---------- Connexion ---------- */
@@ -641,6 +705,9 @@ function renderYear() {
   setDurInput($('f-ouverture'), y.ouverture);
   setDurInput($('f-maladie'), y.maladie1110);
   setDurInput($('f-aprendre'), y.aPrendre);
+  $('lbl-cgsolde').textContent = `Solde de congés au 31/12/${prev}`;
+  setJhmInput($('f-cgsolde'), y.congeSolde);
+  setJhmInput($('f-cgreport'), y.congeReport);
 
   const body = $('grid-body');
   body.innerHTML = '';
@@ -677,7 +744,7 @@ function renderYear() {
       i.addEventListener('input', () => { markDirty(); recompute(); });
       td.appendChild(i); tr.appendChild(td);
     });
-    DUR_FIELDS.forEach((f) => {
+    const mkDur = (f) => {
       const td = document.createElement('td');
       const i = document.createElement('input'); i.type = 'text'; i.dataset.field = f; i.dataset.dur = '1';
       i.placeholder = 'h:mm';
@@ -689,6 +756,15 @@ function renderYear() {
       } else {
         i.addEventListener('input', () => { markDirty(); recompute(); });
       }
+      td.appendChild(i); tr.appendChild(td);
+    };
+    DUR_FIELDS.forEach(mkDur);
+    LEAVE_FIELDS.forEach((f) => {
+      const td = document.createElement('td');
+      const i = document.createElement('input'); i.type = 'text'; i.inputMode = 'decimal'; i.dataset.field = f;
+      i.value = d[f] == null ? '' : String(d[f]).replace('.', ',');
+      i.setAttribute('aria-label', `${m} — ${f}`);
+      i.addEventListener('input', () => { markDirty(); recompute(); });
       td.appendChild(i); tr.appendChild(td);
     });
     body.appendChild(tr);
@@ -733,13 +809,41 @@ function recompute() {
   const banner = $('neg-banner');
   banner.hidden = negatifs.length === 0;
   banner.textContent = negatifs.length ? `⚠ Solde négatif : ${negatifs.join(', ')}.` : '';
-  ['malade', 'miof', 'absInj'].forEach((f) => {
+  updateCongesSummary();
+  ['malade', 'miof', 'absInj', 'cgJours', 'cgMatin', 'cgAprem'].forEach((f) => {
     let t = 0;
     document.querySelectorAll(`#grid-body [data-field="${f}"]`).forEach((el) => {
       const n = parseNum(el.value); if (n != null && !Number.isNaN(n)) t += n;
     });
     $('tot-' + f).textContent = fmtNum(t);
   });
+}
+
+function updateCongesSummary() {
+  const solde = readJhmInput($('f-cgsolde')), report = readJhmInput($('f-cgreport'));
+  const box = $('cg-summary');
+  [$('f-cgsolde'), $('f-cgreport')].forEach((e) => e.classList.toggle('invalid', Number.isNaN(readJhmInput(e))));
+  let cum = 0, cumVis = 0, last = -1;
+  document.querySelectorAll('#grid-body tr').forEach((tr, i) => {
+    const g = (f) => tr.querySelector(`[data-field="${f}"]`);
+    const n = (f) => { const v = parseNum(g(f).value); return v == null || Number.isNaN(v) ? 0 : v; };
+    const t = leaveTaken({ cgJours: n('cgJours'), cgMatin: n('cgMatin'), cgAprem: n('cgAprem') });
+    cum += t;
+    if (g('publie').checked && !Number.isNaN(readDurSafe(g('soldeFin'))) && g('soldeFin').value.trim()) { last = i; }
+  });
+  document.querySelectorAll('#grid-body tr').forEach((tr, i) => {
+    if (i > last) return;
+    const g = (f) => tr.querySelector(`[data-field="${f}"]`);
+    const n = (f) => { const v = parseNum(g(f).value); return v == null || Number.isNaN(v) ? 0 : v; };
+    cumVis += leaveTaken({ cgJours: n('cgJours'), cgMatin: n('cgMatin'), cgAprem: n('cgAprem') });
+  });
+  if (solde == null && report == null && cum === 0) { box.textContent = ''; return; }
+  const rest = (v, c, floor) => v == null || Number.isNaN(v) ? '—' : fmtJHM(floor ? Math.max(0, v - c) : v - c);
+  box.innerHTML = '';
+  const l1 = document.createElement('div'); l1.textContent = `Congés pris dans l'année : ${fmtJHM(cum)}. Restant fin d'année — solde : ${rest(solde, cum)} ; report : ${rest(report, cum, true)}.`;
+  const l2 = document.createElement('div');
+  l2.textContent = last >= 0 ? `Visible par l'agent (jusqu'à ${MONTHS[last]}) — solde : ${rest(solde, cumVis)} ; report : ${rest(report, cumVis, true)}.` : 'Aucun mois visible : l\'agent voit seulement le solde et le report d\'ouverture.';
+  box.append(l1, l2);
 }
 
 /* Données antérieures à la colonne « Solde début » : on retrouve les soldes de début saisis à la main
@@ -764,7 +868,7 @@ function normalizeDetails(det) {
   return det;
 }
 
-['f-ouverture', 'f-maladie', 'f-aprendre'].forEach((id) => $(id).addEventListener('input', () => { markDirty(); recompute(); }));
+['f-ouverture', 'f-maladie', 'f-aprendre', 'f-cgsolde', 'f-cgreport'].forEach((id) => $(id).addEventListener('input', () => { markDirty(); recompute(); }));
 function markDirty() { setDirty(true); }
 function setDirty(v) {
   S.dirty = v;
@@ -791,10 +895,13 @@ function collectYear() {
   document.querySelectorAll('#screen-editor .invalid').forEach((el) => el.classList.remove('invalid'));
 
   const durVal = (el) => { const v = readDurInput(el); if (Number.isNaN(v)) { flag(el); return null; } return v; };
+  const jhmVal = (el) => { const v = readJhmInput(el); if (Number.isNaN(v)) { flag(el); return null; } return v; };
   const y = {
     ouverture: durVal($('f-ouverture')),
     maladie1110: durVal($('f-maladie')),
     aPrendre: durVal($('f-aprendre')),
+    congeSolde: jhmVal($('f-cgsolde')),
+    congeReport: jhmVal($('f-cgreport')),
     mois: {},
   };
   let missingSolde = null;
@@ -1022,7 +1129,8 @@ function applyItem(det, nom, item, secteur, visUntil) {
     o.aPrendre = y.aPrendre;
     MONTHS.forEach((m, i) => {
       const prev = o.mois[m];
-      const d = { ...y.mois[m], publie: prev ? !!prev.publie : false };
+      const d = { ...y.mois[m], publie: prev ? !!prev.publie : false,
+        cgJours: prev && prev.cgJours != null ? prev.cgJours : null, cgMatin: prev && prev.cgMatin != null ? prev.cgMatin : null, cgAprem: prev && prev.cgAprem != null ? prev.cgAprem : null };
       if (visUntil != null && yr === maxYear) d.publie = i <= visUntil && d.soldeFin != null;
       o.mois[m] = d;
     });

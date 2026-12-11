@@ -97,6 +97,7 @@ async function loadWorkbook() {
       });
       (data[year] ||= {})[agentName.trim()] = {
         report: { label: REPORT_LABEL, value: secondsToDays(y.aPrendre) },
+        conges: y.conges || null,
         months,
       };
       yearsSet.add(year);
@@ -193,6 +194,7 @@ function showDashboard(agentName, viewing) {
     el('dash-name').textContent = agentName;
     setHidden('hero-card', true);
     setHidden('report-chip', true);
+    if (document.getElementById('conges-card')) setHidden('conges-card', true);
     if (document.getElementById('neg-alert')) setHidden('neg-alert', true);
     el('punch-row').innerHTML = '';
     el('ledger-body').innerHTML = '';
@@ -242,6 +244,42 @@ function updateNegativeAlert(agentName, year, lastMonth, hours) {
   }
 }
 
+// 1 jour de congé = 7 h 36 (27 360 s)
+function formatJHM(sec) {
+  const sign = sec < 0 ? '-' : '';
+  const min = Math.round(Math.abs(sec) / 60);
+  const j = Math.floor(min / 456), r = min % 456;
+  const h = Math.floor(r / 60), m = r % 60;
+  return `${sign}${j} jour${j > 1 ? 's' : ''} ${h} h ${m} minute${m > 1 ? 's' : ''}`;
+}
+
+function renderConges(cg, year, lastMonth) {
+  const box = document.getElementById('conges-card');
+  if (!box) return;
+  box.innerHTML = '';
+  if (!cg || (cg.solde == null && cg.report == null)) { setHidden(box, true); return; }
+  const rows = [];
+  const prev = String(Number(year) - 1);
+  if (cg.solde != null) rows.push([`Solde au 31/12/${prev}`, cg.solde]);
+  if (cg.report != null) rows.push(['Report', cg.report]);
+  if (lastMonth) {
+    const when = `${lastDayOfMonth(lastMonth, year)} ${lastMonth.toLowerCase()} ${year}`;
+    if (cg.soldeRestant != null) rows.push([`Solde restant au ${when}`, cg.soldeRestant, true]);
+    if (cg.reportRestant != null) rows.push([`Report restant au ${when}`, cg.reportRestant, true]);
+  }
+  const h = document.createElement('h2'); h.className = 'section-title'; h.textContent = 'Congés';
+  const dl = document.createElement('dl'); dl.className = 'conges-list';
+  rows.forEach(([label, sec, strong]) => {
+    const dt = document.createElement('dt'); dt.textContent = label;
+    const dd = document.createElement('dd'); dd.textContent = formatJHM(sec);
+    if (strong) dd.className = 'strong';
+    if (sec < 0) dd.className += ' negative';
+    dl.append(dt, dd);
+  });
+  box.append(h, dl);
+  setHidden(box, false);
+}
+
 function renderYear(agentName, year) {
   const record = state.workbookData[year][agentName];
   const months = record.months;
@@ -281,6 +319,9 @@ function renderYear(agentName, year) {
   } else {
     setHidden(reportChip, true);
   }
+
+  // --- Congés (solde et report en jours / heures / minutes) ---
+  renderConges(record.conges, year, lastMonth);
 
   // --- Bande de pointage (tuiles par mois) ---
   const punchRow = el('punch-row');

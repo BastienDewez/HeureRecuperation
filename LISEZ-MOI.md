@@ -47,3 +47,10 @@ Le dépôt étant public, ces droits ne contrôlent que l'affichage : `data/heur
 
 ### Équipe personnalisée (groupe d'agents précis)
 Dans « Droits de consultation… », sous la liste des secteurs, cochez les agents que la personne peut consulter (champ de filtre pour les retrouver), puis « Ajouter / mettre à jour ». Elle verra son solde + ceux des agents cochés. Peut se combiner avec un secteur. Dans `acces.json` : `"Stourme Pascal": { "agents": ["Leboutte Aurore", "Lambert Karine", "Kaiser Samuel"] }`.
+
+## Congés (solde + report)
+Dans l'écran admin, pour chaque agent et chaque année : champs « Solde de congés au 31/12/(année précédente) » et « Report de congés » (saisie : `55 j 3 h 54 min` ou simplement `55 3 54`), puis dans la grille par mois : « Congé : jours », « ½ j matin », « ½ j après-midi ».
+- 1 jour entier = 7 h 36 ; ½ j matin = 3 h 50 ; ½ j après-midi = 3 h 46.
+- Les congés pris sont retirés du solde ET du report (le report ne descend pas sous 0).
+- L'agent voit le solde et le report d'ouverture ainsi que les restants jusqu'au dernier mois « visible ». Le détail des congés pris par mois reste chiffré (non publié).
+- À l'ouverture d'une nouvelle année, les champs congés sont vides : à encoder.
