@@ -20,6 +20,10 @@ const state = {
   years: [],
   currentAgent: null,
   currentYear: null,
+  me: null,            // agent connecté
+  acces: {},           // droits de consultation : { "Nom Prénom": { tous: true } | { secteurs: ["Audio"] } }
+  sectors: {},         // { "Nom Prénom": "Audio" }
+  team: { sector: '', negOnly: false },
 };
 
 const el = (id) => document.getElementById(id);
@@ -38,13 +42,16 @@ init();
 async function init() {
   wireLoginForm();
   wireLogout();
+  wireTeam();
 
   try {
-    const [creds, workbook] = await Promise.all([
+    const [creds, workbook, acces] = await Promise.all([
       loadAgentCreds(),
       loadWorkbook(),
+      loadAcces(),
     ]);
     state.agentsCreds = creds;
+    state.acces = acces;
     state.workbookData = workbook.data;
     state.years = workbook.years;
 
@@ -65,6 +72,14 @@ async function loadAgentCreds() {
   return res.json();
 }
 
+// Droits de consultation (facultatif) : un fichier absent = personne n'a de droit particulier.
+async function loadAcces() {
+  try {
+    const res = await fetch('data/acces.json', { cache: 'no-store' });
+    return res.ok ? await res.json() : {};
+  } catch (e) { return {}; }
+}
+
 async function loadWorkbook() {
   const res = await fetch(HEURES_FILE, { cache: 'no-store' });
   if (!res.ok) throw new Error("Impossible de charger " + HEURES_FILE + " (code " + res.status + ").");
@@ -74,6 +89,7 @@ async function loadWorkbook() {
   const yearsSet = new Set();
 
   Object.entries(json.agents || {}).forEach(([agentName, agent]) => {
+    state.sectors[agentName.trim()] = agent.secteur || '';
     Object.entries(agent.annees || {}).forEach(([year, y]) => {
       const months = {};
       MONTHS_FR.forEach((m) => {
@@ -135,6 +151,11 @@ function wireLogout() {
     // précédent agent ne reste affichée ou pré-remplie.
     state.currentAgent = null;
     state.currentYear = null;
+    state.me = null;
+    state.team = { sector: '', negOnly: false };
+    if (document.getElementById('team-neg')) el('team-neg').checked = false;
+    if (document.getElementById('team-section')) { setHidden('team-section', true); el('team-body').innerHTML = ''; }
+    if (document.getElementById('back-btn')) setHidden('back-btn', true);
     el('pin-input').value = '';
     el('agent-id-input').value = '';
     el('dash-name').textContent = '—';
@@ -160,8 +181,11 @@ async function sha256(text) {
    Tableau de bord
    ------------------------------------------------------------------- */
 
-function showDashboard(agentName) {
+function showDashboard(agentName, viewing) {
+  if (!viewing) state.me = agentName;       // « viewing » : un responsable consulte un autre agent
   state.currentAgent = agentName;
+  if (document.getElementById('back-btn')) setHidden('back-btn', agentName === state.me);
+  renderTeam();
 
   const availableYears = state.years.filter((y) => state.workbookData[y][agentName]);
   if (!availableYears.length) {
@@ -206,7 +230,10 @@ function updateNegativeAlert(agentName, year, lastMonth, hours) {
   if (!box) return;
   const latestYear = state.years.find((y) => state.workbookData[y][agentName]);
   if (lastMonth && hours < 0 && year === latestYear) {
-    box.textContent = `⚠ Votre solde d'heures est négatif au ${lastDayOfMonth(lastMonth, year)} ${lastMonth.toLowerCase()} ${year} (${formatSignedDuration(hours)}). Veuillez vous remettre en ordre.`;
+    const when = `au ${lastDayOfMonth(lastMonth, year)} ${lastMonth.toLowerCase()} ${year} (${formatSignedDuration(hours)})`;
+    box.textContent = agentName === state.me
+      ? `⚠ Votre solde d'heures est négatif ${when}. Veuillez vous rapprocher du service administratif.`
+      : `⚠ Le solde d'heures de ${agentName} est négatif ${when}.`;
     setHidden(box, false);
   } else {
     box.textContent = '';
@@ -295,6 +322,95 @@ function renderYear(agentName, year) {
 
     if (hours !== null) prevHours = hours;
   });
+}
+
+/* ---------------------------------------------------------------------
+   Soldes de l'équipe (agents ayant un droit de consultation)
+   ------------------------------------------------------------------- */
+
+const normText = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+// Agents que `me` peut consulter (lui-même inclus) ; null si aucun droit particulier.
+function viewableNames(me) {
+  const r = state.acces[me];
+  if (!r) return null;
+  const all = Object.keys(state.sectors);
+  if (r.tous) return all;
+  const secs = (r.secteurs || []).map(normText);
+  return all.filter((n) => n === me || secs.includes(normText(state.sectors[n])));
+}
+
+// Dernier solde connu de l'agent, sur l'année la plus récente où il en a un.
+function latestBalance(name) {
+  for (const y of state.years) {
+    const rec = state.workbookData[y][name];
+    if (!rec) continue;
+    const ms = MONTHS_FR.filter((m) => rec.months[m] != null);
+    if (ms.length) {
+      const m = ms[ms.length - 1];
+      return { year: y, month: m, hours: rec.months[m] * 24 };
+    }
+  }
+  return null;
+}
+
+function renderTeam() {
+  const section = document.getElementById('team-section');
+  if (!section) return;                       // ancienne index.html
+  const names = state.me ? viewableNames(state.me) : null;
+  if (!names) { setHidden(section, true); return; }
+  setHidden(section, false);
+
+  // filtre par secteur (seulement s'il y en a plusieurs)
+  const sectors = [...new Set(names.map((n) => state.sectors[n]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
+  const sel = el('team-sector');
+  if (sel.options.length !== sectors.length + 1) {
+    sel.innerHTML = '';
+    const all = document.createElement('option'); all.value = ''; all.textContent = 'Tous les secteurs'; sel.appendChild(all);
+    sectors.forEach((s) => { const o = document.createElement('option'); o.value = s; o.textContent = s; sel.appendChild(o); });
+  }
+  sel.value = sectors.includes(state.team.sector) ? state.team.sector : '';
+  state.team.sector = sel.value;
+  setHidden(el('team-sector-wrap'), sectors.length <= 1);
+
+  const rows = names
+    .filter((n) => !state.team.sector || state.sectors[n] === state.team.sector)
+    .map((n) => ({ name: n, bal: latestBalance(n) }))
+    .sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+  const negCount = rows.filter((r) => r.bal && r.bal.hours < 0).length;
+  const shown = rows.filter((r) => !state.team.negOnly || (r.bal && r.bal.hours < 0));
+
+  el('team-count').textContent = `${rows.length} agent${rows.length > 1 ? 's' : ''} — ${negCount} solde${negCount > 1 ? 's' : ''} négatif${negCount > 1 ? 's' : ''}`;
+  const body = el('team-body');
+  body.innerHTML = '';
+  shown.forEach(({ name, bal }) => {
+    const tr = document.createElement('tr');
+    const tdN = document.createElement('td');
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'name-btn'; b.textContent = name === state.me ? `${name} (moi)` : name;
+    b.addEventListener('click', () => { showDashboard(name, true); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    tdN.appendChild(b);
+    const tdS = document.createElement('td'); tdS.textContent = state.sectors[name] || '—';
+    const tdB = document.createElement('td');
+    const tdD = document.createElement('td');
+    if (bal) {
+      tdB.textContent = (bal.hours < 0 ? '⚠ ' : '') + formatSignedDuration(bal.hours);
+      if (bal.hours < 0) tdB.className = 'neg';
+      tdD.textContent = `${lastDayOfMonth(bal.month, bal.year)} ${bal.month.toLowerCase()} ${bal.year}`;
+    } else { tdB.textContent = '—'; tdD.textContent = '—'; }
+    tr.append(tdN, tdS, tdB, tdD);
+    body.appendChild(tr);
+  });
+  setHidden(el('team-empty'), shown.length > 0);
+}
+
+function wireTeam() {
+  const sel = document.getElementById('team-sector');
+  if (!sel) return;
+  sel.addEventListener('change', () => { state.team.sector = sel.value; renderTeam(); });
+  el('team-neg').addEventListener('change', (e) => { state.team.negOnly = e.target.checked; renderTeam(); });
+  const back = document.getElementById('back-btn');
+  if (back) back.addEventListener('click', () => { showDashboard(state.me); window.scrollTo({ top: 0, behavior: 'smooth' }); });
 }
 
 /* ---------------------------------------------------------------------

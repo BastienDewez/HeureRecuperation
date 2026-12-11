@@ -17,6 +17,7 @@
 - Les agents voient la mise à jour après 1 à 10 minutes.
 - **Importer depuis Excel…** : choisissez vos fichiers `CalculHeure*.xlsx` (un ou plusieurs). Un aperçu liste chaque agent reconnu et le nombre de valeurs modifiées ; les agents inconnus sont décochés. L'option « Rendre visibles les mois jusqu'à » évite de cocher « Visible » mois par mois. Rien n'est supprimé : seules les valeurs lues dans Excel remplacent celles de l'application.
 - **Ajouter un agent…** : crée l'agent (nom, secteur, solde d'ouverture facultatif) **et** son accès à l'application (identifiant + code personnel, enregistré sous forme d'empreinte dans `data/agents.json`). Le bouton « Générer » propose un code ; notez-le pour l'agent, il ne pourra pas être relu. Si l'agent existe déjà (par exemple après un import), seuls l'identifiant et le code sont créés.
+- **Alertes de solde négatif** : un solde début ou fin négatif apparaît en rouge, une bannière liste les mois concernés, et les agents dont le dernier solde visible est négatif sont marqués ⚠ dans la liste. Un avertissement s'affiche aussi à l'enregistrement si un solde négatif est visible par l'agent.
 - **Ouvrir l'année suivante** crée l'année pour tous les agents (solde d'ouverture repris du solde fin de décembre).
 - Le jeton et la phrase secrète restent en mémoire : fermer l'onglet ou se déconnecter les efface.
 
@@ -24,3 +25,22 @@
 - **Phrase secrète perdue = détails illisibles** (les soldes publics restent). Notez-la en lieu sûr.
 - Il n'y a pas encore de bouton pour retirer un agent ni pour changer un code : pour l'instant, modifiez `data/agents.json` à la main (ou créez un nouvel identifiant).
 - Importés depuis les fichiers `CalculHeure*.xlsx`. Mois visibles = ceux qui figuraient dans vos récapitulatifs (jusqu'à novembre 2026).
+
+## Accès des responsables aux soldes des autres agents
+
+Droits actuels (fichier `data/acces.json`) :
+- Pretto Olivier : son solde + tous les agents
+- Denis Gilles, Deroy Vincent : leur solde + les agents de l'Audio
+- Becker Dylan, Delforge Jonathan, Inzerilli Nicolo : leur solde + les agents du Loisir
+
+Ces agents voient, après connexion, une liste « Équipe » (filtre par secteur, option « négatifs uniquement »). Un clic sur un nom affiche son solde ; le bouton « ← Mon solde » ramène au sien.
+
+### Mise en service (à faire une seule fois)
+1. Déposer dans GitHub : `admin.html`, `app.js`, `index.html`, `data/acces.json` (ne PAS remplacer `data/heures.json`).
+2. Vous connecter une fois à `admin.html` : le secteur de chaque agent est ajouté automatiquement à `data/heures.json`. Sans cette étape, les responsables par secteur ne voient que leur propre solde.
+
+### Modifier les droits
+Dans `admin.html` : bouton « Droits de consultation… » → choisir l'agent, cocher « Tous les agents » ou un/des secteurs, Enregistrer. « Retirer » supprime le droit.
+
+### Attention
+Le dépôt étant public, ces droits ne contrôlent que l'affichage : `data/heures.json` reste lisible par quiconque connaît l'adresse du fichier.

@@ -74,6 +74,8 @@ table.grid{border-collapse:collapse;width:100%;min-width:1120px;font-size:13px}
 .grid td.pub{text-align:center}
 .grid input.calc{background:var(--paper);color:var(--ink);font-weight:600;cursor:default}
 .grid input.auto{background:var(--paper);color:var(--ink-soft)}
+.grid input.neg{color:var(--rust);background:var(--rust-soft);border-color:#e0b6ac;font-weight:700}
+.alert-neg{margin-top:16px;padding:12px 14px;border-radius:8px;background:var(--rust-soft);color:var(--rust);border:1px solid #e0b6ac;font-size:14px;line-height:1.5}
 .grid input.manual{background:var(--brass-soft);border-color:var(--brass);font-weight:600}
 .grid tfoot td{padding:9px 6px;border-top:2px solid var(--ink);font-family:var(--font-mono);font-weight:600;background:var(--paper)}
 .grid tfoot td.m{font-family:var(--font-display);background:var(--paper)}
@@ -161,6 +163,7 @@ table.imp{border-collapse:collapse;width:100%;font-size:13px}
       <div class="topbar-actions">
         <button class="btn-ghost" id="import-btn" type="button">Importer depuis Excel…</button>
         <button class="btn-ghost" id="addagent-btn" type="button">Ajouter un agent…</button>
+        <button class="btn-ghost" id="acces-btn" type="button">Droits de consultation…</button>
         <button class="btn-ghost" id="rollover-btn" type="button">Ouvrir l'année suivante…</button>
         <a class="btn-ghost" href="index.html" style="text-decoration:none;display:inline-block">Voir l'application</a>
         <button class="btn-ghost" id="logout-btn" type="button">Se déconnecter</button>
@@ -178,6 +181,8 @@ table.imp{border-collapse:collapse;width:100%;font-size:13px}
       <label class="field"><span>Maladie 11/10 (h:mm)</span><input id="f-maladie" data-dur placeholder="h:mm"></label>
       <label class="field"><span id="lbl-aprendre">Solde à prendre avant le 31/08</span><input id="f-aprendre" data-dur placeholder="h:mm — vide si négatif"></label>
     </div>
+
+    <div class="alert-neg" id="neg-banner" role="alert" hidden></div>
 
     <div class="table-wrap">
       <table class="grid">
@@ -237,6 +242,22 @@ table.imp{border-collapse:collapse;width:100%;font-size:13px}
     <div class="dlg-actions">
       <button class="btn-ghost" id="aa-cancel" type="button">Annuler</button>
       <button class="btn" id="aa-save" type="button">Créer l'agent</button>
+    </div>
+  </dialog>
+
+  <!-- ===== DROITS DE CONSULTATION ===== -->
+  <dialog id="dlg-acces">
+    <h2 class="dlg-title">Droits de consultation</h2>
+    <p class="hint" style="margin-top:0">Un agent listé ici voit, dans l'application, son propre solde <strong>et</strong> ceux des agents des secteurs cochés (ou de tous les agents). Attention : ces droits règlent l'affichage, pas la confidentialité — le fichier des soldes reste lisible publiquement sur GitHub.</p>
+    <div class="imp-wrap"><div id="ac-list"></div></div>
+    <div class="row2" style="margin-top:14px">
+      <label class="field"><span>Agent</span><select id="ac-agent"></select></label>
+      <div class="field"><span>Peut consulter</span><div id="ac-scope"></div></div>
+    </div>
+    <div class="dlg-msg" id="ac-msg"></div>
+    <div class="dlg-actions">
+      <button class="btn-ghost" id="ac-close" type="button">Fermer</button>
+      <button class="btn" id="ac-save" type="button">Ajouter / mettre à jour</button>
     </div>
   </dialog>
 
@@ -436,7 +457,7 @@ function buildPublicAll(det) {
   const agents = {};
   Object.keys(det.agents).sort((a, b) => a.localeCompare(b, 'fr')).forEach((nom) => {
     const annees = publicAgent(det.agents[nom]);
-    if (Object.keys(annees).length) agents[nom] = { annees };
+    if (Object.keys(annees).length) agents[nom] = { secteur: det.agents[nom].secteur || '', annees };
   });
   return { version: 1, misAJour: new Date().toISOString(), agents };
 }
@@ -528,6 +549,17 @@ async function login() {
     }
   }
 
+  // Anciennes données publiques sans « secteur » : on les complète une fois (nécessaire aux droits de consultation).
+  const needSync = Object.keys(S.det.agents).some((n) => {
+    if (!Object.keys(publicAgent(S.det.agents[n])).length) return false;
+    const pa = S.pub.agents[n];
+    return !pa || pa.secteur !== (S.det.agents[n].secteur || '');
+  });
+  if (needSync) {
+    await saveChange(() => {}, 'Ajout des secteurs aux soldes publics');
+    toast('info', 'Les secteurs ont été ajoutés au fichier des soldes (mise à jour unique).');
+  }
+
   // Les champs sensibles ne restent pas dans le formulaire
   $('token-input').value = ''; $('pass-input').value = ''; $('pass2-input').value = ''; $('seed-input').value = '';
   openEditor();
@@ -550,6 +582,19 @@ function openEditor() {
   selectAgent(S.agent && S.det.agents[S.agent] ? S.agent : agentNames()[0], null);
 }
 
+// Dernier solde visible de l'agent (année la plus récente) ; renvoie « -2:10 (Mars 2026) » s'il est négatif.
+function latestNegative(nom) {
+  const ys = yearsOf(nom);
+  if (!ys.length) return null;
+  const y = S.det.agents[nom].annees[ys[0]];
+  for (let i = MONTHS.length - 1; i >= 0; i--) {
+    const d = y.mois[MONTHS[i]];
+    if (d && d.publie && d.soldeFin != null) return d.soldeFin < 0 ? `${fmtDur(d.soldeFin)} (${MONTHS[i]} ${ys[0]})` : null;
+  }
+  return null;
+}
+function refreshAgentList() { populateAgents(); $('agent-select').value = S.agent; }
+
 function populateAgents() {
   const sel = $('agent-select');
   sel.innerHTML = '';
@@ -558,7 +603,13 @@ function populateAgents() {
   Object.keys(bySector).sort().forEach((sec) => {
     const og = document.createElement('optgroup');
     og.label = sec;
-    bySector[sec].forEach((n) => { const o = document.createElement('option'); o.value = n; o.textContent = n; og.appendChild(o); });
+    bySector[sec].forEach((n) => {
+      const o = document.createElement('option'); o.value = n;
+      const neg = latestNegative(n);
+      o.textContent = neg ? `⚠ ${n}` : n;
+      if (neg) o.title = `Solde négatif : ${neg}`;
+      og.appendChild(o);
+    });
     sel.appendChild(og);
   });
 }
@@ -649,6 +700,7 @@ function recompute() {
   const ouv = readDurSafe($('f-ouverture'));
   const mal = readDurSafe($('f-maladie'));
   let prevFin = (ouv == null && mal == null) ? null : (ouv || 0) + (mal || 0);
+  const negatifs = [];
   document.querySelectorAll('#grid-body tr').forEach((tr) => {
     const g = (f) => tr.querySelector(`[data-field="${f}"]`);
     const debutEl = g('soldeDebut');
@@ -668,8 +720,14 @@ function recompute() {
     const active = NUM_FIELDS.map(num).concat([recup, supp, c6]).some((v) => v != null);
     const fin = (active && debut != null) ? Math.round((debut - (recup || 0) + (supp || 0) + (c6 || 0)) * 1000) / 1000 : null;
     setDurInput(g('soldeFin'), fin);
+    debutEl.classList.toggle('neg', debut != null && debut < 0);
+    g('soldeFin').classList.toggle('neg', fin != null && fin < 0);
+    if (fin != null && fin < 0) negatifs.push(`${tr.dataset.month} (${fmtDur(fin)})`);
     prevFin = fin;
   });
+  const banner = $('neg-banner');
+  banner.hidden = negatifs.length === 0;
+  banner.textContent = negatifs.length ? `⚠ Solde négatif : ${negatifs.join(', ')}.` : '';
   ['malade', 'miof', 'absInj'].forEach((f) => {
     let t = 0;
     document.querySelectorAll(`#grid-body [data-field="${f}"]`).forEach((el) => {
@@ -769,7 +827,11 @@ $('save-btn').addEventListener('click', async () => {
                      `Mise à jour ${S.agent} ${S.year}`);
     S.det.agents[S.agent].annees[S.year] = c.value;   // état local = ce qui vient d'être écrit
     renderYear();
+    refreshAgentList();
+    const negPub = MONTHS.filter((m) => c.value.mois[m].publie && c.value.mois[m].soldeFin != null && c.value.mois[m].soldeFin < 0)
+      .map((m) => `${m} (${fmtDur(c.value.mois[m].soldeFin)})`);
     toast('ok', 'Enregistré. Les agents verront la mise à jour dans 1 à 10 minutes (publication GitHub Pages).');
+    if (negPub.length) toast('error', `Attention : solde négatif visible par l'agent — ${negPub.join(', ')}.`);
   } catch (err) {
     handleSaveError(err);
   } finally {
@@ -806,7 +868,7 @@ async function saveChange(mutate, message) {
   // Recalcule la partie publique des agents concernés
   Object.keys(det.agents).forEach((nom) => {
     const annees = publicAgent(det.agents[nom]);
-    if (Object.keys(annees).length) pub.agents[nom] = { annees }; else delete pub.agents[nom];
+    if (Object.keys(annees).length) pub.agents[nom] = { secteur: det.agents[nom].secteur || '', annees }; else delete pub.agents[nom];
   });
   pub.misAJour = new Date().toISOString();
 
@@ -1120,6 +1182,83 @@ $('aa-save').addEventListener('click', async () => {
   } finally {
     btn.disabled = false; btn.textContent = 'Créer l\'agent';
   }
+});
+
+
+/* ---------- Droits de consultation (data/acces.json) ---------- */
+const ACCES_PATH = 'data/acces.json';
+const AC = { data: {} };
+
+function describeAcces(r) {
+  if (!r) return '';
+  if (r.tous) return 'Tous les agents';
+  return 'Secteur' + ((r.secteurs || []).length > 1 ? 's' : '') + ' : ' + (r.secteurs || []).join(', ');
+}
+function renderAcces() {
+  const box = $('ac-list'); box.innerHTML = '';
+  const names = Object.keys(AC.data).sort((a, b) => a.localeCompare(b, 'fr'));
+  if (!names.length) { box.textContent = 'Aucun droit particulier pour le moment.'; box.style.padding = '12px'; return; }
+  box.style.padding = '0';
+  const table = document.createElement('table'); table.className = 'imp';
+  table.innerHTML = '<thead><tr><th>Agent</th><th>Peut consulter</th><th></th></tr></thead>';
+  const tb = document.createElement('tbody');
+  names.forEach((n) => {
+    const tr = document.createElement('tr');
+    const a = document.createElement('td'); a.textContent = n + (S.det.agents[n] ? '' : ' (agent inconnu)');
+    const b = document.createElement('td'); b.textContent = describeAcces(AC.data[n]);
+    const c = document.createElement('td');
+    const rm = document.createElement('button'); rm.type = 'button'; rm.className = 'btn-ghost'; rm.textContent = 'Retirer';
+    rm.addEventListener('click', () => writeAcces((d) => { delete d[n]; }, `Retrait des droits de ${n}`));
+    c.appendChild(rm);
+    tr.append(a, b, c); tb.appendChild(tr);
+  });
+  table.appendChild(tb); box.appendChild(table);
+}
+async function loadAcces() {
+  const f = await getFile(ACCES_PATH);
+  return { data: f ? JSON.parse(f.text) : {}, sha: f ? f.sha : null };
+}
+async function writeAcces(mutate, message) {
+  dlgMsg('ac-msg');
+  try {
+    const fresh = await loadAcces();          // toujours partir de l'état actuel de GitHub
+    mutate(fresh.data);
+    await putFile(ACCES_PATH, JSON.stringify(fresh.data, null, 2), fresh.sha, message);
+    AC.data = fresh.data; renderAcces();
+    dlgMsg('ac-msg', 'ok', 'Enregistré.');
+  } catch (err) {
+    console.error(err);
+    dlgMsg('ac-msg', 'error', err.conflict ? 'Le fichier a été modifié entre-temps. Réessayez.' : (err.message || String(err)));
+  }
+}
+async function openAcces() {
+  dlgMsg('ac-msg');
+  const sel = $('ac-agent'); sel.innerHTML = '';
+  agentNames().forEach((n) => { const o = document.createElement('option'); o.value = n; o.textContent = n; sel.appendChild(o); });
+  const scope = $('ac-scope'); scope.innerHTML = '';
+  [['__tous__', 'Tous les agents']].concat(sectorsInData().map((x) => [x, 'Secteur ' + x])).forEach(([v, label]) => {
+    const l = document.createElement('label'); l.style.cssText = 'display:flex;gap:8px;align-items:center;margin:4px 0;font-size:14px';
+    const c = document.createElement('input'); c.type = 'checkbox'; c.value = v; c.style.cssText = 'width:18px;height:18px;accent-color:var(--focus)';
+    l.append(c, document.createTextNode(label)); scope.appendChild(l);
+  });
+  $('dlg-acces').showModal();
+  try { AC.data = (await loadAcces()).data; renderAcces(); }
+  catch (err) { dlgMsg('ac-msg', 'error', err.message || String(err)); }
+}
+$('acces-btn').addEventListener('click', openAcces);
+$('ac-close').addEventListener('click', () => $('dlg-acces').close());
+$('ac-agent').addEventListener('change', () => {
+  const r = AC.data[$('ac-agent').value];
+  $('ac-scope').querySelectorAll('input').forEach((c) => {
+    c.checked = !!r && (c.value === '__tous__' ? !!r.tous : (r.secteurs || []).includes(c.value));
+  });
+});
+$('ac-save').addEventListener('click', () => {
+  const nom = $('ac-agent').value;
+  const checked = [...$('ac-scope').querySelectorAll('input:checked')].map((c) => c.value);
+  if (!checked.length) return dlgMsg('ac-msg', 'error', 'Cochez « Tous les agents » ou au moins un secteur (ou utilisez « Retirer » dans la liste).');
+  const entry = checked.includes('__tous__') ? { tous: true } : { secteurs: checked };
+  writeAcces((d) => { d[nom] = entry; }, `Droits de consultation de ${nom}`);
 });
 
 /* ---------- Démarrage ---------- */
