@@ -1,6 +1,6 @@
 {
  "version": 1,
- "misAJour": "2026-12-14T14:02:16.922Z",
+ "misAJour": "2026-12-14T14:24:58.743Z",
  "agents": {
   "Becker Dylan": {
    "secteur": "Loisir",
@@ -300,15 +300,15 @@
      "mois": {
       "Janvier": -47819.289,
       "Février": -36419.289,
-      "Mars": -2366.561,
-      "Avril": -9180.847,
-      "Mai": 3299.153,
-      "Juin": 15539.153,
-      "Juillet": 21179.153,
-      "Août": 42119.153,
-      "Septembre": 57719.153,
-      "Octobre": 63719.153,
-      "Novembre": 81119.153,
+      "Mars": -2366.562,
+      "Avril": -9180.848,
+      "Mai": 3299.152,
+      "Juin": 15539.152,
+      "Juillet": 21179.152,
+      "Août": 42119.152,
+      "Septembre": 57719.152,
+      "Octobre": 63719.152,
+      "Novembre": 81119.152,
       "Décembre": null
      }
     }
