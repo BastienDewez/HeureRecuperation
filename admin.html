@@ -185,7 +185,7 @@ table.imp{border-collapse:collapse;width:100%;font-size:13px}
       <label class="field"><span id="lbl-cgsolde">Solde de congés (31/12)</span><input id="f-cgsolde" placeholder="ex. 55 j 3 h 54 min"></label>
       <label class="field"><span>Report de congés</span><input id="f-cgreport" placeholder="ex. 27 j 3 h 54 min"></label>
     </div>
-    <p class="hint" id="cg-summary" style="margin:-4px 0 10px"></p>
+    <p class="hint" id="cg-summary" style="margin:16px 0 12px"></p>
 
     <div class="alert-neg" id="neg-banner" role="alert" hidden></div>
 
@@ -196,8 +196,8 @@ table.imp{border-collapse:collapse;width:100%;font-size:13px}
             <th>Mois</th><th title="Si coché, l'agent voit le solde de ce mois">Visible</th>
             <th title="Reprend le solde fin du mois précédent. Tapez une valeur pour la remplacer ; videz la case pour revenir au calcul.">Solde début</th>
             <th>Occupation</th><th>Jours ouvrés</th><th>Jours malade</th><th>Jours MIOF</th><th>Abs. injustifiée</th>
-            <th>Heure de récup</th><th>Heure supp</th><th>Calcul 6H</th><th>Solde fin</th>
             <th title="Nombre de jours entiers de congé pris">Congé : jours</th><th title="Demi-journées de congé le matin (3 h 50)">½ j matin</th><th title="Demi-journées de congé l'après-midi (3 h 46)">½ j après-midi</th>
+            <th>Heure de récup</th><th>Heure supp</th><th>Calcul 6H</th><th>Solde fin</th>
           </tr>
         </thead>
         <tbody id="grid-body"></tbody>
@@ -205,8 +205,8 @@ table.imp{border-collapse:collapse;width:100%;font-size:13px}
           <tr>
             <td class="m">Total</td><td></td><td></td><td></td><td></td>
             <td id="tot-malade">0</td><td id="tot-miof">0</td><td id="tot-absInj">0</td>
-            <td colspan="4"></td>
             <td id="tot-cgJours">0</td><td id="tot-cgMatin">0</td><td id="tot-cgAprem">0</td>
+            <td colspan="4"></td>
           </tr>
         </tfoot>
       </table>
@@ -760,7 +760,6 @@ function renderYear() {
       }
       td.appendChild(i); tr.appendChild(td);
     };
-    DUR_FIELDS.forEach(mkDur);
     LEAVE_FIELDS.forEach((f) => {
       const td = document.createElement('td');
       const i = document.createElement('input'); i.type = 'text'; i.inputMode = 'decimal'; i.dataset.field = f;
@@ -769,6 +768,7 @@ function renderYear() {
       i.addEventListener('input', () => { markDirty(); recompute(); });
       td.appendChild(i); tr.appendChild(td);
     });
+    DUR_FIELDS.forEach(mkDur);
     body.appendChild(tr);
   });
   recompute();
