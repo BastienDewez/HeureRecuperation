@@ -264,8 +264,11 @@ function renderConges(cg, year, lastMonth) {
   if (cg.report != null) rows.push(['Report', cg.report]);
   if (lastMonth) {
     const when = `${lastDayOfMonth(lastMonth, year)} ${lastMonth.toLowerCase()} ${year}`;
-    if (cg.soldeRestant != null) rows.push([`Solde restant au ${when}`, cg.soldeRestant, true]);
+    // congés pris : valeur publiée, ou (anciennes données) déduite du solde
+    const pris = typeof cg.pris === 'number' ? cg.pris : (cg.solde != null && cg.soldeRestant != null ? cg.solde - cg.soldeRestant : null);
+    if (pris != null) rows.push([`Congés pris au ${when}`, pris]);
     if (cg.reportRestant != null) rows.push([`Report restant au ${when}`, cg.reportRestant, true]);
+    if (cg.soldeRestant != null) rows.push([`Solde restant au ${when}`, cg.soldeRestant, true]);
   }
   const h = document.createElement('h2'); h.className = 'section-title'; h.textContent = 'Congés';
   const dl = document.createElement('dl'); dl.className = 'conges-list';

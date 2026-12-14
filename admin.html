@@ -349,7 +349,7 @@ function publicConges(y) {
   let cum = 0;
   for (let i = 0; i <= last; i++) cum += leaveTaken(y.mois[MONTHS[i]] || {});
   return {
-    solde, report,
+    solde, report, pris: Math.round(cum),
     soldeRestant: solde == null ? null : Math.round(solde - cum),
     reportRestant: report == null ? null : Math.max(0, Math.round(report - cum)),
   };
