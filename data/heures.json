@@ -1,6 +1,6 @@
 {
  "version": 1,
- "misAJour": "2026-12-14T12:01:04.060Z",
+ "misAJour": "2026-12-14T12:05:22.029Z",
  "agents": {
   "Becker Dylan": {
    "secteur": "Loisir",
@@ -1199,8 +1199,8 @@
       "Juillet": 216660,
       "Août": 148020,
       "Septembre": 165736.364,
-      "Octobre": 172712.727,
-      "Novembre": 184959.043,
+      "Octobre": 172712.728,
+      "Novembre": 184959.044,
       "Décembre": null
      }
     }
