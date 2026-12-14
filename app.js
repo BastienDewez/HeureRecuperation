@@ -235,8 +235,8 @@ function updateNegativeAlert(agentName, year, lastMonth, hours) {
   if (lastMonth && hours < 0 && year === latestYear) {
     const when = `au ${lastDayOfMonth(lastMonth, year)} ${lastMonth.toLowerCase()} ${year} (${formatSignedDuration(hours)})`;
     box.textContent = agentName === state.me
-      ? `⚠ Votre solde d'heures est négatif ${when}. Merci d'encoder un jour de congé en indiquant dans le justificatif "Congé en heures" et d'envoyer un mail à Stéphanie et Bastien avec la date, la durée (jour ou demi-jour), et la raison.`
-      : `⚠ Le solde d'heures de ${agentName} est négatif ${when}. Merci d'indiquer à ${agentName} d'encoder un jour de congé en indiquant dans le justificatif "Congé en heures" et d'envoyer un mail à Stéphanie et Bastien avec la date, la durée (jour ou demi-jour), et la raison.`;
+      ? `⚠ Votre solde d'heures est négatif ${when}. Merci d'encoder un jour de congé en indiquant dans le justificatif "Transformation d'un jour de congé en heures" et d'envoyer un mail à Stéphanie et Bastien avec la date, la durée (jour ou demi-jour), et la raison.`
+      : `⚠ Le solde d'heures de ${agentName} est négatif ${when}. Merci d'indiquer à ${agentName} d'encoder un jour de congé en indiquant dans le justificatif "Transformation d'un jour de congé en heures" et d'envoyer un mail à Stéphanie et Bastien avec la date, la durée (jour ou demi-jour), et la raison.`;
     setHidden(box, false);
   } else {
     box.textContent = '';
