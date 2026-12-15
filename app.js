@@ -261,13 +261,13 @@ function renderConges(cg, year, lastMonth) {
   const rows = [];
   const prev = String(Number(year) - 1);
   if (cg.solde != null) rows.push([`Solde au 31/12/${prev}`, cg.solde]);
-  if (cg.report != null) rows.push(['Report', cg.report]);
+  if (cg.report != null) rows.push(['Report N-1', cg.report]);
   if (lastMonth) {
     const when = `${lastDayOfMonth(lastMonth, year)} ${lastMonth.toLowerCase()} ${year}`;
     // congés pris : valeur publiée, ou (anciennes données) déduite du solde
     const pris = typeof cg.pris === 'number' ? cg.pris : (cg.solde != null && cg.soldeRestant != null ? cg.solde - cg.soldeRestant : null);
     if (pris != null) rows.push([`Congés pris au ${when}`, pris]);
-    if (cg.reportRestant != null) rows.push([`Report restant au ${when}`, cg.reportRestant, true]);
+    if (cg.reportRestant != null) rows.push([`Report N-1 restant au ${when}`, cg.reportRestant, true]);
     if (cg.soldeRestant != null) rows.push([`Solde restant au ${when}`, cg.soldeRestant, true]);
   }
   const h = document.createElement('h2'); h.className = 'section-title'; h.textContent = 'Congés';
