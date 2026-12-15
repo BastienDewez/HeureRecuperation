@@ -64,6 +64,31 @@ details ol{margin:8px 0 0;padding-left:20px}
 .toolbar .field{margin:0}
 .yearbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px}
 .yearbox .field{margin:0}
+.dash-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px}
+.dash-filters .field{margin:0}
+.dash-filters select,.dash-filters input[type=search]{width:100%}
+.dash-filters label.chk{display:flex;gap:8px;align-items:center;font-size:13px;padding-bottom:10px}
+.dash-filters label.chk input{width:18px;height:18px;accent-color:var(--focus)}
+.dash-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+.kpi b{display:block;font-size:22px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.kpi span{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft)}
+.kpi.neg b{color:var(--rust)}
+table.dash{border-collapse:collapse;width:100%;font-size:13px}
+.dash th{position:sticky;top:0;text-align:right;font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);background:var(--paper);padding:9px 8px;border-bottom:1px solid var(--line);cursor:pointer;user-select:none;vertical-align:bottom}
+.dash th:nth-child(-n+2){text-align:left}
+.dash th.sorted{color:var(--ink)}
+.dash td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dash td:nth-child(-n+2){text-align:left}
+.dash td.zero{color:#b5b0a2}
+.dash td.neg{color:var(--rust);font-weight:700}
+.dash td.val{font-weight:600}
+.dash tbody tr:hover td{background:var(--paper)}
+.dash .namebtn{background:none;border:none;padding:0;font:inherit;font-weight:600;color:var(--focus);cursor:pointer;text-align:left}
+.dash .namebtn:hover{text-decoration:underline}
+.dash tfoot td:nth-child(n){text-align:right}
+.dash tfoot td:first-child{text-align:left}
+.dash tfoot td{border-top:2px solid var(--ink);font-family:var(--font-mono);font-weight:600;background:var(--paper)}
 .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);margin-top:16px}
 table.grid{border-collapse:collapse;width:100%;table-layout:fixed;font-size:13px}
 .grid th{position:sticky;top:0;text-align:left;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);background:var(--paper);padding:8px 4px;border-bottom:1px solid var(--line);white-space:normal;line-height:1.25;font-size:10px;vertical-align:bottom}
@@ -163,6 +188,7 @@ table.imp{border-collapse:collapse;width:100%;font-size:13px}
         <h1>Encodage des heures</h1>
       </div>
       <div class="topbar-actions">
+        <button class="btn" id="dash-btn" type="button">Tableau de bord</button>
         <button class="btn-ghost" id="import-btn" type="button">Importer depuis Excel…</button>
         <button class="btn-ghost" id="addagent-btn" type="button">Ajouter un agent…</button>
         <button class="btn-ghost" id="acces-btn" type="button">Droits de consultation…</button>
@@ -183,7 +209,7 @@ table.imp{border-collapse:collapse;width:100%;font-size:13px}
       <label class="field"><span>Maladie 11/10 (h:mm)</span><input id="f-maladie" data-dur placeholder="h:mm"></label>
       <label class="field"><span id="lbl-aprendre">Solde à prendre avant le 31/08</span><input id="f-aprendre" data-dur placeholder="h:mm — vide si négatif"></label>
       <label class="field"><span id="lbl-cgsolde">Solde de congés (31/12)</span><input id="f-cgsolde" placeholder="ex. 55 j 3 h 54 min"></label>
-      <label class="field"><span>Report de congés N-1</span><input id="f-cgreport" placeholder="ex. 27 j 3 h 54 min"></label>
+      <label class="field"><span>Report de congés</span><input id="f-cgreport" placeholder="ex. 27 j 3 h 54 min"></label>
     </div>
     <p class="hint" id="cg-summary" style="margin:16px 0 12px"></p>
 
@@ -212,6 +238,33 @@ table.imp{border-collapse:collapse;width:100%;font-size:13px}
       </table>
     </div>
     <p class="hint">Durées au format <code>h:mm</code> (ex. <code>27:35</code>, négatif : <code>-3:17</code>). Les jours acceptent les décimales (<code>0,5</code>). Un mois n'apparaît chez l'agent que si « Visible » est coché ; son <em>solde fin</em> est alors obligatoire. Le <strong>solde fin</strong> est calculé : solde début − heure de récup + heure supp + Calcul 6H. Le <strong>solde début</strong> reprend le solde fin du mois précédent (en janvier : solde d'ouverture + maladie 11/10) ; tapez une valeur pour le remplacer (case dorée), videz la case pour revenir au calcul. Le Calcul 6H reste à saisir.<br><strong>Congés</strong> : un jour entier = 7 h 36 ; ½ j matin = 3 h 50 ; ½ j après-midi = 3 h 46. Ces congés pris sont retirés à la fois du solde et du report (le report ne descend pas sous 0). L'agent voit les soldes restants jusqu'au dernier mois « visible ». Saisie du solde/report : <code>55 j 3 h 54 min</code> ou <code>55 3 54</code>.</p>
+  </section>
+
+  <!-- ===== TABLEAU DE BORD ===== -->
+  <section id="screen-dash" hidden>
+    <div class="topbar">
+      <div>
+        <p class="eyebrow">Administration</p>
+        <h1>Tableau de bord</h1>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn-ghost" id="dash-back" type="button">← Encodage</button>
+        <button class="btn-ghost" id="dash-csv" type="button">Exporter en CSV</button>
+      </div>
+    </div>
+    <div class="dash-filters">
+      <label class="field"><span>Année</span><select id="d-year"></select></label>
+      <label class="field"><span>Du mois</span><select id="d-from"></select></label>
+      <label class="field"><span>Au mois</span><select id="d-to"></select></label>
+      <label class="field"><span>Secteur</span><select id="d-sector"></select></label>
+      <label class="field"><span>Agent</span><input type="search" id="d-q" placeholder="Nom…" autocomplete="off"></label>
+      <label class="field" style="grid-column:span 2"><span>Affichage</span><select id="d-view"></select></label>
+      <label class="chk"><input type="checkbox" id="d-hide"> Masquer les agents sans donnée</label>
+      <label class="chk"><input type="checkbox" id="d-neg"> Soldes négatifs uniquement</label>
+    </div>
+    <div class="dash-kpis" id="d-kpis"></div>
+    <div class="table-wrap"><table class="dash" id="d-table"><thead id="d-head"></thead><tbody id="d-body"></tbody><tfoot id="d-foot"></tfoot></table></div>
+    <p class="hint" id="d-note"></p>
   </section>
 
   <!-- ===== IMPORT EXCEL ===== -->
@@ -1030,6 +1083,183 @@ $('rollover-btn').addEventListener('click', async () => {
   } catch (err) { handleSaveError(err); }
 });
 
+
+/* ---------- Tableau de bord ---------- */
+const DB = { inited: false, sortKey: 'nom', sortDir: 1 };
+const fmtJHMshort = (sec) => {
+  if (!sec) return '0';
+  const sign = sec < 0 ? '-' : '';
+  const min = Math.round(Math.abs(sec) / 60), j = Math.floor(min / 456), r = min % 456;
+  return `${sign}${j} j ${Math.floor(r / 60)} h ${String(r % 60).padStart(2, '0')}`;
+};
+// colonnes du récapitulatif : [clé, libellé, type]
+const DB_COLS = [
+  ['malade', 'Jours malade', 'num'], ['miof', 'Jours MIOF', 'num'], ['absInj', 'Abs. injust.', 'num'],
+  ['cg', 'Congés pris', 'cg'], ['reportRest', 'Report restant', 'cg'], ['soldeRest', 'Solde congés restant', 'cg'],
+  ['recup', 'Heures de récup', 'dur'], ['supp', 'Heures supp', 'dur'], ['calcul6h', 'Calcul 6H', 'dur'], ['solde', 'Solde fin', 'dur'],
+];
+// indicateurs du détail mensuel : [clé, libellé, type]
+const DB_METRICS = [
+  ['malade', 'Jours malade', 'num'], ['miof', 'Jours MIOF', 'num'], ['absInj', 'Abs. injustifiée', 'num'],
+  ['cg', 'Congés pris', 'cg'], ['recup', 'Heures de récup', 'dur'], ['supp', 'Heures supp', 'dur'],
+  ['calcul6h', 'Calcul 6H', 'dur'], ['soldeFin', 'Solde fin de mois', 'dur'],
+];
+const fmtCell = (v, type) => v == null ? '—' : (type === 'cg' ? fmtJHMshort(v) : type === 'dur' ? fmtDur(v) : fmtNum(v));
+
+function dbInit() {
+  const years = [...new Set(agentNames().flatMap(yearsOf))].sort().reverse();
+  const fill = (id, opts, val) => { const e = $(id); e.innerHTML = ''; opts.forEach(([v, l]) => { const o = document.createElement('option'); o.value = v; o.textContent = l; e.appendChild(o); }); if (val != null) e.value = val; };
+  const prevYear = $('d-year').value;
+  fill('d-year', years.map((y) => [y, y]), years.includes(prevYear) ? prevYear : years[0]);
+  if (!DB.inited) {
+    fill('d-from', MONTHS.map((m, i) => [i, m]), 0);
+    fill('d-to', MONTHS.map((m, i) => [i, m]), 11);
+    fill('d-view', [['total', 'Totaux sur la période']].concat(DB_METRICS.map(([k, l]) => ['m:' + k, 'Détail mensuel : ' + l])), 'total');
+    ['d-year', 'd-from', 'd-to', 'd-sector', 'd-view', 'd-hide', 'd-neg'].forEach((id) => $(id).addEventListener('change', renderDash));
+    $('d-q').addEventListener('input', renderDash);
+    DB.inited = true;
+  }
+  const secs = sectorsInData(); const ps = $('d-sector').value;
+  fill('d-sector', [['', 'Tous les secteurs']].concat(secs.map((x) => [x, x])), secs.includes(ps) ? ps : '');
+}
+
+function dbRows() {
+  const year = $('d-year').value, from = Number($('d-from').value), to = Number($('d-to').value);
+  const sector = $('d-sector').value, q = norm($('d-q').value);
+  const rows = [];
+  agentNames().forEach((nom) => {
+    const a = S.det.agents[nom], y = a.annees[year];
+    if (!y) return;
+    if (sector && a.secteur !== sector) return;
+    if (q && !norm(nom).includes(q)) return;
+    const r = { nom, secteur: a.secteur || '', malade: 0, miof: 0, absInj: 0, cg: 0, recup: 0, supp: 0, calcul6h: 0, solde: null, soldeMois: null, hasData: false, monthly: {} };
+    let cumAll = 0;
+    MONTHS.forEach((m, i) => {
+      const d = y.mois[m] || {};
+      const taken = leaveTaken(d);
+      if (i <= to) cumAll += taken;
+      if (i >= from && i <= to) {
+        ['malade', 'miof', 'absInj', 'recup', 'supp', 'calcul6h'].forEach((f) => { r[f] += d[f] || 0; });
+        r.cg += taken;
+        if (monthActive(d) || taken) r.hasData = true;
+      }
+      if (i <= to && d.soldeFin != null) { r.solde = d.soldeFin; r.soldeMois = m; }
+      r.monthly[i] = { malade: d.malade, miof: d.miof, absInj: d.absInj, cg: taken || null, recup: d.recup, supp: d.supp, calcul6h: d.calcul6h, soldeFin: d.soldeFin };
+    });
+    r.soldeRest = y.congeSolde == null ? null : y.congeSolde - cumAll;
+    r.reportRest = y.congeReport == null ? null : Math.max(0, y.congeReport - cumAll);
+    rows.push(r);
+  });
+  return rows;
+}
+
+function renderDash() {
+  let rows = dbRows();
+  const view = $('d-view').value, from = Number($('d-from').value), to = Number($('d-to').value);
+  const total = view === 'total';
+  const metric = total ? null : DB_METRICS.find((m) => 'm:' + m[0] === view);
+  if (from > to) { $('d-head').innerHTML = ''; $('d-body').innerHTML = ''; $('d-foot').innerHTML = ''; $('d-kpis').innerHTML = ''; $('d-note').textContent = '« Du mois » doit précéder « Au mois ».'; return; }
+  if ($('d-hide').checked) rows = rows.filter((r) => r.hasData);
+  if ($('d-neg').checked) rows = rows.filter((r) => r.solde != null && r.solde < 0);
+
+  // colonnes
+  let cols;
+  if (total) cols = DB_COLS.map(([k, l, t]) => ({ key: k, label: l, type: t, val: (r) => r[k] }));
+  else {
+    cols = [];
+    for (let i = from; i <= to; i++) cols.push({ key: 'm' + i, label: ['Janv.','Févr.','Mars','Avr.','Mai','Juin','Juil.','Août','Sept.','Oct.','Nov.','Déc.'][i], type: metric[2], val: (r) => r.monthly[i][metric[0]] });
+    cols.push({ key: 'tot', label: metric[0] === 'soldeFin' ? 'Dernier solde' : 'Total', type: metric[2],
+      val: (r) => metric[0] === 'soldeFin' ? r.solde : cols.slice(0, -1).reduce((acc, c) => { const v = c.val(r); return v == null ? acc : (acc == null ? 0 : acc) + v; }, null) });
+  }
+  // tri
+  const sk = DB.sortKey, sd = DB.sortDir;
+  const sval = (r) => sk === 'nom' ? r.nom : sk === 'secteur' ? r.secteur : ((cols.find((c) => c.key === sk) || {}).val || (() => null))(r);
+  rows.sort((a, b) => {
+    const x = sval(a), y = sval(b);
+    if (typeof x === 'string' || typeof y === 'string') return sd * String(x || '').localeCompare(String(y || ''), 'fr');
+    if (x == null && y == null) return a.nom.localeCompare(b.nom, 'fr');
+    if (x == null) return 1; if (y == null) return -1;
+    return sd * (x - y) || a.nom.localeCompare(b.nom, 'fr');
+  });
+
+  // en-tête
+  const head = $('d-head'); head.innerHTML = '';
+  const tr = document.createElement('tr');
+  [['nom', 'Agent'], ['secteur', 'Secteur']].concat(cols.map((c) => [c.key, c.label])).forEach(([k, l]) => {
+    const th = document.createElement('th'); th.textContent = l + (DB.sortKey === k ? (DB.sortDir > 0 ? ' ▲' : ' ▼') : '');
+    if (DB.sortKey === k) th.className = 'sorted';
+    th.title = 'Trier';
+    th.addEventListener('click', () => { if (DB.sortKey === k) DB.sortDir = -DB.sortDir; else { DB.sortKey = k; DB.sortDir = (k === 'nom' || k === 'secteur') ? 1 : -1; } renderDash(); });
+    tr.appendChild(th);
+  });
+  head.appendChild(tr);
+
+  // corps
+  const body = $('d-body'); body.innerHTML = '';
+  const year = $('d-year').value;
+  rows.forEach((r) => {
+    const t = document.createElement('tr');
+    const tdN = document.createElement('td'); const b = document.createElement('button'); b.type = 'button'; b.className = 'namebtn'; b.textContent = r.nom;
+    b.title = 'Ouvrir cet agent dans l\'encodage';
+    b.addEventListener('click', () => { dashToEditor(); selectAgent(r.nom, year); window.scrollTo(0, 0); });
+    tdN.appendChild(b);
+    const tdS = document.createElement('td'); tdS.textContent = r.secteur || '—';
+    t.append(tdN, tdS);
+    cols.forEach((c) => {
+      const v = c.val(r); const td = document.createElement('td');
+      td.textContent = fmtCell(v, c.type);
+      if (v == null || v === 0) td.className = 'zero';
+      else if ((c.key === 'solde' || c.key === 'soldeFin' || c.key === 'tot' && metric && metric[0] === 'soldeFin' || c.key === 'soldeRest') && v < 0) td.className = 'neg';
+      else if (c.key === 'tot' || total && ['solde'].includes(c.key)) td.className = 'val';
+      t.appendChild(td);
+    });
+    body.appendChild(t);
+  });
+  if (!rows.length) { const t = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = cols.length + 2; td.style.textAlign = 'center'; td.style.padding = '24px'; td.textContent = 'Aucun agent ne correspond aux filtres.'; t.appendChild(td); body.appendChild(t); }
+
+  // totaux (colonnes cumulables uniquement)
+  const foot = $('d-foot'); foot.innerHTML = '';
+  const ft = document.createElement('tr');
+  const l = document.createElement('td'); l.textContent = `Total (${rows.length} agent${rows.length > 1 ? 's' : ''})`; l.colSpan = 2; ft.appendChild(l);
+  const sumKeys = total ? ['malade', 'miof', 'absInj', 'cg', 'recup', 'supp', 'calcul6h'] : null;
+  cols.forEach((c) => {
+    const td = document.createElement('td');
+    const additive = total ? sumKeys.includes(c.key) : metric[0] !== 'soldeFin';
+    if (additive) { let t = 0; rows.forEach((r) => { const v = c.val(r); if (v != null) t += v; }); td.textContent = fmtCell(t, c.type); }
+    ft.appendChild(td);
+  });
+  foot.appendChild(ft);
+
+  // synthèse
+  const sum = (f) => rows.reduce((t, r) => t + (r[f] || 0), 0);
+  const negCount = rows.filter((r) => r.solde != null && r.solde < 0).length;
+  const kp = $('d-kpis'); kp.innerHTML = '';
+  const addK = (v, lab, cls) => { const d = document.createElement('div'); d.className = 'kpi' + (cls ? ' ' + cls : ''); const b = document.createElement('b'); b.textContent = v; const sp = document.createElement('span'); sp.textContent = lab; d.append(b, sp); kp.appendChild(d); };
+  addK(String(rows.length), 'Agents affichés');
+  addK(fmtNum(sum('malade')), 'Jours malade'); addK(fmtNum(sum('miof')), 'Jours MIOF'); addK(fmtNum(sum('absInj')), 'Abs. injustifiées');
+  addK(fmtJHM(sum('cg')), 'Congés pris'); addK(String(negCount), 'Soldes d\'heures négatifs', negCount ? 'neg' : '');
+  $('d-note').textContent = `Période : ${MONTHS[from]} à ${MONTHS[to]} ${year}. Données enregistrées (les modifications non enregistrées de l'encodage ne sont pas incluses). « Solde fin » = dernier solde calculé jusqu'à ${MONTHS[to]} ; congés restants = solde/report d'ouverture − congés pris de janvier à ${MONTHS[to]}. Cliquez sur un titre de colonne pour trier, sur un nom pour ouvrir l'agent.`;
+  DB.cols = cols; DB.rows = rows; DB.total = total;
+}
+
+function dashToEditor() {
+  $('screen-dash').hidden = true; $('screen-editor').hidden = false; $('savebar').hidden = false;
+}
+$('dash-btn').addEventListener('click', () => {
+  $('screen-editor').hidden = true; $('screen-dash').hidden = false; $('savebar').hidden = true;
+  dbInit(); renderDash(); window.scrollTo(0, 0);
+});
+$('dash-back').addEventListener('click', () => { dashToEditor(); });
+$('dash-csv').addEventListener('click', () => {
+  if (!DB.rows) return;
+  const esc = (v) => { const t = String(v == null ? '' : v); return /[;"\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+  const lines = [['Agent', 'Secteur'].concat(DB.cols.map((c) => c.label))];
+  DB.rows.forEach((r) => lines.push([r.nom, r.secteur].concat(DB.cols.map((c) => { const v = c.val(r); return v == null ? '' : (c.type === 'cg' ? fmtJHM(v) : c.type === 'dur' ? fmtDur(v) : fmtNum(v)); }))));
+  const blob = new Blob(['\ufeff' + lines.map((l) => l.map(esc).join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = `tableau-de-bord-${$('d-year').value}.csv`; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+});
 
 /* ---------- Utilitaires ---------- */
 const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
