@@ -1,6 +1,6 @@
 {
  "version": 1,
- "misAJour": "2026-12-15T15:16:36.710Z",
+ "misAJour": "2026-12-16T07:32:54.068Z",
  "agents": {
   "Becker Dylan": {
    "secteur": "Loisir",
@@ -1809,28 +1809,6 @@
       "Octobre": 55820.546,
       "Novembre": 48573.178,
       "Décembre": null
-     }
-    }
-   }
-  },
-  "Seghiar Imrane": {
-   "secteur": "Loisir",
-   "annees": {
-    "2025": {
-     "aPrendre": 0,
-     "mois": {
-      "Janvier": null,
-      "Février": null,
-      "Mars": null,
-      "Avril": null,
-      "Mai": null,
-      "Juin": null,
-      "Juillet": null,
-      "Août": null,
-      "Septembre": null,
-      "Octobre": null,
-      "Novembre": 20580,
-      "Décembre": 17040
      }
     }
    }
