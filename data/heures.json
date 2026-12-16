@@ -1,6 +1,6 @@
 {
  "version": 1,
- "misAJour": "2026-12-16T07:32:54.068Z",
+ "misAJour": "2026-12-16T07:33:12.063Z",
  "agents": {
   "Becker Dylan": {
    "secteur": "Loisir",
@@ -1435,45 +1435,6 @@
       "Septembre": 21168,
       "Octobre": 31968,
       "Novembre": 42768,
-      "Décembre": null
-     }
-    }
-   }
-  },
-  "Moscato Victor": {
-   "secteur": "Loisir",
-   "annees": {
-    "2025": {
-     "aPrendre": null,
-     "mois": {
-      "Janvier": 73560,
-      "Février": 60840,
-      "Mars": 51480,
-      "Avril": 51480,
-      "Mai": 34320,
-      "Juin": 70320,
-      "Juillet": 99480,
-      "Août": 139560,
-      "Septembre": 119460,
-      "Octobre": 65580,
-      "Novembre": 81660,
-      "Décembre": 62700
-     }
-    },
-    "2026": {
-     "aPrendre": null,
-     "mois": {
-      "Janvier": 56760,
-      "Février": 59400,
-      "Mars": 145740,
-      "Avril": 181140,
-      "Mai": 151620,
-      "Juin": 163260,
-      "Juillet": 176280,
-      "Août": 244320,
-      "Septembre": 214560,
-      "Octobre": 3540,
-      "Novembre": 24003.158,
       "Décembre": null
      }
     }
