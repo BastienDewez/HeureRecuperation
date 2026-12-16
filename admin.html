@@ -60,7 +60,7 @@ details ol{margin:8px 0 0;padding-left:20px}
 /* éditeur */
 .topbar{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
 .topbar-actions{display:flex;gap:10px;flex-wrap:wrap}
-.toolbar{display:grid;grid-template-columns:minmax(220px,2fr) minmax(120px,1fr) auto;gap:12px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.toolbar{display:grid;grid-template-columns:minmax(220px,2fr) minmax(120px,1fr) auto auto;gap:12px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
 .toolbar .field{margin:0}
 .yearbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px}
 .yearbox .field{margin:0}
@@ -202,7 +202,9 @@ table.imp{border-collapse:collapse;width:100%;font-size:13px}
       <label class="field"><span>Agent</span><select id="agent-select"></select></label>
       <label class="field"><span>Année</span><select id="year-select"></select></label>
       <button class="btn-ghost" id="reload-btn" type="button">Recharger depuis GitHub</button>
+      <button class="btn-ghost" id="actif-btn" type="button"></button>
     </div>
+    <div class="alert-neg" id="former-banner" role="status" hidden style="margin-top:12px"></div>
 
     <div class="yearbox" id="yearbox">
       <label class="field"><span id="lbl-ouverture">Solde d'ouverture</span><input id="f-ouverture" data-dur placeholder="h:mm"></label>
@@ -261,6 +263,7 @@ table.imp{border-collapse:collapse;width:100%;font-size:13px}
       <label class="field" style="grid-column:span 2"><span>Affichage</span><select id="d-view"></select></label>
       <label class="chk"><input type="checkbox" id="d-hide"> Masquer les agents sans donnée</label>
       <label class="chk"><input type="checkbox" id="d-neg"> Soldes négatifs uniquement</label>
+      <label class="chk"><input type="checkbox" id="d-former"> Inclure les anciens agents</label>
     </div>
     <div class="dash-kpis" id="d-kpis"></div>
     <div class="table-wrap"><table class="dash" id="d-table"><thead id="d-head"></thead><tbody id="d-body"></tbody><tfoot id="d-foot"></tfoot></table></div>
@@ -579,7 +582,7 @@ function publicAgent(a) {
 function buildPublicAll(det) {
   const agents = {};
   Object.keys(det.agents).sort((a, b) => a.localeCompare(b, 'fr')).forEach((nom) => {
-    const annees = publicAgent(det.agents[nom]);
+    const annees = det.agents[nom].actif === false ? {} : publicAgent(det.agents[nom]);
     if (Object.keys(annees).length) agents[nom] = { secteur: det.agents[nom].secteur || '', annees };
   });
   return { version: 1, misAJour: new Date().toISOString(), agents };
@@ -674,8 +677,8 @@ async function login() {
   }
 
   // Anciennes données publiques sans « secteur » : on les complète une fois (nécessaire aux droits de consultation).
-  const needSync = Object.keys(S.det.agents).some((n) => {
-    if (!Object.keys(publicAgent(S.det.agents[n])).length) return false;
+  const needSync = Object.keys(S.det.agents).some((n) => S.det.agents[n].actif === false && S.pub.agents[n]) || Object.keys(S.det.agents).some((n) => {
+    if (S.det.agents[n].actif === false || !Object.keys(publicAgent(S.det.agents[n])).length) return false;
     const pa = S.pub.agents[n];
     return !pa || pa.secteur !== (S.det.agents[n].secteur || '');
   });
@@ -695,6 +698,7 @@ $('logout-btn').addEventListener('click', () => {
 });
 
 /* ---------- Éditeur ---------- */
+function activeNames() { return agentNames().filter((n) => S.det.agents[n].actif !== false); }
 function agentNames() { return Object.keys(S.det.agents).sort((a, b) => a.localeCompare(b, 'fr')); }
 function yearsOf(nom) { return Object.keys(S.det.agents[nom].annees).sort().reverse(); }
 
@@ -723,14 +727,15 @@ function populateAgents() {
   const sel = $('agent-select');
   sel.innerHTML = '';
   const bySector = {};
-  agentNames().forEach((n) => { (bySector[S.det.agents[n].secteur || 'Autres'] ||= []).push(n); });
-  Object.keys(bySector).sort().forEach((sec) => {
+  const FORMER = 'Anciens agents (accès retiré)';
+  agentNames().forEach((n) => { (bySector[S.det.agents[n].actif === false ? FORMER : (S.det.agents[n].secteur || 'Autres')] ||= []).push(n); });
+  Object.keys(bySector).sort((a, b) => (a === FORMER) - (b === FORMER) || a.localeCompare(b, 'fr')).forEach((sec) => {
     const og = document.createElement('optgroup');
     og.label = sec;
     bySector[sec].forEach((n) => {
       const o = document.createElement('option'); o.value = n;
       const neg = latestNegative(n);
-      o.textContent = neg ? `⚠ ${n}` : n;
+      o.textContent = (neg && sec !== FORMER) ? `⚠ ${n}` : n;
       if (neg) o.title = `Solde négatif : ${neg}`;
       og.appendChild(o);
     });
@@ -748,6 +753,7 @@ function selectAgent(nom, year) {
   S.year = year && ys.includes(year) ? year : ys[0];
   ysel.value = S.year;
   renderYear();
+  updateActif();
 }
 
 function renderYear() {
@@ -1034,7 +1040,7 @@ async function saveChange(mutate, message) {
 
   // Recalcule la partie publique des agents concernés
   Object.keys(det.agents).forEach((nom) => {
-    const annees = publicAgent(det.agents[nom]);
+    const annees = det.agents[nom].actif === false ? {} : publicAgent(det.agents[nom]);
     if (Object.keys(annees).length) pub.agents[nom] = { secteur: det.agents[nom].secteur || '', annees }; else delete pub.agents[nom];
   });
   pub.misAJour = new Date().toISOString();
@@ -1063,7 +1069,7 @@ $('rollover-btn').addEventListener('click', async () => {
   if (S.dirty && !confirm('Les modifications non enregistrées seront perdues. Continuer ?')) return;
   const all = [].concat(...agentNames().map(yearsOf).map((ys) => ys.map(Number)));
   const next = Math.max(...all) + 1;
-  const concerned = agentNames().filter((n) => S.det.agents[n].annees[String(next - 1)] && !S.det.agents[n].annees[String(next)]);
+  const concerned = activeNames().filter((n) => S.det.agents[n].annees[String(next - 1)] && !S.det.agents[n].annees[String(next)]);
   if (!concerned.length) { toast('info', `Aucun agent à qui ouvrir ${next} (déjà ouvert ou pas d'année ${next - 1}).`); return; }
   if (!confirm(`Créer l'année ${next} pour ${concerned.length} agents ?\n\nLe solde d'ouverture sera repris du solde fin de décembre ${next - 1} (vide s'il n'est pas encodé). Aucune autre valeur n'est reprise.`)) return;
   clearToasts();
@@ -1084,6 +1090,48 @@ $('rollover-btn').addEventListener('click', async () => {
 });
 
 
+/* ---------- Agent en service / parti ---------- */
+function updateActif() {
+  const a = S.det && S.det.agents[S.agent]; if (!a) return;
+  const gone = a.actif === false;
+  $('actif-btn').textContent = gone ? 'Réactiver l\'agent' : 'Agent parti…';
+  $('actif-btn').title = gone ? 'Rend l\'accès à l\'application et remet l\'agent dans les listes' : 'Retire l\'accès à l\'application et masque l\'agent ; ses informations sont conservées';
+  const b = $('former-banner');
+  b.hidden = !gone;
+  b.textContent = gone ? 'Ancien agent : il n\'a plus accès à l\'application, n\'apparaît plus chez les responsables et dans le tableau de bord. Ses informations sont conservées.' : '';
+}
+$('actif-btn').addEventListener('click', async () => {
+  const nom = S.agent, a = S.det.agents[nom]; if (!a) return;
+  const gone = a.actif === false;
+  if (S.dirty && !confirm('Des modifications ne sont pas enregistrées. Les abandonner ?')) return;
+  if (!confirm(gone
+    ? `Réactiver ${nom} ? Son accès (identifiant et code d'origine) est rétabli et il réapparaît dans l'application.`
+    : `Retirer l'accès de ${nom} ?\n\nIl ne pourra plus se connecter et n'apparaîtra plus dans l'application ni les listes. Ses informations restent conservées et vous pourrez le réactiver.`)) return;
+  clearToasts();
+  const btn = $('actif-btn'); btn.disabled = true;
+  try {
+    const cf = await getFile('data/agents.json');
+    const creds = cf ? JSON.parse(cf.text) : {};
+    let msg;
+    if (!gone) {
+      const found = Object.entries(creds).filter(([, c]) => norm(c.nom) === norm(nom)).map(([id, c]) => ({ id, hash: c.hash }));
+      await saveChange((det) => { const x = det.agents[nom]; x.actif = false; if (found.length) x.acces = found; }, `Départ de ${nom}`);
+      if (found.length) { found.forEach((f) => delete creds[f.id]); await putFile('data/agents.json', JSON.stringify(creds, null, 2), cf.sha, `Accès retiré : ${nom}`); }
+      msg = `${nom} est marqué comme parti : accès retiré, informations conservées.`;
+    } else {
+      let stored = [];
+      await saveChange((det) => { const x = det.agents[nom]; delete x.actif; stored = x.acces || []; }, `Réactivation de ${nom}`);
+      let changed = false;
+      stored.forEach((f) => { if (!creds[f.id]) { creds[f.id] = { nom, hash: f.hash }; changed = true; } });
+      if (changed) await putFile('data/agents.json', JSON.stringify(creds, null, 2), cf ? cf.sha : null, `Accès rétabli : ${nom}`);
+      msg = stored.length ? `${nom} est réactivé avec son identifiant et son code d'origine.` : `${nom} est réactivé, mais aucun identifiant n'était mémorisé : créez-en un via « Ajouter un agent… ».`;
+    }
+    populateAgents(); selectAgent(nom, S.year); updateActif();
+    toast('ok', msg + ' Les agents verront la mise à jour dans 1 à 10 minutes.');
+  } catch (err) { handleSaveError(err); }
+  finally { btn.disabled = false; }
+});
+
 /* ---------- Tableau de bord ---------- */
 const DB = { inited: false, sortKey: 'nom', sortDir: 1 };
 const fmtJHMshort = (sec) => {
@@ -1096,13 +1144,12 @@ const fmtJHMshort = (sec) => {
 const DB_COLS = [
   ['malade', 'Jours malade', 'num'], ['miof', 'Jours MIOF', 'num'], ['absInj', 'Abs. injust.', 'num'],
   ['cg', 'Congés pris', 'cg'], ['reportRest', 'Report restant', 'cg'], ['soldeRest', 'Solde congés restant', 'cg'],
-  ['recup', 'Heures de récup', 'dur'], ['supp', 'Heures supp', 'dur'], ['calcul6h', 'Calcul 6H', 'dur'], ['solde', 'Solde fin', 'dur'],
+  ['solde', 'Solde fin', 'dur'],
 ];
 // indicateurs du détail mensuel : [clé, libellé, type]
 const DB_METRICS = [
   ['malade', 'Jours malade', 'num'], ['miof', 'Jours MIOF', 'num'], ['absInj', 'Abs. injustifiée', 'num'],
-  ['cg', 'Congés pris', 'cg'], ['recup', 'Heures de récup', 'dur'], ['supp', 'Heures supp', 'dur'],
-  ['calcul6h', 'Calcul 6H', 'dur'], ['soldeFin', 'Solde fin de mois', 'dur'],
+  ['cg', 'Congés pris', 'cg'], ['soldeFin', 'Solde fin de mois', 'dur'],
 ];
 const fmtCell = (v, type) => v == null ? '—' : (type === 'cg' ? fmtJHMshort(v) : type === 'dur' ? fmtDur(v) : fmtNum(v));
 
@@ -1115,7 +1162,7 @@ function dbInit() {
     fill('d-from', MONTHS.map((m, i) => [i, m]), 0);
     fill('d-to', MONTHS.map((m, i) => [i, m]), 11);
     fill('d-view', [['total', 'Totaux sur la période']].concat(DB_METRICS.map(([k, l]) => ['m:' + k, 'Détail mensuel : ' + l])), 'total');
-    ['d-year', 'd-from', 'd-to', 'd-sector', 'd-view', 'd-hide', 'd-neg'].forEach((id) => $(id).addEventListener('change', renderDash));
+    ['d-year', 'd-from', 'd-to', 'd-sector', 'd-view', 'd-hide', 'd-neg', 'd-former'].forEach((id) => $(id).addEventListener('change', renderDash));
     $('d-q').addEventListener('input', renderDash);
     DB.inited = true;
   }
@@ -1130,9 +1177,10 @@ function dbRows() {
   agentNames().forEach((nom) => {
     const a = S.det.agents[nom], y = a.annees[year];
     if (!y) return;
+    if (a.actif === false && !$('d-former').checked) return;
     if (sector && a.secteur !== sector) return;
     if (q && !norm(nom).includes(q)) return;
-    const r = { nom, secteur: a.secteur || '', malade: 0, miof: 0, absInj: 0, cg: 0, recup: 0, supp: 0, calcul6h: 0, solde: null, soldeMois: null, hasData: false, monthly: {} };
+    const r = { nom, former: a.actif === false, secteur: a.secteur || '', malade: 0, miof: 0, absInj: 0, cg: 0, recup: 0, supp: 0, calcul6h: 0, solde: null, soldeMois: null, hasData: false, monthly: {} };
     let cumAll = 0;
     MONTHS.forEach((m, i) => {
       const d = y.mois[m] || {};
@@ -1199,7 +1247,7 @@ function renderDash() {
   const year = $('d-year').value;
   rows.forEach((r) => {
     const t = document.createElement('tr');
-    const tdN = document.createElement('td'); const b = document.createElement('button'); b.type = 'button'; b.className = 'namebtn'; b.textContent = r.nom;
+    const tdN = document.createElement('td'); const b = document.createElement('button'); b.type = 'button'; b.className = 'namebtn'; b.textContent = r.nom + (r.former ? ' (parti)' : '');
     b.title = 'Ouvrir cet agent dans l\'encodage';
     b.addEventListener('click', () => { dashToEditor(); selectAgent(r.nom, year); window.scrollTo(0, 0); });
     tdN.appendChild(b);
@@ -1221,7 +1269,7 @@ function renderDash() {
   const foot = $('d-foot'); foot.innerHTML = '';
   const ft = document.createElement('tr');
   const l = document.createElement('td'); l.textContent = `Total (${rows.length} agent${rows.length > 1 ? 's' : ''})`; l.colSpan = 2; ft.appendChild(l);
-  const sumKeys = total ? ['malade', 'miof', 'absInj', 'cg', 'recup', 'supp', 'calcul6h'] : null;
+  const sumKeys = total ? ['malade', 'miof', 'absInj', 'cg'] : null;
   cols.forEach((c) => {
     const td = document.createElement('td');
     const additive = total ? sumKeys.includes(c.key) : metric[0] !== 'soldeFin';
@@ -1496,6 +1544,7 @@ $('aa-save').addEventListener('click', async () => {
   const existing = Object.keys(S.det.agents).find((n) => norm(n) === norm(nom));
   if (!existing && !secteur) return dlgMsg('aa-msg', 'error', 'Indiquez le secteur du nouvel agent.');
 
+  if (existing && S.det.agents[existing].actif === false) return dlgMsg('aa-msg', 'error', `${existing} est un ancien agent : réactivez-le d'abord (bouton « Réactiver » dans sa fiche).`);
   const btn = $('aa-save'); btn.disabled = true; btn.textContent = 'Création…';
   try {
     // 1. identifiants : on vérifie d'abord que l'identifiant est libre
@@ -1582,7 +1631,7 @@ async function writeAcces(mutate, message) {
 async function openAcces() {
   dlgMsg('ac-msg');
   const sel = $('ac-agent'); sel.innerHTML = '';
-  agentNames().forEach((n) => { const o = document.createElement('option'); o.value = n; o.textContent = n; sel.appendChild(o); });
+  activeNames().forEach((n) => { const o = document.createElement('option'); o.value = n; o.textContent = n; sel.appendChild(o); });
   const scope = $('ac-scope'); scope.innerHTML = '';
   [['__tous__', 'Tous les agents']].concat(sectorsInData().map((x) => [x, 'Secteur ' + x])).forEach(([v, label]) => {
     const l = document.createElement('label'); l.style.cssText = 'display:flex;gap:8px;align-items:center;margin:4px 0;font-size:14px';
@@ -1590,7 +1639,7 @@ async function openAcces() {
     l.append(c, document.createTextNode(label)); scope.appendChild(l);
   });
   const team = $('ac-team'); team.innerHTML = ''; $('ac-filter').value = '';
-  agentNames().forEach((n) => {
+  activeNames().forEach((n) => {
     const l = document.createElement('label'); l.style.cssText = 'display:flex;gap:8px;align-items:center;margin:3px 0;font-size:14px'; l.dataset.n = n.toLowerCase();
     const c = document.createElement('input'); c.type = 'checkbox'; c.value = n; c.style.cssText = 'width:18px;height:18px;accent-color:var(--focus)';
     c.addEventListener('change', countTeam);

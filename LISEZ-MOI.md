@@ -57,3 +57,7 @@ Dans l'écran admin, pour chaque agent et chaque année : champs « Solde de con
 
 ## Tableau de bord (admin)
 Bouton « Tableau de bord » en haut de l'écran d'encodage. Vue de tous les agents sur une année et une période (du mois / au mois) : jours malade, MIOF, absences injustifiées, congés pris, report et solde de congés restants, récup, supp, Calcul 6H, solde fin. Filtres : année, mois, secteur, agent (recherche), masquer les agents sans donnée, soldes négatifs uniquement. « Affichage » permet aussi un détail mois par mois pour un indicateur. Tri en cliquant sur un titre de colonne, clic sur un nom pour ouvrir l'agent, export CSV (ouvrable dans Excel). Il lit les données enregistrées (pas les modifications non enregistrées).
+
+## Départ d'un agent / réactivation
+Dans la fiche de l'agent (écran d'encodage), bouton « Agent parti… » : l'identifiant est retiré de `data/agents.json` (il ne peut plus se connecter), l'agent disparaît de `data/heures.json` (plus visible dans l'application ni chez les responsables) et du tableau de bord. Toutes ses informations restent conservées (chiffrées) : il apparaît dans « Anciens agents » de la liste, et « Inclure les anciens agents » l'affiche dans le tableau de bord. Bouton « Réactiver l'agent » : accès rétabli avec le même identifiant et le même code, et il réapparaît partout.
+Note : les soldes passés restent lisibles dans l'historique du dépôt GitHub (public).
