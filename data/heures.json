@@ -1,6 +1,6 @@
 {
  "version": 1,
- "misAJour": "2026-12-16T07:33:30.018Z",
+ "misAJour": "2026-12-16T07:34:19.875Z",
  "agents": {
   "Becker Dylan": {
    "secteur": "Loisir",
@@ -590,28 +590,6 @@
       "Octobre": 74005.714,
       "Novembre": 86365.714,
       "Décembre": null
-     }
-    }
-   }
-  },
-  "Dirick Michel": {
-   "secteur": "Loisir",
-   "annees": {
-    "2025": {
-     "aPrendre": null,
-     "mois": {
-      "Janvier": 97680,
-      "Février": 66780,
-      "Mars": 65271.429,
-      "Avril": 68091.429,
-      "Mai": 83691.429,
-      "Juin": 98400,
-      "Juillet": 106500,
-      "Août": 114300,
-      "Septembre": 126660,
-      "Octobre": 119298.261,
-      "Novembre": 84198.261,
-      "Décembre": 76458.261
      }
     }
    }
