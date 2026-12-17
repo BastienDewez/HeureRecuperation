@@ -1,6 +1,6 @@
 {
  "version": 1,
- "misAJour": "2026-12-17T13:21:26.665Z",
+ "misAJour": "2026-12-17T15:15:26.474Z",
  "agents": {
   "Becker Dylan": {
    "secteur": "Loisir",
@@ -1638,6 +1638,13 @@
       "Octobre": 121320,
       "Novembre": 95880,
       "Décembre": null
+     },
+     "conges": {
+      "solde": 930000,
+      "report": null,
+      "pris": 820800,
+      "soldeRestant": 109200,
+      "reportRestant": null
      }
     }
    }
