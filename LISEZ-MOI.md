@@ -61,3 +61,10 @@ Bouton « Tableau de bord » en haut de l'écran d'encodage. Vue de tous les age
 ## Départ d'un agent / réactivation
 Dans la fiche de l'agent (écran d'encodage), bouton « Agent parti… » : l'identifiant est retiré de `data/agents.json` (il ne peut plus se connecter), l'agent disparaît de `data/heures.json` (plus visible dans l'application ni chez les responsables) et du tableau de bord. Toutes ses informations restent conservées (chiffrées) : il apparaît dans « Anciens agents » de la liste, et « Inclure les anciens agents » l'affiche dans le tableau de bord. Bouton « Réactiver l'agent » : accès rétabli avec le même identifiant et le même code, et il réapparaît partout.
 Note : les soldes passés restent lisibles dans l'historique du dépôt GitHub (public).
+
+## Calcul automatique des congés
+- **Dates de naissance** : bouton « Dates de naissance… » (écran d'encodage) → choisir `Agent.xls` (Nom, Prénom, Date de naissance) → vérifier l'aperçu → « Enregistrer ». Elles sont stockées chiffrées, jamais publiées. Ne déposez pas ce fichier sur GitHub. Modifiable aussi dans la fiche de l'agent et à la création d'un agent.
+- **Droit annuel** (jours ouvrables, âge au 1er janvier de l'année) : < 45 ans : 27 ; 45–49 : 28 ; 50–54 : 29 ; 55–59 : 30 ; puis 31 à 60 ans, 32 à 61, 33 à 62, 34 à 63, 35 à 64, 36 à 65, 37 à 66 ans et plus. 1 jour = 7 h 36.
+- **Report** = solde restant à la fin de l'année précédente (congés pris de janvier à décembre déduits). **Solde** = report + droit annuel de l'année.
+- Champs « Solde » et « Report » vides = calcul automatique (valeur affichée en grisé « Auto : … »). Une valeur saisie remplace le calcul.
+- **Première année (2026)** : il n'y a pas de congés 2025 dans l'application, encodez le **report** de chaque agent (solde restant fin 2025) ; le solde se calcule seul. Dès 2027, tout est automatique avec « Ouvrir l'année suivante… ».

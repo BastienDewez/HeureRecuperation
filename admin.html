@@ -190,6 +190,7 @@ table.imp{border-collapse:collapse;width:100%;font-size:13px}
       <div class="topbar-actions">
         <button class="btn" id="dash-btn" type="button">Tableau de bord</button>
         <button class="btn-ghost" id="import-btn" type="button">Importer depuis Excel…</button>
+        <button class="btn-ghost" id="naiss-btn" type="button">Dates de naissance…</button>
         <button class="btn-ghost" id="addagent-btn" type="button">Ajouter un agent…</button>
         <button class="btn-ghost" id="acces-btn" type="button">Droits de consultation…</button>
         <button class="btn-ghost" id="rollover-btn" type="button">Ouvrir l'année suivante…</button>
@@ -210,9 +211,11 @@ table.imp{border-collapse:collapse;width:100%;font-size:13px}
       <label class="field"><span id="lbl-ouverture">Solde d'ouverture</span><input id="f-ouverture" data-dur placeholder="h:mm"></label>
       <label class="field"><span>Maladie 11/10 (h:mm)</span><input id="f-maladie" data-dur placeholder="h:mm"></label>
       <label class="field"><span id="lbl-aprendre">Solde à prendre avant le 31/08</span><input id="f-aprendre" data-dur placeholder="h:mm — vide si négatif"></label>
+      <label class="field"><span>Date de naissance (droit aux congés)</span><input id="f-naissance" type="date"></label>
       <label class="field"><span id="lbl-cgsolde">Solde de congés (31/12)</span><input id="f-cgsolde" placeholder="ex. 55 j 3 h 54 min"></label>
       <label class="field"><span>Report de congés</span><input id="f-cgreport" placeholder="ex. 27 j 3 h 54 min"></label>
     </div>
+    <p class="hint" id="cg-auto" style="margin:8px 0 0"></p>
     <p class="hint" id="cg-summary" style="margin:16px 0 12px"></p>
 
     <div class="alert-neg" id="neg-banner" role="alert" hidden></div>
@@ -294,7 +297,10 @@ table.imp{border-collapse:collapse;width:100%;font-size:13px}
       <label class="field"><span>Nom et prénom</span><input id="aa-nom" type="text" placeholder="Dupont Marie" autocomplete="off"></label>
       <label class="field"><span>Secteur</span><input id="aa-secteur" type="text" list="aa-secteurs" placeholder="Admin, Audio, Loisir…" autocomplete="off"><datalist id="aa-secteurs"></datalist></label>
     </div>
-    <label class="field"><span id="aa-ouv-lbl">Solde d'ouverture (h:mm, facultatif)</span><input id="aa-ouverture" type="text" placeholder="h:mm" autocomplete="off"></label>
+    <div class="row2">
+      <label class="field"><span id="aa-ouv-lbl">Solde d'ouverture (h:mm, facultatif)</span><input id="aa-ouverture" type="text" placeholder="h:mm" autocomplete="off"></label>
+      <label class="field"><span>Date de naissance (facultatif)</span><input id="aa-naissance" type="date"></label>
+    </div>
     <div class="row2">
       <label class="field"><span>Identifiant de connexion</span><input id="aa-id" type="text" autocomplete="off"></label>
       <label class="field"><span>Code personnel (6 caractères minimum)</span>
@@ -305,6 +311,20 @@ table.imp{border-collapse:collapse;width:100%;font-size:13px}
     <div class="dlg-actions">
       <button class="btn-ghost" id="aa-cancel" type="button">Annuler</button>
       <button class="btn" id="aa-save" type="button">Créer l'agent</button>
+    </div>
+  </dialog>
+
+  <!-- ===== DATES DE NAISSANCE ===== -->
+  <dialog id="dlg-naiss">
+    <h2 class="dlg-title">Dates de naissance</h2>
+    <p class="hint" style="margin-top:0">Importez le fichier Excel (colonnes <em>Nom, Prénom, Date de naissance</em>). Les dates servent uniquement à calculer le droit annuel de congés ; elles sont enregistrées <strong>chiffrées</strong> avec les autres données sensibles et ne sont jamais publiées. Ne déposez pas ce fichier sur GitHub.</p>
+    <input type="file" id="nb-file" accept=".xls,.xlsx">
+    <div class="dlg-msg" id="nb-msg"></div>
+    <div class="imp-wrap" id="nb-wrap" hidden><table class="imp"><thead><tr><th></th><th>Agent</th><th>Fichier</th><th>Date</th><th>État</th></tr></thead><tbody id="nb-body"></tbody></table></div>
+    <p class="hint" id="nb-sum"></p>
+    <div class="dlg-actions">
+      <button class="btn-ghost" id="nb-cancel" type="button">Fermer</button>
+      <button class="btn" id="nb-apply" type="button" disabled>Enregistrer les dates cochées</button>
     </div>
   </dialog>
 
@@ -396,16 +416,56 @@ function readJhmInput(input) {
 function leaveTaken(d) {
   return (d.cgJours || 0) * DAY_S + (d.cgMatin || 0) * HALF_AM_S + (d.cgAprem || 0) * HALF_PM_S;
 }
+/* Droit annuel de congés (jours ouvrables) selon l'âge au 1er janvier de l'année */
+function ageAu1erJanvier(naissance, year) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(naissance || '');
+  if (!m) return null;
+  return Number(year) - Number(m[1]) - ((Number(m[2]) > 1 || Number(m[3]) > 1) ? 1 : 0);
+}
+function droitAnnuelJours(age) {
+  if (age == null) return null;
+  if (age < 45) return 27;
+  if (age < 50) return 28;
+  if (age < 55) return 29;
+  if (age < 60) return 30;
+  return Math.min(37, 30 + (age - 59));   // 60 ans : 31 … 66 ans et plus : 37
+}
+function yearTaken(y) {
+  return MONTHS.reduce((t, m) => t + leaveTaken((y.mois || {})[m] || {}), 0);
+}
+/* Report et solde de congés d'une année.
+   - report : saisi à la main, sinon solde restant à la fin de l'année précédente ;
+   - solde  : saisi à la main, sinon report + droit annuel de l'année.
+   `ov` (facultatif) remplace les valeurs saisies de l'année (saisie en cours dans l'écran). */
+function effConges(agent, yr, ov) {
+  const y = agent.annees[String(yr)];
+  if (!y) return null;
+  const man = ov || y;
+  const hand = (v) => (v == null || Number.isNaN(v)) ? null : v;
+  const age = ageAu1erJanvier(agent.naissance, yr);
+  const jours = droitAnnuelJours(age);
+  const droit = jours == null ? null : jours * DAY_S;
+  let report = hand(man.congeReport), reportAuto = false;
+  if (report == null && agent.annees[String(Number(yr) - 1)]) {
+    const prev = effConges(agent, Number(yr) - 1);
+    if (prev && prev.solde != null) { report = prev.solde - yearTaken(agent.annees[String(Number(yr) - 1)]); reportAuto = true; }
+  }
+  let solde = hand(man.congeSolde), soldeAuto = false;
+  if (solde == null && report != null && droit != null) { solde = report + droit; soldeAuto = true; }
+  return { report, solde, droit, jours, age, reportAuto, soldeAuto };
+}
 // Soldes de congés restants jusqu'au dernier mois visible (partie publique).
-function publicConges(y) {
-  const solde = y.congeSolde == null ? null : y.congeSolde, report = y.congeReport == null ? null : y.congeReport;
-  if (solde == null && report == null) return null;
+function publicConges(agent, yr) {
+  const y = agent.annees[String(yr)];
+  const eff = effConges(agent, yr);
+  if (!eff || (eff.solde == null && eff.report == null)) return null;
+  const solde = eff.solde, report = eff.report;
   let last = -1;
   MONTHS.forEach((m, i) => { const d = y.mois[m]; if (d && d.publie && d.soldeFin != null) last = i; });
   let cum = 0;
   for (let i = 0; i <= last; i++) cum += leaveTaken(y.mois[MONTHS[i]] || {});
   return {
-    solde, report, pris: Math.round(cum),
+    solde: solde == null ? null : Math.round(solde), report: report == null ? null : Math.round(report), pris: Math.round(cum),
     soldeRestant: solde == null ? null : Math.round(solde - cum),
     reportRestant: report == null ? null : Math.max(0, Math.round(report - cum)),
   };
@@ -560,21 +620,21 @@ async function apiError(res, what) {
 }
 
 /* ---------- Données ---------- */
-function publicYear(y) {
+function publicYear(y, agent, yr) {
   const mois = {};
   MONTHS.forEach((m) => {
     const d = y.mois[m];
     mois[m] = (d && d.publie && d.soldeFin != null) ? d.soldeFin : null;
   });
   const out = { aPrendre: y.aPrendre != null ? y.aPrendre : null, mois };
-  const cg = publicConges(y);
+  const cg = publicConges(agent, yr);
   if (cg) out.conges = cg;
   return out;
 }
 function publicAgent(a) {
   const annees = {};
   Object.entries(a.annees).forEach(([yr, y]) => {
-    const p = publicYear(y);
+    const p = publicYear(y, a, yr);
     if (p.aPrendre != null || p.conges || Object.values(p.mois).some((v) => v != null)) annees[yr] = p;
   });
   return annees;
@@ -767,6 +827,7 @@ function renderYear() {
   setDurInput($('f-maladie'), y.maladie1110);
   setDurInput($('f-aprendre'), y.aPrendre);
   $('lbl-cgsolde').textContent = `Solde de congés au 31/12/${prev}`;
+  $('f-naissance').value = a.naissance || '';
   setJhmInput($('f-cgsolde'), y.congeSolde);
   setJhmInput($('f-cgreport'), y.congeReport);
 
@@ -881,9 +942,23 @@ function recompute() {
 }
 
 function updateCongesSummary() {
-  const solde = readJhmInput($('f-cgsolde')), report = readJhmInput($('f-cgreport'));
+  const a = S.det.agents[S.agent];
+  const manS = readJhmInput($('f-cgsolde')), manR = readJhmInput($('f-cgreport'));
   const box = $('cg-summary');
   [$('f-cgsolde'), $('f-cgreport')].forEach((e) => e.classList.toggle('invalid', Number.isNaN(readJhmInput(e))));
+  const live = Object.assign({}, a, { naissance: $('f-naissance').value || null });
+  const eff = effConges(live, S.year, { congeSolde: manS, congeReport: manR }) || {};
+  const solde = eff.solde == null ? null : eff.solde, report = eff.report == null ? null : eff.report;
+  // valeurs calculées en grisé quand rien n'est saisi
+  $('f-cgreport').placeholder = (manR == null && eff.reportAuto) ? `Auto : ${fmtJHM(eff.report)}` : 'ex. 27 j 3 h 54 min';
+  $('f-cgsolde').placeholder = (manS == null && eff.soldeAuto) ? `Auto : ${fmtJHM(eff.solde)}` : 'ex. 55 j 3 h 54 min';
+  const auto = $('cg-auto');
+  if (!live.naissance) auto.textContent = 'Indiquez la date de naissance pour calculer automatiquement le droit annuel de congés.';
+  else {
+    const pr = Number(S.year) - 1;
+    auto.textContent = `Droit annuel ${S.year} : ${eff.jours} jours ouvrables (${eff.age} ans au 01/01/${S.year}). Report = solde restant fin ${pr} ; solde = report + droit annuel. Laissez vide pour le calcul automatique, ou saisissez une valeur pour la remplacer.`
+      + (eff.report == null ? ` Pas de données de congés pour ${pr} : saisissez le report à la main.` : '');
+  }
   let cum = 0, cumVis = 0, last = -1;
   document.querySelectorAll('#grid-body tr').forEach((tr, i) => {
     const g = (f) => tr.querySelector(`[data-field="${f}"]`);
@@ -929,7 +1004,7 @@ function normalizeDetails(det) {
   return det;
 }
 
-['f-ouverture', 'f-maladie', 'f-aprendre', 'f-cgsolde', 'f-cgreport'].forEach((id) => $(id).addEventListener('input', () => { markDirty(); recompute(); }));
+['f-ouverture', 'f-maladie', 'f-aprendre', 'f-cgsolde', 'f-cgreport', 'f-naissance'].forEach((id) => $(id).addEventListener('input', () => { markDirty(); recompute(); }));
 function markDirty() { setDirty(true); }
 function setDirty(v) {
   S.dirty = v;
@@ -996,8 +1071,10 @@ $('save-btn').addEventListener('click', async () => {
   if (c.error) { toast('error', c.error); return; }
   const btn = $('save-btn'); btn.disabled = true; btn.textContent = 'Enregistrement…';
   try {
-    await saveChange((det) => { det.agents[S.agent].annees[S.year] = c.value; },
+    const nais = $('f-naissance').value || null;
+    await saveChange((det) => { det.agents[S.agent].annees[S.year] = c.value; if (nais) det.agents[S.agent].naissance = nais; else delete det.agents[S.agent].naissance; },
                      `Mise à jour ${S.agent} ${S.year}`);
+    if (nais) S.det.agents[S.agent].naissance = nais; else delete S.det.agents[S.agent].naissance;
     S.det.agents[S.agent].annees[S.year] = c.value;   // état local = ce qui vient d'être écrit
     renderYear();
     refreshAgentList();
@@ -1071,7 +1148,7 @@ $('rollover-btn').addEventListener('click', async () => {
   const next = Math.max(...all) + 1;
   const concerned = activeNames().filter((n) => S.det.agents[n].annees[String(next - 1)] && !S.det.agents[n].annees[String(next)]);
   if (!concerned.length) { toast('info', `Aucun agent à qui ouvrir ${next} (déjà ouvert ou pas d'année ${next - 1}).`); return; }
-  if (!confirm(`Créer l'année ${next} pour ${concerned.length} agents ?\n\nLe solde d'ouverture sera repris du solde fin de décembre ${next - 1} (vide s'il n'est pas encodé). Aucune autre valeur n'est reprise.`)) return;
+  if (!confirm(`Créer l'année ${next} pour ${concerned.length} agents ?\n\nLe solde d'ouverture sera repris du solde fin de décembre ${next - 1} (vide s'il n'est pas encodé). Les congés sont calculés automatiquement (report = solde restant fin ${next - 1}, solde = report + droit annuel selon l'âge).`)) return;
   clearToasts();
   try {
     await saveChange((det) => {
@@ -1194,8 +1271,9 @@ function dbRows() {
       if (i <= to && d.soldeFin != null) { r.solde = d.soldeFin; r.soldeMois = m; }
       r.monthly[i] = { malade: d.malade, miof: d.miof, absInj: d.absInj, cg: taken || null, recup: d.recup, supp: d.supp, calcul6h: d.calcul6h, soldeFin: d.soldeFin };
     });
-    r.soldeRest = y.congeSolde == null ? null : y.congeSolde - cumAll;
-    r.reportRest = y.congeReport == null ? null : Math.max(0, y.congeReport - cumAll);
+    const eff = effConges(a, year) || {};
+    r.soldeRest = eff.solde == null ? null : eff.solde - cumAll;
+    r.reportRest = eff.report == null ? null : Math.max(0, eff.report - cumAll);
     rows.push(r);
   });
   return rows;
@@ -1514,7 +1592,7 @@ $('import-btn').addEventListener('click', openImport);
 /* ---------- Ajout d'un agent (données + identifiant) ---------- */
 function openAddAgent() {
   if (S.dirty && !confirm('Les modifications non enregistrées de l\'écran seront perdues. Continuer ?')) return;
-  ['aa-nom', 'aa-secteur', 'aa-ouverture', 'aa-id', 'aa-pin'].forEach((id) => { $(id).value = ''; });
+  ['aa-nom', 'aa-secteur', 'aa-ouverture', 'aa-naissance', 'aa-id', 'aa-pin'].forEach((id) => { $(id).value = ''; });
   dlgMsg('aa-msg');
   const years = allYearsInData();
   $('aa-ouv-lbl').textContent = `Solde d'ouverture ${years.length ? 'au 31/12/' + (Math.max(...years) - 1) : ''} (h:mm, facultatif)`;
@@ -1536,6 +1614,7 @@ $('aa-save').addEventListener('click', async () => {
   const secteur = $('aa-secteur').value.trim();
   const id = $('aa-id').value.trim();
   const pin = $('aa-pin').value.trim();
+  const naiss = $('aa-naissance').value || null;
   const ouv = parseDur($('aa-ouverture').value);
   if (!nom) return dlgMsg('aa-msg', 'error', 'Indiquez le nom et le prénom (même écriture que dans les récapitulatifs).');
   if (Number.isNaN(ouv)) return dlgMsg('aa-msg', 'error', 'Solde d\'ouverture invalide (format h:mm).');
@@ -1558,7 +1637,7 @@ $('aa-save').addEventListener('click', async () => {
     if (!existing) {
       await saveChange((det) => {
         const mois = {}; MONTHS.forEach((m) => { mois[m] = emptyMonth(); });
-        det.agents[nom] = { secteur, annees: { [year]: { ouverture: ouv, maladie1110: null, aPrendre: null, mois } } };
+        det.agents[nom] = { secteur, ...(naiss ? { naissance: naiss } : {}), annees: { [year]: { ouverture: ouv, maladie1110: null, aPrendre: null, mois } } };
       }, `Ajout de l'agent ${nom}`);
     }
 
@@ -1578,6 +1657,92 @@ $('aa-save').addEventListener('click', async () => {
   }
 });
 
+
+/* ---------- Dates de naissance (import Excel) ---------- */
+const NB = { items: [] };
+const tokensOf = (t) => norm(t).split(/[^a-z0-9]+/).filter(Boolean);
+function excelDateToIso(v) {
+  if (v instanceof Date) return `${v.getFullYear()}-${String(v.getMonth() + 1).padStart(2, '0')}-${String(v.getDate()).padStart(2, '0')}`;
+  if (typeof v === 'number' && v > 1000) { const d = new Date(Math.round((v - 25569) * 86400000)); return d.toISOString().slice(0, 10); }
+  const m = /^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/.exec(String(v || '').trim());
+  if (m) return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+  const iso = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(v || '').trim());
+  return iso ? iso[0] : null;
+}
+const isoFr = (iso) => iso ? iso.split('-').reverse().join('/') : '';
+function matchAgentByName(fileTokens) {
+  const names = Object.keys(S.det.agents);
+  const set = new Set(fileTokens);
+  const equal = names.filter((n) => { const t = tokensOf(n); return t.length === set.size && t.every((x) => set.has(x)); });
+  if (equal.length === 1) return equal[0];
+  if (equal.length > 1) return null;
+  const sub = names.filter((n) => { const t = tokensOf(n); return t.length >= 2 && t.every((x) => set.has(x)); });
+  return sub.length === 1 ? sub[0] : null;
+}
+$('naiss-btn').addEventListener('click', () => {
+  NB.items = []; $('nb-file').value = ''; $('nb-wrap').hidden = true; $('nb-body').innerHTML = ''; $('nb-sum').textContent = ''; $('nb-apply').disabled = true; dlgMsg('nb-msg');
+  $('dlg-naiss').showModal();
+});
+$('nb-cancel').addEventListener('click', () => $('dlg-naiss').close());
+$('nb-file').addEventListener('change', async () => {
+  dlgMsg('nb-msg'); NB.items = []; $('nb-body').innerHTML = ''; $('nb-apply').disabled = true;
+  const f = $('nb-file').files[0]; if (!f) return;
+  try {
+    if (typeof XLSX === 'undefined') throw new Error('La bibliothèque de lecture Excel n\'a pas pu être chargée (connexion ?).');
+    const wb = XLSX.read(new Uint8Array(await f.arrayBuffer()), { type: 'array' });
+    const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: true });
+    const hdr = rows.findIndex((r) => r && r.some((c) => norm(c).startsWith('date de naissance') || norm(c) === 'naissance'));
+    if (hdr < 0) throw new Error('Colonne « Date de naissance » introuvable (attendu : Nom, Prénom, Date de naissance).');
+    const cols = rows[hdr].map((c) => norm(c));
+    const cN = cols.findIndex((c) => c === 'nom'), cP = cols.findIndex((c) => c.startsWith('prenom')), cD = cols.findIndex((c) => c.startsWith('date de naissance') || c === 'naissance');
+    if (cN < 0 || cP < 0) throw new Error('Colonnes « Nom » et « Prénom » introuvables.');
+    const seen = new Set();
+    rows.slice(hdr + 1).forEach((r) => {
+      if (!r || !r[cN]) return;
+      const label = `${String(r[cN]).trim()} ${String(r[cP] || '').trim()}`.trim();
+      const iso = excelDateToIso(r[cD]);
+      const agent = matchAgentByName(tokensOf(label));
+      let etat;
+      if (!iso) etat = 'date illisible';
+      else if (!agent) etat = 'aucun agent correspondant';
+      else if (seen.has(agent)) etat = 'agent en double';
+      else etat = S.det.agents[agent].naissance === iso ? 'identique' : (S.det.agents[agent].naissance ? 'modifiée' : 'nouvelle');
+      if (agent) seen.add(agent);
+      NB.items.push({ label, iso, agent, etat, ok: !!iso && !!agent && etat !== 'agent en double' && etat !== 'identique' });
+    });
+    renderNb();
+  } catch (e) { dlgMsg('nb-msg', 'error', e.message || String(e)); }
+});
+function renderNb() {
+  const body = $('nb-body'); body.innerHTML = '';
+  NB.items.forEach((it, i) => {
+    const tr = document.createElement('tr');
+    const c = document.createElement('td'); const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = it.ok; cb.disabled = !it.iso || !it.agent || it.etat === 'agent en double' || it.etat === 'identique';
+    cb.addEventListener('change', () => { it.ok = cb.checked; nbSummary(); }); c.appendChild(cb); tr.appendChild(c);
+    [it.agent || '—', it.label, isoFr(it.iso), it.etat].forEach((t) => { const td = document.createElement('td'); td.textContent = t; tr.appendChild(td); });
+    body.appendChild(tr);
+  });
+  $('nb-wrap').hidden = !NB.items.length; nbSummary();
+}
+function nbSummary() {
+  const n = NB.items.filter((x) => x.ok).length;
+  const matched = new Set(NB.items.filter((x) => x.agent).map((x) => x.agent));
+  const missing = activeNames().filter((a) => !matched.has(a) && !S.det.agents[a].naissance);
+  $('nb-sum').textContent = `${n} date${n > 1 ? 's' : ''} à enregistrer. ` + (missing.length ? `Agents en service sans date de naissance : ${missing.join(', ')}.` : 'Tous les agents en service ont une date de naissance.');
+  $('nb-apply').disabled = !n;
+}
+$('nb-apply').addEventListener('click', async () => {
+  const todo = NB.items.filter((x) => x.ok);
+  if (!todo.length) return;
+  if (S.dirty && !confirm('Des modifications ne sont pas enregistrées dans l\'écran d\'encodage. Les abandonner ?')) return;
+  const btn = $('nb-apply'); btn.disabled = true; btn.textContent = 'Enregistrement…';
+  try {
+    await saveChange((det) => { todo.forEach((x) => { if (det.agents[x.agent]) det.agents[x.agent].naissance = x.iso; }); }, `Dates de naissance (${todo.length})`);
+    $('dlg-naiss').close(); selectAgent(S.agent, S.year);
+    toast('ok', `${todo.length} date${todo.length > 1 ? 's' : ''} de naissance enregistrée${todo.length > 1 ? 's' : ''} (chiffrées). Les soldes de congés se recalculent.`);
+  } catch (e) { dlgMsg('nb-msg', 'error', e.conflict ? 'Un fichier a été modifié sur GitHub entre-temps. Réessayez.' : (e.message || String(e))); }
+  finally { btn.textContent = 'Enregistrer les dates cochées'; btn.disabled = false; }
+});
 
 /* ---------- Droits de consultation (data/acces.json) ---------- */
 const ACCES_PATH = 'data/acces.json';
